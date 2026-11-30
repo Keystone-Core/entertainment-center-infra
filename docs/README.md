@@ -59,7 +59,7 @@ Techniques de l'informatique (Computer Science Technology)
 - [Publishing Services with Caddy](guides/publishing-services-with-caddy.md): setting up `proxy01`, its Cloudflare token, and publishing a service over HTTPS
 - [Active Directory](guides/active-directory.md): structure of the `cde.lan` domain, the `structure-ad.ps1` script, activating accounts and joining machines
 - [FreePBX Telephony](guides/freepbx.md): the phone system on `voip01`, its extensions and passwords, setting up a phone, and running the `freepbx` role
-- [Softphone on Windows](guides/softphone-windows.md): Hiddify in VPN mode and MicroSIP on a team member's PC, the tests, and why one wrong password can cut off every PC
+- [Softphone on Windows](guides/softphone-windows.md): Hiddify in VPN mode and MicroSIP on a team member's PC, the tests and troubleshooting
 - [Netdata Monitoring](guides/netdata.md): the nine Linux servers streaming to `mon01`, opening the dashboard and each server's page, and running the `netdata` role
 - [Mosquitto MQTT Broker](guides/mosquitto.md): the broker on `mqtt01`, its accounts and topics, the Ansible Vault passwords and what is left for TLS
 - [AMP Game Server Panel](guides/amp.md): AMP on `game01`, the `amp` role, the cégep's DNS filter and the games that get through it

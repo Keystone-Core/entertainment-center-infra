@@ -22,7 +22,7 @@ fw01 forwards SIP (5060/UDP) and audio (10000 to 20000/UDP) to `voip01` only whe
 - The softphone works from anywhere (home, cégep) **as long as Hiddify is on, in VPN mode**.
 - A laptop plugged into the [switch](switch.md) with Hiddify off can't register: VLAN 10 isn't allowed to reach the phone system.
 
-Every PC on the VPN reaches `voip01` from the same address, `10.85.2.127`. If one PC fails to log in 5 times within 10 minutes, `voip01`'s fail2ban blocks that address for 30 minutes, **which cuts off every softphone on the VPN, not just that PC**. Type the password carefully, and if registration fails, stop and check the settings before trying again (see [Troubleshooting](#troubleshooting)).
+Every PC on the VPN reaches `voip01` from the same address, `10.85.2.127`. `voip01`'s fail2ban blocks an address after a few failed logins, but never that one: otherwise one PC with a wrong password would cut off every softphone on the VPN. The flip side is that nothing slows down password guessing through the VPN, so keep the VPN link and the passwords private.
 
 ## Before You Start
 
@@ -97,7 +97,7 @@ Windows can block desktop apps from the microphone. In **Settings → Privacy & 
    | ICE              | Unticked                               |
 
    Leave the other fields (Public Address, Allow IP Rewrite, Keep-Alive…) as they are, then click **Save**.
-4. After a few seconds, the status bar at the bottom shows a green icon and **Online**. If it shows an error instead, **don't retry in a loop** (fail2ban, see above): go to [Troubleshooting](#troubleshooting).
+4. After a few seconds, the status bar at the bottom shows a green icon and **Online**. If it shows an error instead, go to [Troubleshooting](#troubleshooting).
 5. MicroSIP uses Windows' default speaker and microphone: make the headset the default device in Windows' sound settings, or pick it in MicroSIP's **Settings**. Leave **Audio Codecs** as they are: FreePBX accepts G.722 and G.711 (u-law and A-law).
 
 One extension takes one device at a time (102 takes two: the reception's desk phone and Nicolas's PC). A second PC that registers on the same extension pushes the first one off.
@@ -128,7 +128,6 @@ Each PC shows up as `<n>/sip:<n>@10.85.2.127:<port>`, with the status **Avail**.
 | Symptom | Likely cause and fix |
 | ------- | -------------------- |
 | MicroSIP shows **Request Timeout** or never gets to Online | The VPN doesn't carry the traffic: do the check of [step 1](#1-hiddify-vpn) again (VPN mode, Tailscale, Bypass LAN). Check that the SIP server and the domain are `10.85.2.16` |
-| It worked, then every softphone on the VPN stopped at the same time | fail2ban blocked `10.85.2.127` after 5 failed logins. Find the PC with the wrong password and turn its account off first, then on `voip01`: `sudo fail2ban-client set asterisk-iptables unbanip 10.85.2.127`. Otherwise, the block lifts after 30 minutes |
 | **Forbidden** or **Unauthorized** | Wrong password, or Username and Login aren't the extension number. Turn the account off before checking, so it stops trying |
 | Online, but no sound, or sound in one direction only | Microphone access (step 2), or the wrong device in MicroSIP's settings. If `*43` is silent too, fw01's forwarding of 10000 to 20000/UDP is missing, or fw01's WAN address changed ([FreePBX guide](freepbx.md#softphones-on-the-pcs)) |
 | The call fails right away with **Not Acceptable Here** | No codec in common. In MicroSIP's **Settings → Audio Codecs**, move G.722 or G.711 into the list on the right |

@@ -1,0 +1,4 @@
+# Gere par Ansible - ne pas modifier a la main
+# Lu apres jail.local (genere par FreePBX), dont il remplace ignoreip.
+[DEFAULT]
+ignoreip = {{ freepbx_fail2ban_ignorer | join(' ') }}
