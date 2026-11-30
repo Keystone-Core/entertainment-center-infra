@@ -6,12 +6,13 @@ My part of the project is the Linux side: creating the servers as code, running 
 
 | Task                   | What it is                                                                                                                                         | Where it lives                                                                                  | State |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----- |
-| T1.3 Terraform         | The nine Linux servers and the firewall VM, described as code and created on Proxmox                                                               | [`terraform/`](../../terraform)                                                                 | Done  |
+| T1.3 Terraform         | The nine Linux servers and the firewall VM, described as code and created on Proxmox                                                               | [`terraform/`](../../terraform), [guide](../guides/terraform-and-ansible.md)                    | Done  |
 | T1.5 k3s               | A Kubernetes cluster on `k3s01` that runs the website                                                                                              | [`ansible/roles/k3s`](../../ansible/roles/k3s), [guide](../guides/deploying-services-on-k3s.md) | Done  |
-| T3.2 LAMP web server   | The centre's website (Apache, PHP, MariaDB) on k3s, published at `www.divertissementestrie.ca`; the same site on `web01` as the development server | [`k8s/web/`](../../k8s/web), [`ansible/roles/lamp`](../../ansible/roles/lamp)                   | Done  |
+| T3.2 LAMP web server   | The centre's website (Apache, PHP, MariaDB) on k3s, published at `www.divertissementestrie.ca`; the same site on `web01` as the development server | [`k8s/web/`](../../k8s/web), [`ansible/roles/lamp`](../../ansible/roles/lamp), [guide](../guides/website.md) | Done  |
 | T3.1 VoIP              | FreePBX on `voip01`: four extensions, a ring group, French voicemail, a real IP phone and softphones on the PCs through the VPN                    | [`ansible/roles/freepbx`](../../ansible/roles/freepbx), [guide](../guides/freepbx.md)           | Done  |
 | T3.3 Netdata           | The nine Linux servers send their metrics to `mon01`, which keeps the history, raises the alerts and serves the dashboard                          | [`ansible/roles/netdata`](../../ansible/roles/netdata), [guide](../guides/netdata.md)           | Done  |
-| T5.2 Automation script | `sauvegarde-site`: a nightly backup of the website, checked by loading it into a scratch database                                                  | [`ansible/roles/sauvegarde_site`](../../ansible/roles/sauvegarde_site)                          | Done  |
+| T5.2 Automation script | `sauvegarde-site`: a nightly backup of the website, checked by loading it into a scratch database                                                  | [`ansible/roles/sauvegarde_site`](../../ansible/roles/sauvegarde_site), [guide](../guides/website.md#nightly-backup-t52) | Done  |
+| T6.2 ESP32 module      | A two-button code (10 presses) checked over MQTT by a service on `mqtt01`, with a buzzer for the answer                                            | Not in the repository yet                                                                       | To do |
 
 Two smaller pieces support the rest:
 
@@ -116,10 +117,10 @@ browser ─HTTPS─> proxy01 (Caddy, certificate) ─> k3s01 (Traefik) ─> Apac
 - `proxy01` (Loucas's part) publishes the site over HTTPS with a real certificate, and only for the internal VLANs.
 - The site is plain PHP 8.4, without a framework, in French. Its code is in the repository ([`k8s/web/site`](../../k8s/web/site)) and reaches the cluster as ConfigMaps: a change to a file and `kubectl apply -k` rolls out a new pod.
 - **Security:**
-  - every database query is prepared;
+  - every database query with user input is prepared;
   - every form carries a CSRF token;
   - passwords are hashed (`password_hash`);
-  - session cookies are `HttpOnly`, `Secure` and `SameSite`;
+  - the session cookie is `HttpOnly`, `Secure` and `SameSite=Lax`;
   - posters are stored outside the web root under a random name, and their type is checked from the file's content.
 
 **What to show: the public site** (customer tab)
@@ -131,7 +132,7 @@ browser ─HTTPS─> proxy01 (Caddy, certificate) ─> k3s01 (Traefik) ─> Apac
 **What to show: the staff area** (private window)
 
 1. `/gestion`: today's screenings with the front-desk list, where the reservation just made appears.
-2. **Films > Nouveau:** add a film with the poster. Then try `test.php` as the poster: refused, "doit être une image".
+2. **Films > Ajouter un film:** add a film with the poster. Then try `test.php` as the poster: refused, "doit être une image".
 3. **Séances:** schedule the film tonight, then try a second screening in the same room 30 minutes later: refused, the room is taken.
 4. **Comptes:** find the customer account, click **Lien de mot de passe**. The page shows a one-time link, valid 24 hours, that the front desk can give by phone. Open it in the customer tab and choose a new password. Open it again: "Ce lien ne fonctionne plus".
 5. **Comptes** again: there's no button to remove your own staff access. The centre can't lock itself out.
@@ -150,7 +151,7 @@ sh k8s/web/smoke-test.sh
 
 **The development server (`web01`)**
 
-`web01` runs the same site directly on Apache 2.4, PHP 8.4 and MariaDB 11.8 (the same versions as the containers) with its own database, so tests there never touch real reservations. It's the "web development server" of the functional specification (Fp5), at `http://10.10.20.21` from the staff workstations.
+`web01` runs the same site directly on Apache 2.4, PHP 8.4 and MariaDB 11.8 (the same versions as the containers) with its own database, so tests there never touch real reservations. It's the "web development server" of the functional specification (Fp5), at `http://10.10.20.21` from VLAN 20 (the staff workstations).
 
 ```bash
 cd ansible && ansible-playbook lamp.yml        # updates web01 with the code of the branch
@@ -176,10 +177,10 @@ cd ansible && ansible-playbook lamp.yml        # updates web01 with the code of 
   ```
   PC ─Xray─> bridge on pve (10.85.2.127) ─> fw01 WAN 10.85.2.16, UDP 5060 and 10000-20000 ─> voip01
   ```
-  fw01 forwards the calls and the audio from the VPN only. FreePBX gives the PCs fw01's address for the audio, and the desk phone its internal address. The audio always goes through FreePBX, since a direct stream between the two networks wouldn't arrive.
+  fw01 forwards the calls and the audio from the VPN only. FreePBX gives the PCs fw01's address for the audio, and the desk phone its internal address. The audio always goes through FreePBX, since a direct stream between the two networks wouldn't arrive. My laptop uses Linphone; the teammates' Windows PCs use MicroSIP, set up with the [Windows softphone guide](../guides/softphone-windows.md).
 - **Security:**
   - voip01 has its own firewall: SIP only from VLAN 20 and the VPN, the web interface only from VLAN 10 and `proxy01`;
-  - fail2ban blocks repeated failed logins, except from the VPN's exit, which every PC shares;
+  - fail2ban blocks repeated failed logins (SIP, web interface and SSH), except from the addresses many people share (the VPN, `ctrl-iac`, `proxy01`), so one wrong password can't cut everyone off;
   - the passwords are generated by Ansible and kept on `ctrl-iac`.
 
 **What to show**
@@ -189,7 +190,7 @@ cd ansible && ansible-playbook lamp.yml        # updates web01 with the code of 
    ```bash
    ssh -i ~/.ssh/ansible_cde ansible@10.10.20.20 'sudo asterisk -rx "pjsip show contacts"'
    ```
-   102 appears from `10.10.20.122` (the desk phone). 104 appears from `10.85.2.127` (my PC through the VPN).
+   102 appears from `10.10.20.122` (the desk phone). 104 appears from `10.85.2.127` (my PC through the VPN). If 102 is missing, check the desk phone's power and its cable to pve's `nic0`.
 3. Live calls from Linphone (104):
 
    | Dial | What happens |
@@ -227,7 +228,7 @@ cd ansible && ansible-playbook lamp.yml        # updates web01 with the code of 
 
 **What to say**
 
-- `sauvegarde-site` backs up the website every night at 03:15, from `ctrl-iac`, through Kubernetes:
+- `sauvegarde-site` backs up the website every night at 03:15 (Québec time, within 10 minutes), from `ctrl-iac`, through Kubernetes:
   - the MariaDB database, with `mariadb-dump --single-transaction`, so the site keeps working during the backup;
   - the posters.
 - A backup is only kept if it works: the script loads the dump into a scratch database and checks that every table is there, then deletes the scratch database.
@@ -240,11 +241,11 @@ cd ansible && ansible-playbook lamp.yml        # updates web01 with the code of 
 ```bash
 systemctl list-timers sauvegarde-site.timer      # the next run
 systemctl start sauvegarde-site.service          # a backup now
-journalctl -u sauvegarde-site -n 3 -o cat        # "backup ... OK: N accounts, N posters, checked in a scratch database"
+journalctl -t sauvegarde-site -n 1 -o cat        # "backup <name> OK: N accounts, N posters, <size>, checked in a scratch database"
 sauvegarde-site list
 ```
 
-Without restoring for real, show the safety: `sauvegarde-site restore <date>` asks to type `OUI`, and typing anything else cancels.
+Without restoring for real, show the safety: `sauvegarde-site restore <name>` checks the SHA-256 sums, then asks to type `OUI`; typing anything else cancels. The backup names are in UTC (`2026-11-30_0817` is 03:17 in Québec).
 
 ## Questions to expect
 
@@ -271,9 +272,11 @@ Without restoring for real, show the safety: `sauvegarde-site restore <date>` as
 | The desk phone didn't answer | It still had a fixed address from another network (`192.168.50.15`) | A temporary address on a VM in VLAN 20 to reach it, then a settings file |
 | The restore couldn't put the posters back | The posters folder is the volume's root, owned by root | Back up the files inside the folder, not the folder |
 | Netdata's dashboard shows only five servers | A limit of Netdata 2.x without a paid plan | Each server's own page on `mon01` (`/host/<name>/`) |
+| fail2ban never blocked a failed SIP login | FreePBX rewrote Asterisk's log settings without the log fail2ban reads | The role turns that log back on in a file FreePBX leaves alone, and exempts the shared addresses (the VPN, `ctrl-iac`, `proxy01`) |
 
 ## Limits and what's left
 
 - **Password emails** from the website need an account on `mail01` (Joshua's server). Until then, the staff give the links from **Comptes**.
 - **`ctrl-iac` isn't backed up yet:** the Terraform state, the passwords and the website backups all live there, on the same physical server. A Proxmox or Veeam backup of LXC 110 would cover it.
-- **T6.2 (ESP32):** my module isn't integrated yet.
+- **The teammates' softphones:** the [Windows guide](../guides/softphone-windows.md) is ready, but MicroSIP hasn't been tried on their PCs yet.
+- **T6.2 (ESP32):** my module isn't built yet. On November 30, 2026, no module of the team had connected to the broker on `mqtt01`.

@@ -17,7 +17,7 @@ The demo files are in [`windows/demo-t54/`](../../windows/demo-t54/), and alread
 
 ## Before the demo
 
-1. **VPN on:** Hiddify in VPN mode, **Tailscale off** (it takes over the DNS).
+1. **VPN on:** Hiddify in VPN mode, **Tailscale off** (it takes over the DNS). A laptop plugged into the switch (VLAN 10) works too, with Hiddify off.
 2. **A terminal on `dc01`**, with a domain administrator account:
 
    ```bash
@@ -209,5 +209,5 @@ Get-ADUser olivier.bouchard -Properties Description | Select-Object Enabled, Dis
 
 - No mailbox on `mail01` (hMailServer) or osTicket agent is created for the new employee: those are done by hand.
 - Management isn't notified by email; they read the report in `\\dc01\Employes$\Rapports`.
-- The share isn't reachable through the VPN (VLAN 10 doesn't have port 445): use a domain workstation, or SSH to `dc01` as in this demo.
+- The share isn't reachable through the VPN or from a laptop on the switch (VLAN 10 doesn't have port 445): use a domain workstation, or SSH to `dc01` as in this demo.
 - A returning employee is skipped by the import, and reactivated from the menu (option 4).

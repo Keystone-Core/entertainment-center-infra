@@ -64,7 +64,11 @@ Add-DhcpServerv4Reservation -ScopeId 10.10.10.0 -IPAddress 10.10.10.33 -ClientId
 
 A laptop that was given a fixed address before goes back to automatic mode with (in a **Terminal (administrator)**): `Remove-NetIPAddress -InterfaceAlias Ethernet -AddressFamily IPv4 -Confirm:$false; Remove-NetRoute -InterfaceAlias Ethernet -DestinationPrefix 0.0.0.0/0 -Confirm:$false; Set-NetIPInterface -InterfaceAlias Ethernet -Dhcp Enabled; Set-DnsClientServerAddress -InterfaceAlias Ethernet -ResetServerAddresses; ipconfig /renew Ethernet`.
 
-The laptop then has the rights of VLAN 10: SSH, HTTPS, RDP and Proxmox towards every VLAN, `https://<name>.divertissementestrie.ca`, the `cde.lan` names through `fw01`, and the web (80 and 443) towards the Internet through `fw01`. `pve` itself answers on `10.10.10.10`.
+The laptop then has the rights of VLAN 10: SSH, HTTPS, RDP and Proxmox towards every VLAN, `https://<name>.divertissementestrie.ca`, the `cde.lan` names through `fw01`, and the web (80 and 443) towards the Internet through `fw01`. `pve` itself answers on `10.10.10.10`, and `ctrl-iac` on `10.10.10.20`, in the same VLAN.
+
+Two things only work through the VPN, not from the switch: the PC softphones (`voip01` only accepts SIP from VLAN 20 and from the VPN's exit, see [Softphone on Windows](softphone-windows.md)) and the MQTT broker (from VLAN 10, only `ctrl-iac` may reach `mqtt01`).
+
+To check that a laptop got its address, look on `pve`: `ip neigh show dev vmbr1.10` lists the machines seen in VLAN 10. On November 30, 2026, it showed Loucas's laptop at `10.10.10.31`.
 
 ## Console Access
 
