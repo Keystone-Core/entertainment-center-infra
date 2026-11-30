@@ -22,7 +22,7 @@ fw01 forwards SIP (5060/UDP) and audio (10000 to 20000/UDP) to `voip01` only whe
 - The softphone works from anywhere (home, cégep) **as long as Hiddify is on, in VPN mode**.
 - A laptop plugged into the [switch](switch.md) with Hiddify off can't register: VLAN 10 isn't allowed to reach the phone system.
 
-Every PC on the VPN reaches `voip01` from the same address, `10.85.2.127`. `voip01`'s fail2ban blocks an address after 5 failed logins, but never that one: otherwise one PC with a wrong password would cut off every softphone on the VPN. The flip side is that nothing slows down password guessing through the VPN, so keep the VPN link and the passwords private.
+Every PC on the VPN reaches `voip01` from the same address, `10.85.2.127`. `voip01`'s fail2ban blocks an address after a few failed logins, but never that one: otherwise one PC with a wrong password would cut off every softphone on the VPN. The flip side is that nothing slows down password guessing through the VPN, so keep the VPN link and the passwords private.
 
 ## Before You Start
 
