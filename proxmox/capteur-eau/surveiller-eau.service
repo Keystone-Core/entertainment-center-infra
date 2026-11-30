@@ -1,0 +1,14 @@
+[Unit]
+Description=Surveillance du capteur d'eau (arret de pve si eau)
+Documentation=https://github.com/Keystone-Core/entertainment-center-infra/tree/main/proxmox/capteur-eau
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/surveiller-eau
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
