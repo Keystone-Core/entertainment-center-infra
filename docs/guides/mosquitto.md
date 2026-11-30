@@ -50,8 +50,8 @@ mosquitto_sub -h 10.10.60.10 -p 1883 -u admin -P '<password>' -t 'cde/#' -v
 
 ## Status
 
-As of November 9, 2026:
+As of November 30, 2026:
 
 - **No TLS yet.** The broker listens on 1883 without encryption. The plan is TLS on 8883 with 1883 disabled (network log, section 10.2). It takes a certificate on `mqtt01` and a `listener 8883` block in `cde.conf.j2`, and `mosquitto_port` is the variable to change.
 - **VLAN 20 can't reach the broker.** The firewall only allows 8883 from VLAN 20 (rule 3), and nothing listens on that port.
-- **No ESP32 module can connect yet,** because `vmbr1` has no physical port.
+- **No ESP32 module is connected yet.** Since November 27, they can join `CDE-IoT`, the Wi-Fi of the Raspberry Pi at `10.10.60.2` (pve's `nic2`), which is bridged into VLAN 60. dc01 gives them an address from `10.10.60.100` to `.199`, relayed by fw01; the plan's fixed addresses (`.11` to `.14`) still work.
