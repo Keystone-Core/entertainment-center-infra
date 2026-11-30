@@ -22,6 +22,7 @@ The following table records each version of the log.
 | 1.11    | November 11, 2026  | Alexy Després | The Xray VPN comes out through an Xray bridge on pve itself (10.85.2.127), not 10.85.2.124, and it relays UDP: fw01's VoIP forwarding and voip01's firewall now accept 10.85.2.127 |
 | 1.12    | November 11, 2026  | Alexy Després | LAMP development server installed on web01 (ansible/lamp.yml), reachable at http://10.10.20.21 from VLAN 20 and not published by proxy01; nightly backup of the website from ctrl-iac (T5.2) |
 | 1.13    | November 11, 2026  | Alexy Després | Netdata on the nine Linux servers: each one streams to mon01 on 19999/TCP (rules 1 and 6), which keeps the history, raises the alerts and serves the dashboard to VLANs 10 and 20 |
+| 1.20    | November 30, 2026  | Loucas Viens | Records N.-A. Anillo's setup of November 27: Raspberry Pi 5 `lilguy` at 10.10.60.2 on pve's nic2 (vmbr1, VLAN 60 untagged), Wi-Fi access point CDE-IoT bridged into VLAN 60 for the connected devices; DHCP of VLAN 60 on dc01 (pool .100 to .199, reservation .2), relayed by fw01 |
 | 1.19    | November 20, 2026  | Loucas Viens | Jellyfin on media01 managed by Nicolas-André Anillo's jellyfin Ansible role (site.yml, group media): package, media disk on /srv/media and media group |
 | 1.18    | November 20, 2026  | Loucas Viens | \*arr suite (Sonarr, Radarr, Prowlarr) and qBittorrent installed on media01 (ansible/arr.yml) and linked together, without any indexer; published by proxy01 as sonarr, radarr, prowlarr and qbittorrent.divertissementestrie.ca for VLANs 10 and 20; internal DNS records |
 | 1.17    | November 19, 2026  | Loucas Viens | AMP installed on game01 (ansible/amp.yml) and published by proxy01 as amp.divertissementestrie.ca for VLANs 10 and 20; no game server for now, since the cégep's DNS filter blocks Minecraft |
@@ -40,12 +41,12 @@ The initial plan had eight VLANs, with separate networks for the staff workstati
 | 10   | Management           | 10.10.10.0/24 | 10.10.10.1 | .2 to .99      | Reservations .31 to .34 | Administration (Proxmox, switch, control station, the team's laptops) |
 | 20   | Internal             | 10.10.20.0/24 | 10.10.20.1 | .10 to .149    | .150 to .199 | Internal servers, staff and room workstations, IP phones    |
 | 40   | Public workstations  | 10.10.40.0/24 | 10.10.40.1 | .11 to .22     | .100 to .199 | Twelve self-service workstations                            |
-| 60   | Connected devices    | 10.10.60.0/24 | 10.10.60.1 | .10 to .99     | None         | MQTT broker and ESP32 modules                               |
+| 60   | Connected devices    | 10.10.60.0/24 | 10.10.60.1 | .2 to .99      | .100 to .199 | MQTT broker, Wi-Fi access point and ESP32 modules           |
 | 80   | DMZ                  | 10.10.80.0/24 | 10.10.80.1 | .10 to .99     | None         | Reverse proxy and game servers                              |
 
 Within VLAN 20, the addresses are divided by type of device: .10 to .99 for the servers (static addressing), .100 to .149 for the workstations and phones (DHCP reservations) and .150 to .199 for the dynamic DHCP pool.
 
-**Implementation status (version 1.19).** The five VLANs exist on fw01, as VLAN interfaces on its LAN port (vtnet1): VLAN 20 is untagged, VLANs 10, 40, 60 and 80 are tagged. The Proxmox bridge behind them (vmbr1) is VLAN-aware, and each VM's network card carries the tag of its VLAN. The lab setup still differs from the plan on the following points:
+**Implementation status (version 1.20).** The five VLANs exist on fw01, as VLAN interfaces on its LAN port (vtnet1): VLAN 20 is untagged, VLANs 10, 40, 60 and 80 are tagged. The Proxmox bridge behind them (vmbr1) is VLAN-aware, and each VM's network card carries the tag of its VLAN. The lab setup still differs from the plan on the following points:
 
 - **pve01** keeps its address on the cégep network (10.85.2.127, bridge vmbr0) and, since version 1.15, also has 10.10.10.10 in VLAN 10 (vmbr1.10), with a route to 10.10.0.0/16 through fw01. It doesn't forward traffic between the two networks. fw01's WAN interface is also on that network and gets its address by DHCP (10.85.2.16 at the time of writing).
 - **The control station** is the container ctrl-iac (LXC 110), at 10.10.10.20 in VLAN 10 as planned. It uses fw01 (10.10.10.1) as DNS server, which also resolves the cde.lan domain. Since pve01 is on the cégep network, it reaches the Proxmox API through fw01 (section 10.3, GESTION).
@@ -70,7 +71,7 @@ Within VLAN 20, the addresses are divided by type of device: .10 to .99 for the 
   The scopes of VLANs 30, 50 and 70 and the VLAN 20 range are J. Leclerc's to align with this plan. mail01 currently gets 10.10.20.201 by reservation instead of 10.10.20.11.
 - **Time:** dc01 syncs its clock with the cégep NTP server (192.219.64.110) through the LAN rule "Heure"; the Linux hosts use fw01.
 - **VPN:** remote access currently goes through an Xray bridge running on pve itself (`/usr/local/bin/xray run -config /etc/xray-bridge/config.json`), connected to an Xray server outside the centre (184.163.50.238). Its configuration is kept encrypted in [`proxmox/xray-bridge/`](../proxmox/xray-bridge/) ([guide](guides/proxmox-host.md#xray-bridge)). VPN traffic comes out from pve: towards the centre's VLANs from 10.10.10.10, so with the rights of VLAN 10, and towards the rest from 10.85.2.127 on the cégep network (fw01's WAN for the softphones). The bridge resolves divertissementestrie.ca and cde.lan through fw01, so the published names work from a connected PC. fw01 also forwards WAN TCP 443 to 10.10.20.200, but nothing answers at that address: as of November 9, 2026, no inspected VM runs Xray and the forwarding rule shows no traffic. Remote access as described in this log isn't in service yet.
-- **MQTT:** mqtt01 listens on 1883/TCP, without TLS, with accounts and access rules. TLS on 8883 is still to be done; until then, rule 3 has no effect ([guide](guides/mosquitto.md)).
+- **MQTT:** mqtt01 listens on 1883/TCP, without TLS, with accounts and access rules. TLS on 8883 is still to be done; until then, rule 3 has no effect ([guide](guides/mosquitto.md)). The connected devices join VLAN 60 through the Wi-Fi access point `CDE-IoT`: a Raspberry Pi 5 (`lilguy`, 10.10.60.2, plugged into pve's nic2) that bridges its Wi-Fi and its Ethernet port. No ESP32 module is connected yet. The Pi's clock isn't synchronized, since VLAN 60 only lets mqtt01 reach fw01's NTP.
 - **Website:** the public site runs on k3s01 (`k8s/web`), and web01 runs the same site on Apache, PHP and MariaDB as the development server (`ansible/lamp.yml`), with its own database. ctrl-iac backs up the public site's database and posters every night (`ansible/sauvegarde-site.yml`), through the Kubernetes API (rule 1, TCP 6443).
 - **Netdata:** the nine Linux servers stream their metrics to mon01, which serves the dashboard (`ansible/netdata.yml`, [guide](guides/netdata.md)).
 - **Media:** Jellyfin runs on media01 (Debian package) and is published by proxy01. The `jellyfin` role (`ansible/site.yml`, group `media`) installs it and mounts the 250 GB media disk on `/srv/media`, with the `media` group it shares with the \*arr suite. AMP runs on game01 (`ansible/amp.yml`) and is published by proxy01, without a game server for now: the cégep's DNS filter blocks Minecraft's domains ([AMP guide](guides/amp.md)). Sonarr, Radarr, Prowlarr and qBittorrent run on media01 (`ansible/arr.yml`), linked together but without any indexer (team decision), and are published by proxy01 ([\*arr guide](guides/arr.md)).
@@ -116,6 +117,7 @@ Each staff workstation is assigned to a specific use and always receives the sam
 | ESP32-AD               | Alexy Després's module                                                     | 60   | 10.10.60.12          | Fixed address    |
 | ESP32-JL               | Joshua Leclerc's module                                                    | 60   | 10.10.60.13          | Fixed address    |
 | ESP32-LV               | Loucas Viens's module                                                      | 60   | 10.10.60.14          | Fixed address    |
+| AP-IOT (`lilguy`)      | Raspberry Pi 5 (N.-A. Anillo): Wi-Fi access point `CDE-IoT` (WPA2, 2.4 GHz) bridged into VLAN 60, on pve's nic2 | 60 | 10.10.60.2 | DHCP reservation |
 
 ## 10.2 Ports, Services and Firewall Rules
 
@@ -131,7 +133,7 @@ The following table lists the listening ports of each service and the networks a
 | 10.10.20.200 | Xray VPN server (not deployed yet)                      | 443/TCP                                                            | Internet (port forwarding)               |
 | dc01        | DNS                                                      | 53/UDP and TCP                                                     | VLANs 10 and 20                          |
 | dc01        | Kerberos, LDAP, SMB, RPC, NTP                            | 88, 135, 389, 445, 3268, 49152 to 65535/TCP; 88, 123, 389/UDP      | VLAN 20                                  |
-| dc01        | DHCP                                                     | 67/UDP                                                             | VLAN 20; VLAN 40 (relayed by fw01)       |
+| dc01        | DHCP                                                     | 67/UDP                                                             | VLAN 20; VLANs 10, 40 and 60 (relayed by fw01)       |
 | dc01        | OpenSSH and WinRM administration                         | 22, 5985/TCP                                                       | VLAN 20; 22 also from VLAN 10            |
 | mail01      | Email submission and retrieval (IMAP, TLS not in use)    | 587, 143/TCP                                                       | VLAN 20                                  |
 | mail01      | Email exchange with the Internet                         | 25/TCP                                                             | Internet (if an MX record is published)  |
@@ -245,7 +247,7 @@ The rules use the following aliases:
 | Block and log | VLAN 40 | `PRIVES`    | All                  | Rule 14, also blocks the cégep network |
 | Allow         | VLAN 40 | Any         | TCP `WEB`            | Rule 8      |
 
-DHCP relay: fw01 relays the DHCP requests of VLAN 40, and of VLAN 10 since v1.16, to dc01 (10.10.20.10); pfSense allows the relayed traffic on its own.
+DHCP relay: fw01 relays the DHCP requests of VLAN 40, of VLAN 10 since v1.16 and of VLAN 60 since v1.20, to dc01 (10.10.20.10); pfSense allows the relayed traffic on its own.
 
 **OPT3 — VLAN 60 (connected devices)**
 
