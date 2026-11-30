@@ -32,3 +32,11 @@
   ansible.builtin.service:
     name: netfilter-persistent
     enabled: true
+
+# Fichier a part : FreePBX regenere jail.local.
+- name: Adresses jamais bannies par fail2ban
+  ansible.builtin.template:
+    src: fail2ban.local.j2
+    dest: /etc/fail2ban/jail.d/cde.local
+    mode: "0644"
+  notify: Recharger fail2ban

@@ -112,7 +112,7 @@ The first run takes 20 to 40 minutes, almost all of it the FreePBX installer. Af
 2. Applies a local patch, [`installateur.patch`](../../ansible/roles/freepbx/files/installateur.patch): the uninstall script of one commercial module (`oracle_connector`) fails and used to stop the whole installation. The patch continues and deletes the module's leftover files.
 3. Runs the installer with `--opensourceonly --nochrony --skipversion`; the base role keeps managing the clock. The file `/root/.freepbx-installe` marks a finished installation.
 4. Creates the `admin` account, the extensions (`fwconsole bulkimport`), the ring group and the French prompts. Sets the audio through Asterisk and the number of devices per extension, and the WAN address and local networks for the PCs behind fw01. The prompts are under a Creative Commons license (June Wallack/Digium), like Asterisk's English ones.
-5. Writes the host firewall (`/etc/iptables/rules.v4` and `rules.v6`).
+5. Writes the host firewall (`/etc/iptables/rules.v4` and `rules.v6`) and the addresses fail2ban never blocks.
 
 ## Host firewall
 
@@ -124,7 +124,7 @@ The first run takes 20 to 40 minutes, almost all of it the FreePBX installer. Af
 | Xray VPN exit (pve, `10.85.2.127`), forwarded by fw01 | SIP (5060), RTP (10000 to 20000) |
 | Anything else                         | Dropped                   |
 
-fail2ban, installed by FreePBX, also blocks addresses that fail to log in too often.
+fail2ban, installed by FreePBX, also blocks addresses that fail to log in too often, except the VPN's exit, `10.85.2.127` (`freepbx_fail2ban_ignorer` in the role, written to `/etc/fail2ban/jail.d/cde.local`). Every PC comes from that address: one PC with a wrong password would otherwise cut off all the softphones for 30 minutes.
 
 ## Opening the web interface from a laptop
 
@@ -145,7 +145,6 @@ Then open `https://localhost:8444/admin` and accept the self-signed certificate.
 | A change made in the web interface has no effect     | Click **Apply Config**, or run `sudo fwconsole reload`.                                 |
 | A PC doesn't register                                | The Xray client isn't in TUN mode, or fw01's forwarding is missing. `pjsip show contacts` lists nothing from `10.85.2.127`. |
 | A PC registers but there's no sound                  | fw01 doesn't forward UDP 10000 to 20000, or fw01's WAN address changed (see above).     |
-| Every PC softphone stops at the same time            | fail2ban (jail `asterisk-iptables`) blocked `10.85.2.127` for 30 minutes after 5 failed logins: all the PCs share that address. Fix the PC with the wrong password first, then `sudo fail2ban-client set asterisk-iptables unbanip 10.85.2.127`. |
 | Asterisk is stopped after `fwconsole restart`        | That command checks before Asterisk has finished stopping, and fails. Run `sudo fwconsole start`. To restart, use `sudo fwconsole stop --immediate && sudo fwconsole start`. |
 | `voip01` doesn't answer at all after a rebuild       | fw01 still has the old VM's MAC address: it expires after about 20 minutes, or as soon as `voip01` sends traffic. |
 | The installer failed                                 | Its log is in `/var/log/pbx/freepbx17-install-*.log`. It can be run again: it skips what is already installed. |

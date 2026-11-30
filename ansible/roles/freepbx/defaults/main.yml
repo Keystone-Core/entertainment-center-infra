@@ -47,6 +47,15 @@ freepbx_reseaux_web:
 freepbx_rtp_debut: 10000
 freepbx_rtp_fin: 20000
 
+# Adresses que fail2ban ne bannit jamais. Tous les PC du VPN arrivent de
+# 10.85.2.127 : sans cette exception, 5 mots de passe errones sur un seul PC
+# couperaient tous les softphones pendant 30 minutes. Le VPN exige deja ses
+# propres cles, et cette adresse ne joint voip01 qu'en SIP et RTP.
+freepbx_fail2ban_ignorer:
+  - 127.0.0.1/8
+  - ::1
+  - 10.85.2.127          # Pont Xray sur pve (sortie du VPN)
+
 # Les PC passent par le VPN Xray et joignent voip01 par une redirection de
 # ports sur l'adresse WAN de fw01. Asterisk annonce cette adresse aux
 # appareils hors des reseaux locaux, et 10.10.20.20 aux autres.
