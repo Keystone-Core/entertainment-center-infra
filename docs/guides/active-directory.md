@@ -1,6 +1,6 @@
 # Active Directory
 
-`dc01` (`10.10.20.10`, Windows Server) is the domain controller of `cde.lan`: directory, DNS and DHCP. The structure of the domain (OUs, groups, employee accounts, password policy, session lock) is created by [`windows/structure-ad.ps1`](../../windows/structure-ad.ps1) (task T4.1).
+`dc01` (`10.10.20.10`, VM 100, named `Windows-Server` in Proxmox, Windows Server 2025 Standard evaluation) is the domain controller of `cde.lan`: directory, DNS and DHCP. The structure of the domain (OUs, groups, employee accounts, password policy, session lock) is created by [`windows/structure-ad.ps1`](../../windows/structure-ad.ps1) (task T4.1).
 
 ## Structure
 
@@ -27,15 +27,15 @@ The accounts use generic first names, one per staff workstation:
 
 The public workstations (VLAN 40) don't join the domain (network log, section 10.1). The OUs are protected from accidental deletion.
 
-**Domain password policy:** 12 characters minimum, complexity on, last 10 passwords remembered, expiry after 180 days, account locked for 15 minutes after 5 failed attempts.
+**Domain password policy:** 12 characters minimum, complexity on, last 10 passwords remembered, expiry after 180 days, account locked for 15 minutes after 5 failed attempts within 15 minutes. The minimum age stays at Windows' default, 1 day.
 
 **GPO "CDE - Verrouillage de session"** (linked to `Employes`): the screen locks after 10 minutes of inactivity and asks for the password.
 
-**GPO "CDE - Microsoft Defender Antivirus"** (linked to `CDE` and `Domain Controllers`, task T4.5): manages Defender without Defender for Endpoint licences. Real-time protection, a daily quick scan at 2:00, cloud protection and blocking of dangerous websites. Computer settings only apply to machines under those OUs, so a workstation left in the default `Computers` container doesn't get it. It is created by [`windows/gpo-defender.ps1`](../../windows/gpo-defender.ps1), which works like `structure-ad.ps1`.
+**GPO "CDE - Microsoft Defender Antivirus"** (linked to `CDE` and `Domain Controllers`, task T4.5): manages Defender without Defender for Endpoint licences. Real-time protection and behaviour monitoring, a daily quick scan at 2:00, cloud protection at the high level, blocking of potentially unwanted apps and of dangerous websites, and the quarantine emptied after 30 days. Computer settings only apply to machines under those OUs, so a workstation left in the default `Computers` container doesn't get it. It is created by [`windows/gpo-defender.ps1`](../../windows/gpo-defender.ps1), which runs like `structure-ad.ps1` (`-Simulation`, safe to run again) and also puts back any of its values changed by hand.
 
 ## Running the script
 
-The script only creates what is missing and never modifies or deletes anything else, so it can be run again after any change to its data. Run it on `dc01` as a domain administrator, in PowerShell:
+The script only creates what is missing, and puts back the password policy and the values of the lock GPO if they were changed by hand. It never modifies or deletes anything else, so it can be run again after any change to its data. Run it on `dc01` as a domain administrator, in PowerShell:
 
 ```powershell
 .\structure-ad.ps1 -Simulation    # shows what would be created
@@ -69,7 +69,7 @@ Enable-ADAccount loucas
 
 **Departure:** the account is disabled, removed from its groups and moved to `CDE/Anciens`. Its description keeps the date and its former role. Nothing is deleted.
 
-After each file, the script writes an HTML report to `Rapports` and the temporary passwords to `Mots-de-passe`, then moves the file to `Traites`. Password files are deleted after 7 days; hand the passwords out before then.
+After each file, the script writes an HTML report to `Rapports` and the temporary passwords to `Mots-de-passe`, then moves the file to `Traites`. Password files are deleted after 7 days; hand the passwords out before then. Only the last 60 reports are kept.
 
 ### The CSV File
 
@@ -168,7 +168,7 @@ On `dc01`, as a domain administrator, from `C:\Scripts`:
 
 ## Staff workstations
 
-The four staff workstations are Windows 11 VMs on `pve`, in VLAN 20, created by [`windows/creer-postes.sh`](../../windows/creer-postes.sh) (run as root on `pve`; it only creates the VMs that don't exist):
+The four staff workstations are Windows 11 VMs on `pve`, in VLAN 20, created by [`windows/creer-postes.sh`](../../windows/creer-postes.sh) (run as root on `pve`; it only creates the VMs that don't exist, and inserts the Windows ISO in those that don't have it yet):
 
 | VM    | Name        | Account   | Role                     |
 | ----- | ----------- | --------- | ------------------------ |
@@ -177,9 +177,9 @@ The four staff workstations are Windows 11 VMs on `pve`, in VLAN 20, created by 
 | 20103 | `pc-sup-01` | `joshua`  | Technical support        |
 | 20104 | `pc-dev-01` | `alexy`   | Multipurpose workstation |
 
-Each VM has UEFI, TPM 2.0, 2 vCPU, 4 GB of RAM, a 64 GB VirtIO disk and the VirtIO drivers CD. They are created **off and without a system**:
+Each VM has UEFI, TPM 2.0, 2 vCPU, 4 GB of RAM, a 64 GB VirtIO disk, the VirtIO drivers CD and the QEMU guest agent enabled. They don't start with `pve`. They are created **off and without a system**:
 
-1. **Windows 11 ISO:** Windows 11 Pro, Enterprise or Education (Home can't join a domain), for example Windows 11 Enterprise evaluation. Upload it to `local` → ISO Images on `pve`, then insert it in the four VMs:
+1. **Windows 11 ISO:** Windows 11 Pro, Enterprise or Education (Home can't join a domain). The four VMs were installed in Windows 11 Pro from `Windows11_Client_x64_fr-ca_26300_9457.iso` (French, Canada). Upload the ISO to `local` → ISO Images on `pve`, then insert it in the four VMs:
 
    ```bash
    WIN_ISO=<file name>.iso ./creer-postes.sh
@@ -187,7 +187,7 @@ Each VM has UEFI, TPM 2.0, 2 vCPU, 4 GB of RAM, a 64 GB VirtIO disk and the Virt
 
 2. **Install Windows** from the VM console. When no disk shows up, *Load driver* → VirtIO CD → `vioscsi\w11\amd64`. Create a local account during the installation.
 3. **VirtIO tools:** run `virtio-win-guest-tools.exe` from the VirtIO CD (network driver and QEMU guest agent).
-4. **Check the network:** `ipconfig /all` must show an address in `10.10.20.x`, gateway `10.10.20.1` and DNS server `10.10.20.10`; `nslookup cde.lan` must answer.
+4. **Check the network:** `ipconfig /all` must show an address in `10.10.20.x` from `dc01`'s DHCP, gateway `10.10.20.1` and DNS server `10.10.20.10`; `nslookup cde.lan` must answer.
 5. **Join the domain** with the workstation's name (below), then log on as `CDE\<account>` once the account is activated.
 
 ## Joining a server or a workstation
@@ -201,11 +201,13 @@ Add-Computer -DomainName cde.lan -OUPath 'OU=Serveurs,OU=CDE,DC=cde,DC=lan' -Cre
 Add-Computer -DomainName cde.lan -NewName PC-GER-01 -OUPath 'OU=Personnel,OU=Postes,OU=CDE,DC=cde,DC=lan' -Credential (Get-Credential) -Restart
 ```
 
-## Status (November 9, 2026)
+## Status (November 30, 2026)
 
-- Structure, accounts, password policy and GPOs: created and checked; a further run of the scripts changes nothing.
-- **Accounts:** the four employee accounts are active.
-- **Employee import (T5.4):** installed on November 16, 2026. Tested through the scheduled task with two test accounts, since deleted: arrivals, a departure, a second run of the same file (nothing changed), and lines in error (unknown department, unknown person, the built-in `Administrator` refused). The drop from a management workstation through the share hasn't been tested yet.
+Read back from `dc01` and `pve` on November 30, 2026, without changing anything:
+
+- **Structure, accounts, password policy and GPOs:** as described above. The OUs are protected; `CDE - Verrouillage de session` is linked to `Employes`; `CDE - Microsoft Defender Antivirus` is linked to `CDE` and `Domain Controllers`. A further run of the scripts changes nothing.
+- **Accounts:** the four employee accounts are active, each in `GG-Employes` and its department's group. No account is in `Anciens`.
+- **Employee import (T5.4):** installed on November 16, 2026. The task "CDE - Import des employes" is enabled, runs every 15 minutes as `SYSTEM` (`-Dossier C:\CDE\Employes`), and its last run ended with code 0. `C:\Scripts\Importer-Employes.ps1` and the demo files in `C:\Scripts\demo` are the same as in the repository. The folders `A-traiter`, `Traites` and `Mots-de-passe` are empty, and `modele-employes.csv` is at the root of the share. Tested through the scheduled task with two test accounts, since deleted: arrivals, a departure, a second run of the same file (nothing changed), and lines in error (unknown department, unknown person, the built-in `Administrator` refused). The drop from a management workstation through the share hasn't been tested yet.
 - **Member servers:** none yet. `mail01` (VM 103) and `bkp01` (VM 2013) are still in a workgroup (J. Leclerc). `tick01` runs Debian and doesn't join the domain.
-- **Workstations:** the four VMs run Windows 11, are joined to the domain and are in `Postes/Personnel`. They have no QEMU guest agent, so Proxmox can't query them. Physical workstations can't connect until a physical port is added to `vmbr1` (network log, section 10.1).
-- **`dc01`:** OpenSSH and WinRM are running. The service account `svc-dhcp` stays in the default `Users` container.
+- **Workstations:** the four VMs run Windows 11 Pro, are joined to the domain and are in `Postes/Personnel`. Their guest agent is enabled: `pc-ger-01` was on and answered it; the three others were off. They get their address from the VLAN 20 scope of `dc01`, without a reservation; their DNS records were `10.10.20.202` (`pc-ger-01`) to `10.10.20.205` (`pc-dev-01`). Physical workstations can't connect yet: no physical port of `pve` carries VLAN 20 (`nic1` only takes VLAN 10 from the switch, see the [Proxmox host guide](proxmox-host.md)).
+- **`dc01`:** OpenSSH and WinRM are running. The service account `svc-dhcp` stays in the default `Users` container. Its Windows Server evaluation had about 126 days left, until early April 2027.

@@ -134,3 +134,7 @@ Each PC shows up as `<n>/sip:<n>@10.85.2.127:<port>`, with the status **Avail**.
 | Calls out work, but the PC never rings | The firewall prompt was refused, or only Private was ticked. In Windows Security → Firewall → **Allow an app through firewall**, tick MicroSIP for Private and Public |
 | The voicemail doesn't react to the PIN | In MicroSIP's **Settings**, set **DTMF Method** to RFC2833 |
 | Another person's PC keeps going offline | Two PCs use the same extension: the last one to register pushes the other off. Each person keeps their own extension |
+
+## Status
+
+As of November 30, 2026, nobody has followed this guide on a Windows PC yet: the first person to do it should go through the [tests](#4-tests) and report what happens. The path itself works: a test SIP client registered through the VPN, passed the echo test and rang the desk phone on November 11. The reception's desk phone is unplugged for now, so a call to `102` or `600` only rings the PCs.
