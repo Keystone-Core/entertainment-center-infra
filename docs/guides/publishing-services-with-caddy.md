@@ -9,7 +9,7 @@
 | Host          | `proxy01` (VM 8010), `10.10.80.10`, VLAN 80 (DMZ)                                             |
 | Domain        | `divertissementestrie.ca`, DNS hosted by Cloudflare                                          |
 | Certificates  | Let's Encrypt, DNS challenge through the Cloudflare API: no inbound port is needed            |
-| Binary        | Caddy with the `caddy-dns/cloudflare` module, built by caddyserver.com                       |
+| Binary        | Caddy 2.11.7 with the `caddy-dns/cloudflare` module, built by caddyserver.com. The package from Caddy's apt repository provides the service and the `caddy` user; its own binary is moved aside to `/usr/bin/caddy.default` (`dpkg-divert`) |
 | Configuration | `/etc/caddy/Caddyfile`, generated from `caddy_sites` in [`ansible/inventory/host_vars/proxy01.yml`](../../ansible/inventory/host_vars/proxy01.yml) |
 | API token     | `/etc/caddy/caddy.env` on `proxy01` (root:caddy, mode 640), never in the repository          |
 
@@ -78,7 +78,7 @@ The DMZ only lets web traffic out, so Caddy can't query Cloudflare's name server
 
 ## Published sites
 
-Every site is open to VLANs 10 and 20 only.
+Every site is open to VLANs 10 and 20 only; a PC on the Xray VPN counts as VLAN 10, since the VPN comes out from `pve`'s address `10.10.10.10`. On November 30, 2026, these 14 sites were in `/etc/caddy/Caddyfile` on `proxy01`, and fw01 resolved each name to `10.10.80.10`.
 
 | Address                                  | Service       | Upstream                                 | Firewall (DMZ)                                  |
 | ---------------------------------------- | ------------- | ---------------------------------------- | ----------------------------------------------- |
@@ -97,7 +97,7 @@ Every site is open to VLANs 10 and 20 only.
 | `https://www.divertissementestrie.ca`        | Website       | `10.10.20.31:80` (Traefik)               | Rule 4                                          |
 | `https://phpmyadmin.divertissementestrie.ca` | phpMyAdmin    | `10.10.20.31:80` (Traefik)               | Rule 4                                          |
 
-The public certificates of the HTTPS upstreams are in [`ansible/files/ca/`](../../ansible/files/ca/). If a service replaces its certificate, copy the new one there and run the playbook, or Caddy answers `502`. pfSense's expires in April 2027.
+The public certificates of the HTTPS upstreams are in [`ansible/files/ca/`](../../ansible/files/ca/). If a service replaces its certificate, copy the new one there and run the playbook, or Caddy answers `502`. pfSense's expires on April 26, 2027; the Proxmox, FreePBX and Veeam ones run until 2036.
 
 pfSense refuses a name it doesn't know: its public name is in *System → Advanced → Admin Access → Alternate Hostnames*.
 
@@ -119,7 +119,7 @@ caddy list-modules | grep cloudflare
 | The name doesn't resolve                 | The host override on pfSense (fw01 clients) or the zone on dc01 (Windows clients).           |
 | `403`                                    | The client's network isn't in the site's `reseaux`.                                         |
 | `502 Bad Gateway`                        | The service isn't running, the firewall blocks `proxy01` → upstream, or the upstream's certificate no longer matches the copy in `ansible/files/ca/`. |
-| Unreachable from home                    | Public access isn't set up: fw01's WAN TCP 443 already goes to the Xray VPN. Connect through the VPN. |
+| Unreachable from home                    | Public access isn't set up: fw01's WAN is on the cégep network (`10.85.2.16`), not on the Internet, and its TCP 443 is reserved for the planned Xray server (network log, section 10.3). Connect through the Xray VPN (Hiddify in VPN mode). |
 
 ## Updating Caddy
 

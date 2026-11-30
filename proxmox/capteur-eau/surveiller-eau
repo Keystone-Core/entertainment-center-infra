@@ -1,0 +1,118 @@
+#!/bin/bash
+# Surveillance du capteur d'eau (Raspberry Pi lilguy, 10.10.60.2), sur pve.
+# Arrete pve proprement (VM comprises) si le capteur voit de l'eau pendant
+# DELAI secondes de suite. Voir proxmox/capteur-eau/README.md.
+#
+# Securites :
+#   - le Pi verifie, a chaque lecture "eau", que les fils + et - du module
+#     sont branches (sinon il repond "alim-debranchee", pas "eau") ;
+#   - un autotest complet tourne toutes les AUTOTEST secondes tant que c'est
+#     sec ; sans autotest reussi depuis le demarrage, pas d'arret ;
+#   - Pi injoignable ou reponse inattendue : avertissement, jamais d'arret ;
+#   - le fichier /etc/cde/arret-eau.desactive bloque l'arret.
+#
+# Test sans materiel : TEST_LECTURES="sec sec eau eau ..." surveiller-eau
+set -u
+
+CONF=/etc/cde/capteur-eau.conf
+DESACTIVE=/etc/cde/arret-eau.desactive
+MODE=simulation      # simulation : journalise seulement ; reel : arrete pve
+DELAI=30             # secondes d'eau continue avant l'arret
+INTERVALLE=5         # secondes entre deux lectures
+AUTOTEST=60          # secondes entre deux autotests (seulement quand c'est sec)
+PI=nicolas_anillo@10.10.60.2
+CLE=/root/.ssh/capteur_eau
+HOTES=/etc/cde/capteur-eau.known_hosts
+[ -f "$CONF" ] && . "$CONF"
+
+# Mode test : lectures injectees, jamais d'arret, rythme accelere.
+TEST=${TEST_LECTURES:-}
+if [ -n "$TEST" ]; then
+    read -ra LECTURES <<< "$TEST"
+    I=0
+    MODE=simulation
+    DELAI=${TEST_DELAI:-3}
+    INTERVALLE=1
+fi
+
+# Journal : le prefixe <N> donne la priorite a la ligne (2 critique,
+# 4 avertissement, 6 information).
+journal() { echo "<$1>$2"; }
+
+# Met la reponse du Pi dans REP (pas de sous-shell : le compteur du mode
+# test doit avancer).
+appeler() {
+    if [ -n "$TEST" ]; then
+        if [ "$1" = autotest ]; then REP=${TEST_AUTOTEST:-autotest-ok}; return; fi
+        if [ "$I" -ge "${#LECTURES[@]}" ]; then journal 6 "fin du test"; exit 0; fi
+        REP=${LECTURES[$I]}
+        I=$((I + 1))
+        return
+    fi
+    REP=$(timeout 15 ssh -n -i "$CLE" -o BatchMode=yes -o ConnectTimeout=5 \
+        -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOTES" \
+        "$PI" "$1" 2>/dev/null | head -n 1)
+}
+
+etat=""             # dernier etat journalise
+debut_eau=0         # debut de l'episode d'eau en cours (0 = pas d'eau)
+dernier_autotest=0
+autotest_ok=0       # 1 des qu'un autotest a reussi depuis le demarrage
+alerte_faite=0      # l'episode d'eau en cours a deja ete traite
+
+journal 6 "demarrage : mode $MODE, arret apres ${DELAI} s d'eau, lecture toutes les ${INTERVALLE} s"
+while true; do
+    maintenant=$(date +%s)
+    appeler lire
+    case "$REP" in
+        sec)
+            if [ "$debut_eau" != 0 ]; then journal 6 "plus d'eau : episode termine"; fi
+            debut_eau=0; alerte_faite=0
+            [ "$etat" != sec ] && journal 6 "capteur : sec"
+            etat=sec
+            if [ $((maintenant - dernier_autotest)) -ge "$AUTOTEST" ]; then
+                dernier_autotest=$maintenant
+                appeler autotest
+                if [ "$REP" = autotest-ok ]; then
+                    [ "$autotest_ok" = 0 ] && journal 6 "autotest reussi : capteur verifie"
+                    autotest_ok=1
+                else
+                    journal 4 "autotest echoue (${REP:-pas de reponse}) : verifier le capteur"
+                fi
+            fi
+            ;;
+        eau)
+            if [ "$debut_eau" = 0 ]; then
+                debut_eau=$maintenant
+                journal 4 "EAU detectee : arret de pve si elle reste ${DELAI} s"
+            fi
+            etat=eau
+            duree=$((maintenant - debut_eau))
+            if [ "$duree" -ge "$DELAI" ] && [ "$alerte_faite" = 0 ]; then
+                alerte_faite=1
+                if [ "$autotest_ok" = 0 ]; then
+                    journal 4 "eau depuis ${duree} s, mais aucun autotest reussi depuis le demarrage : pas d'arret"
+                elif [ -e "$DESACTIVE" ]; then
+                    journal 4 "eau depuis ${duree} s, mais l'arret est desactive ($DESACTIVE)"
+                elif [ "$MODE" = reel ]; then
+                    journal 2 "EAU depuis ${duree} s : arret de pve et de ses VM"
+                    wall "EAU detectee par le capteur du centre : arret de pve" 2>/dev/null
+                    sync
+                    shutdown -h now "Eau detectee par le capteur du centre"
+                    exit 0
+                else
+                    journal 2 "SIMULATION : eau depuis ${duree} s, pve aurait ete arrete"
+                fi
+            fi
+            ;;
+        s-debranche|alim-debranchee)
+            [ "$etat" != "$REP" ] && journal 4 "capteur : $REP (pas d'arret possible tant que ce n'est pas corrige)"
+            etat=$REP; debut_eau=0; alerte_faite=0
+            ;;
+        *)
+            [ "$etat" != injoignable ] && journal 4 "Pi injoignable ou reponse inattendue (${REP:-vide}) : pas d'arret"
+            etat=injoignable; debut_eau=0; alerte_faite=0
+            ;;
+    esac
+    sleep "$INTERVALLE"
+done

@@ -19,7 +19,7 @@ One file per team member: a full demo of their part of the project, with the exp
 
 Since November 16, 2026, the Xray VPN leads straight to the centre's VLANs (with the rights of VLAN 10) and resolves the internal names: with the VPN on (Hiddify in VPN mode, Tailscale off), open `https://<name>.divertissementestrie.ca` or `ssh dc01.cde.lan` directly, without a tunnel.
 
-Before that, every demo went through the Xray VPN and `ctrl-iac`, the control station in VLAN 10. One SSH tunnel opens the web interfaces published by `proxy01`, and the names have to point to it in the browser (in Firefox or Zen, `about:config`, `network.dns.localDomains`):
+A VPN client that only carries the cégep network (Alexy's laptop, for example) still goes through `ctrl-iac`, the control station in VLAN 10, as every demo did before. One SSH tunnel opens the web interfaces published by `proxy01`, and the names have to point to it in the browser (in Firefox or Zen, `about:config`, `network.dns.localDomains`):
 
 ```bash
 ssh -N -L 8443:10.10.80.10:443 ctrl-iac
@@ -29,4 +29,4 @@ ssh -N -L 8443:10.10.80.10:443 ctrl-iac
 www.divertissementestrie.ca,phpmyadmin.divertissementestrie.ca,freepbx.divertissementestrie.ca,pfsense.divertissementestrie.ca
 ```
 
-Then open `https://<name>.divertissementestrie.ca:8443`. The certificates are real (Let's Encrypt), so there's no warning.
+Add any other published name to that list the same way (`proxmox`, `jellyfin`, `homarr`, `osticket`...: the full list is in the [Caddy guide](../guides/publishing-services-with-caddy.md)). Then open `https://<name>.divertissementestrie.ca:8443`. The certificates are real (Let's Encrypt), so there's no warning.

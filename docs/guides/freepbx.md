@@ -6,6 +6,7 @@
 | --------------- | --------------------------------------------------------------------------------------- |
 | Host            | `voip01` (VM 2020), `10.10.20.20`, VLAN 20, 2 vCPU, 4 GB RAM, 32 GB disk                 |
 | System          | Debian 12: FreePBX 17 doesn't support Debian 13 (`debian = 12` in `terraform/hosts.tf`)  |
+| Versions        | FreePBX 17.0.33 (framework 17.0.33.4), Asterisk 22.11.0                                  |
 | Modules         | Open source only (installer option `--opensourceonly`): no Sangoma account needed       |
 | Web interface   | `https://freepbx.divertissementestrie.ca/admin` from VLANs 10 and 20; `https://10.10.20.20/admin` from VLAN 10 (self-signed certificate) |
 | SIP             | `10.10.20.20:5060`, UDP, from VLAN 20. FreePBX doesn't enable SIP over TCP by default    |
@@ -78,7 +79,7 @@ The PCs reach the phone system from anywhere through the Xray VPN, which relays 
 
 Each PC needs:
 
-1. The Xray client must be in **TUN mode** (also called VPN mode), not system proxy: a proxy only carries web traffic, not SIP and audio. `10.85.0.0/16` must go through the VPN.
+1. The Xray client (Hiddify) must be in **TUN mode** (also called VPN mode), not system proxy: a proxy only carries web traffic, not SIP and audio. `10.85.0.0/16` must go through the VPN.
 2. Install a softphone: [MicroSIP](https://www.microsip.org/) on Windows (step by step, with the tests: [Softphone on Windows](softphone-windows.md)), Linphone on Linux (`pkgs.linphone` on NixOS; choose "SIP account", not a linphone.org account).
 3. Enter the server `10.85.2.16`, the extension and its password, transport UDP.
 
@@ -119,7 +120,7 @@ The first run takes 20 to 40 minutes, almost all of it the FreePBX installer. Af
 | From                                  | To `voip01`               |
 | ------------------------------------- | ------------------------- |
 | VLAN 10                               | SSH (22), web (80, 443)   |
-| `proxy01`                             | Web (80, 443), for a future Caddy site |
+| `proxy01`                             | Web (80, 443): `freepbx.divertissementestrie.ca` through Caddy |
 | VLAN 20                               | SIP (5060), RTP (10000 to 20000) |
 | Xray VPN exit (pve, `10.85.2.127`), forwarded by fw01 | SIP (5060), RTP (10000 to 20000) |
 | Anything else                         | Dropped                   |
@@ -142,13 +143,15 @@ One failed SIP login can count up to 4 times (a test with an unknown user gave 2
 
 ## Opening the web interface from a laptop
 
-Through `ctrl-iac`, which is in VLAN 10:
+With the Xray VPN on (Hiddify in VPN mode), open `https://freepbx.divertissementestrie.ca/admin`: the VPN has the rights of VLAN 10 and resolves the centre's names. Log in as `admin` with the password from `/root/.cde-secrets/voip01/admin`.
+
+Without the VPN's names, go through `ctrl-iac`, which is in VLAN 10:
 
 ```bash
 ssh -N -L 8444:10.10.20.20:443 ctrl-iac
 ```
 
-Then open `https://localhost:8444/admin` and accept the self-signed certificate. Log in as `admin` with the password from `/root/.cde-secrets/voip01/admin`.
+Then open `https://localhost:8444/admin` and accept the self-signed certificate.
 
 ## Troubleshooting
 
@@ -163,3 +166,11 @@ Then open `https://localhost:8444/admin` and accept the self-signed certificate.
 | Asterisk is stopped after `fwconsole restart`        | That command checks before Asterisk has finished stopping, and fails. Run `sudo fwconsole start`. To restart, use `sudo fwconsole stop --immediate && sudo fwconsole start`. |
 | `voip01` doesn't answer at all after a rebuild       | fw01 still has the old VM's MAC address: it expires after about 20 minutes, or as soon as `voip01` sends traffic. |
 | The installer failed                                 | Its log is in `/var/log/pbx/freepbx17-install-*.log`. It can be run again: it skips what is already installed. |
+
+## Status
+
+As of November 30, 2026:
+
+- **No device is registered.** The reception's desk phone is unplugged: pve's `nic0` has no link, and `10.10.20.122` doesn't answer.
+- **The PC softphones work end to end** with a test SIP client through the VPN (registration, echo test, a call that rings the desk phone, November 11), but nobody has held a real conversation on MicroSIP or Linphone yet.
+- `ansible-playbook freepbx.yml` changes nothing (`changed=0`).

@@ -17,5 +17,5 @@ The following table presents the situation at week zero, before the start of the
 | Actual cost to date                    | $0      |
 | Remaining to commit (before reserve)   | $9,350  |
 | Remaining contingency reserve          | $935    |
-| Total price offered to the client      | $17,667 |
-| Projected gross margin                 | $7,382  |
+| Total price offered to the client      | $17,677 |
+| Projected gross margin                 | $7,392  |

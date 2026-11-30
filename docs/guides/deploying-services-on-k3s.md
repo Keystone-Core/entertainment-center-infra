@@ -4,6 +4,8 @@
 
 Every service in the [network log](../10-network-log.md) already has its own VM. Run a service on k3s only if it isn't planned on a VM, or after agreeing with the owner of that service.
 
+Today the cluster runs one application: the centre's public website, in the `web` namespace ([`k8s/web/`](../../k8s/web/), described in its [README](../../k8s/web/README.md)). ctrl-iac backs up its database and posters every night (`ansible/sauvegarde-site.yml`).
+
 ## The cluster
 
 | Item          | Value                                                                                  |
@@ -12,10 +14,11 @@ Every service in the [network log](../10-network-log.md) already has its own VM.
 | Version       | k3s `v1.36.5+k3s1` (`k3s_version` in the role defaults)                                 |
 | API           | `https://10.10.20.31:6443`                                                             |
 | kubectl       | `/usr/local/bin/kubectl` and `/root/.kube/config` on `ctrl-iac`                         |
-| Ingress       | Traefik, IngressClass `traefik` (default), listening on `10.10.20.31:80` and `:443`     |
+| Ingress       | Traefik 3.7 (k3s's bundled chart), IngressClass `traefik` (default), listening on `10.10.20.31:80` and `:443` |
 | Storage       | StorageClass `local-path` (default), volumes stored on `k3s01` in `/var/lib/rancher/k3s/storage` |
 | Load balancer | ServiceLB, which opens `LoadBalancer` ports on `10.10.20.31`                           |
 | Helm          | Built-in Helm controller (`HelmChart` resources), no `helm` CLI needed                 |
+| Other parts   | CoreDNS, metrics-server (`kubectl top`), flannel for the pod network (`10.42.0.0/16`)   |
 
 ## How a request reaches a service
 
@@ -29,15 +32,17 @@ flowchart LR
 
 Caddy on `proxy01` handles TLS and forwards the request to Traefik on port 80, keeping the original `Host` header. Traefik picks the Ingress whose `host` matches it and sends the request to that Ingress's Service. Every service on k3s therefore shares the same upstream, and only the hostname tells them apart.
 
-Firewall rule 4 allows only `proxy01` to reach port 80 on `k3s01` from the other VLANs, and the host firewall on `k3s01` does the same inside VLAN 20 (see section 10.2 of the network log). Ingresses don't need TLS: Caddy already handles it.
+Firewall rule 4 allows only `proxy01` to reach port 80 on `k3s01` from the other VLANs (see section 10.2 of the network log). Inside VLAN 20, traffic doesn't go through fw01 and `k3s01` has no host firewall, so the other VLAN 20 hosts can still reach port 80 directly. Ingresses don't need TLS: Caddy already handles it.
+
+ServiceLB forwards the requests to Traefik with the node's address, so an application sees every client as `10.42.0.1`. Read the client's real address from the `X-Forwarded-For` header that Caddy and Traefik add.
 
 ## Getting a shell with kubectl
 
-kubectl is set up on `ctrl-iac`, which you reach through the Proxmox host:
+kubectl is set up on `ctrl-iac` by the `k3s` role. From VLAN 10 or the Xray VPN, SSH straight to it; otherwise go through the Proxmox host ([details](terraform-and-ansible.md#reaching-it)):
 
 ```bash
-ssh root@10.85.2.127          # pve
-pct exec 110 -- bash -l       # root shell on ctrl-iac
+ssh root@10.10.10.20          # ctrl-iac, from VLAN 10 or the VPN
+# or: ssh root@10.85.2.127, then pct exec 110 -- bash -l
 kubectl get nodes
 ```
 
@@ -111,7 +116,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: whoami.example          # the hostname proxy01 serves
+    - host: whoami.divertissementestrie.ca   # the name proxy01 serves
       http:
         paths:
           - path: /
@@ -148,28 +153,30 @@ Wait until the pod is `Running` and `1/1` ready.
 The firewall only lets `proxy01` reach Traefik's port 80, so test it from `k3s01` itself, through SSH from `ctrl-iac`:
 
 ```bash
-ssh -i ~/.ssh/ansible_cde ansible@10.10.20.31 curl -s -H 'Host: whoami.example' http://127.0.0.1/
+ssh -i ~/.ssh/ansible_cde ansible@10.10.20.31 curl -s -H 'Host: whoami.divertissementestrie.ca' http://127.0.0.1/
 ```
 
 Or stay on `ctrl-iac` and use HTTPS: rule 1 lets VLAN 10 reach `k3s01` on 443, where Traefik answers with its own self-signed certificate, hence `-k`:
 
 ```bash
-curl -k --resolve whoami.example:443:10.10.20.31 https://whoami.example/
+curl -k --resolve whoami.divertissementestrie.ca:443:10.10.20.31 https://whoami.divertissementestrie.ca/
 ```
 
 whoami answers with the request it received. A `404 page not found` means that Traefik found no route for that hostname (see [Troubleshooting](#troubleshooting)).
 
 ### 4. Publish it through proxy01
 
-Ask the owner of `proxy01` to add a site block to the Caddy configuration:
+Add the site to `caddy_sites` in [`ansible/inventory/host_vars/proxy01.yml`](../../ansible/inventory/host_vars/proxy01.yml), with Traefik as upstream, like `www` and `phpmyadmin`:
 
-```caddy
-whoami.<domain> {
-    reverse_proxy 10.10.20.31:80
-}
+```yaml
+  - nom: whoami
+    upstream: 10.10.20.31:80
+    reseaux: *vlans_internes
 ```
 
-Caddy passes the `Host` header through by default, so the Ingress `host` must be exactly the name of the Caddy site. The name must also resolve to `proxy01` in the internal DNS.
+Then add the internal DNS records and run `caddy.yml`, as described in [publishing services with Caddy](publishing-services-with-caddy.md#publishing-a-service). `k3s01` is already in `SERVICES_HTTP` and port 80 in `PORTS_HTTP`, so the firewall needs no change.
+
+Caddy passes the `Host` header through by default, so the Ingress `host` must be exactly the name of the Caddy site (`whoami.divertissementestrie.ca`). An Ingress can list a second, internal name too, as `k8s/web` does with `web.cde.lan`.
 
 ## Keeping data
 
@@ -217,7 +224,8 @@ spec:
             claimName: data
 ```
 
-- The volume is a folder on the disk of `k3s01`. It isn't replicated, so it is only as safe as the backups of VM 2031.
+- The volume is a folder on the disk of `k3s01`. It isn't replicated, and VM 2031 isn't backed up (Proxmox has no backup job, and Veeam doesn't cover it): back the data up yourself, as `ansible/sauvegarde-site.yml` does for the website.
+- `local-path` doesn't enforce the requested size: a volume can grow until the 64 GB disk of `k3s01` is full.
 - The `local-path` reclaim policy is `Delete`: deleting the PVC, or the namespace that contains it, permanently deletes the data.
 - The PVC stays `Pending` until a pod uses it. This is normal.
 

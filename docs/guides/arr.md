@@ -1,6 +1,6 @@
 # \*arr Suite and qBittorrent
 
-`media01` runs the \*arr suite next to Jellyfin (task T7.2):
+`media01` runs the \*arr suite next to [Jellyfin](jellyfin.md) (task T7.2):
 
 - **Prowlarr** manages the indexers, the sites that are searched for releases.
 - **Sonarr** (series) and **Radarr** (films) find episodes and films, then file them where Jellyfin reads them.
@@ -17,7 +17,7 @@ The `arr` Ansible role ([`ansible/arr.yml`](../../ansible/arr.yml)) installs the
 
 | Item     | Value                                                                                                   |
 | -------- | ------------------------------------------------------------------------------------------------------- |
-| Host     | `media01` (VM 2040), `10.10.20.40`, VLAN 20, 4 vCPU, 4 GB RAM                                           |
+| Host     | `media01` (VM 2040), `10.10.20.40`, VLAN 20, Debian 13, 4 vCPU, 4 GB RAM, 32 GB system disk             |
 | Account  | `admin` in all four. Password generated on `ctrl-iac`: `/root/.cde-secrets/media01/arr-admin`           |
 | API keys | On `ctrl-iac`: `/root/.cde-secrets/media01/sonarr-api`, `radarr-api` and `prowlarr-api`                 |
 | Media    | `/srv/media/films` and `/srv/media/series` (Jellyfin's libraries), `/srv/media/telechargements` (qBittorrent), all on the 250 GB media disk |
@@ -77,3 +77,7 @@ curl -s http://127.0.0.1:8989/ping                            # {"status": "OK"}
 sudo ls /var/lib/sonarr/logs/                                 # each application's logs
 ls -la /srv/media/telechargements
 ```
+
+## Status
+
+As of November 30, 2026, the four applications are running at the versions above, Prowlarr has no indexer, `/srv/media/telechargements` is empty, and `ansible-playbook arr.yml --check` changes nothing.

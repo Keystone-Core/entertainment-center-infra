@@ -1,0 +1,70 @@
+#!/bin/bash
+# Capteur d'eau du centre (module LM393 + plaque) sur le Raspberry Pi lilguy.
+# pve l'appelle par SSH avec une cle limitee a ce script (voir
+# proxmox/capteur-eau/README.md dans le depot).
+#
+# Branchement :  + du module -> broche 35 (GPIO19, alimente par le Pi)
+#                S du module -> broche 37 (GPIO26)
+#                - du module -> broche 25 (GND)     A : non branche
+#
+# Repond une seule ligne :
+#   lire     -> sec | eau | s-debranche | alim-debranchee
+#   autotest -> autotest-ok | autotest-echec coupe=<0|1> remis=<0|1> alim=<0|1>
+set -u
+ALIM=19
+SIGNAL=26
+
+lev() { pinctrl lev "$1"; }
+
+alimenter() {
+    if ! pinctrl get $ALIM | grep -q ' op dh'; then
+        pinctrl set $ALIM op dh
+        sleep 0.5   # le comparateur se stabilise apres la mise sous tension
+    fi
+}
+
+# Les fils + et - sont-ils branches ? Broche 35 en entree avec tirage haut :
+# le potentiometre du module, branche entre + et -, la tire a 0 seulement si
+# les deux fils sont branches. Un fil debranche laisse la broche a 1.
+alim_branchee() {
+    pinctrl set $ALIM ip pu
+    sleep 0.02
+    local v
+    v=$(lev $ALIM)
+    pinctrl set $ALIM op dh
+    sleep 0.5
+    [ "$v" = 0 ]
+}
+
+lire() {
+    alimenter
+    local bas haut
+    pinctrl set $SIGNAL ip pd; sleep 0.02; bas=$(lev $SIGNAL)
+    pinctrl set $SIGNAL ip pu; sleep 0.02; haut=$(lev $SIGNAL)
+    # La broche suit le tirage interne : rien ne la tient, le fil S est debranche.
+    if [ "$bas" = 0 ] && [ "$haut" = 1 ]; then echo s-debranche; return; fi
+    if [ "$haut" = 1 ]; then echo sec; return; fi
+    # Signal a 0 : de l'eau, ou un module sans courant (fil + ou - debranche).
+    if ! alim_branchee; then echo alim-debranchee; return; fi
+    # Le module est bien alimente : on relit apres sa remise sous tension.
+    if [ "$(lev $SIGNAL)" = 0 ]; then echo eau; else echo sec; fi
+}
+
+autotest() {
+    local coupe remis alim
+    pinctrl set $SIGNAL ip pu
+    pinctrl set $ALIM op dl; sleep 0.3; coupe=$(lev $SIGNAL)
+    pinctrl set $ALIM op dh; sleep 0.5; remis=$(lev $SIGNAL)
+    if alim_branchee; then alim=0; else alim=1; fi
+    if [ "$coupe" = 0 ] && [ "$remis" = 1 ] && [ "$alim" = 0 ]; then
+        echo autotest-ok
+    else
+        echo "autotest-echec coupe=$coupe remis=$remis alim=$alim"
+    fi
+}
+
+case "${SSH_ORIGINAL_COMMAND:-${1:-lire}}" in
+    lire) lire ;;
+    autotest) autotest ;;
+    *) echo "commande inconnue"; exit 2 ;;
+esac

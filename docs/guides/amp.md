@@ -4,12 +4,14 @@
 
 | Item       | Value                                                                                   |
 | ---------- | --------------------------------------------------------------------------------------- |
-| Host       | `game01` (VM 8020), `10.10.80.20`, VLAN 80 (DMZ), Debian 13, 4 vCPU, 16 GB              |
+| Host       | `game01` (VM 8020), `10.10.80.20`, VLAN 80 (DMZ), Debian 13, 4 vCPU, 16 GB RAM, 100 GB disk |
 | Version    | AMP 2.8.0.10 ("Proteus")                                                                |
 | Panel      | `https://amp.divertissementestrie.ca` from VLANs 10 and 20 (Caddy, then `game01:8080`)  |
 | Management instance | `ADS01`, port 8080, account `admin`                                            |
 | Licence    | Activated in the panel by L. Viens; never in the repository or on `ctrl-iac`            |
-| Game servers | None for now (team decision, November 20, 2026). The Minecraft test instance `DivertissementEstrie01` stays in the panel, without its server files |
+| Game servers | None for now (team decision, November 20, 2026). The Minecraft test instance `DivertissementEstrie01` stays in the panel: its AMP instance runs (port 8081, local only), but without the Minecraft server files, so nothing listens on 25565 |
+| Ports      | 8080: `ADS01`, on every address. 2223 and 2224: AMP's built-in SFTP for `ADS01` and the test instance, on every address, but no firewall rule opens them to the other VLANs |
+| Java       | Temurin 8, 11, 17, 21 and 25, from the Adoptium repository                              |
 | Service    | `ampinstmgr` starts the instances at boot                                               |
 
 ## The `amp` Role
@@ -68,3 +70,7 @@ sudo -u amp ampinstmgr status                      # instances and their state
 ls /home/amp/.ampdata/instances/                   # ADS01 and the game servers
 tail -n 50 /home/amp/.ampdata/instances/*/AMP_Logs/AMPLOG_*.log
 ```
+
+## Status
+
+As of November 30, 2026, `ADS01` and the test instance are running (`ampinstmgr status`), no game server is installed, and `ansible-playbook amp.yml --check` changes nothing.

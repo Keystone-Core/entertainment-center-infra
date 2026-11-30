@@ -6,12 +6,13 @@ Netdata watches the resources of the nine Linux servers (task T3.3). Each server
 | ----------------- | --------------------------------------------------------------------------------------------- |
 | Parent            | `mon01` (VM 2022), `10.10.20.22`, port 19999                                                   |
 | Children          | dash01, game01, k3s01, media01, mqtt01, proxy01, voip01, web01                                 |
-| Version           | Netdata 2.12, from the official repository: Debian 13 no longer packages it, and Debian 12 has 1.37 from 2022 |
+| Version           | Netdata 2.12.3 on every server, from the official repository (`repo.netdata.cloud`): Debian 13 no longer packages it, and Debian 12 has 1.37 from 2022 |
 | Dashboard         | `http://10.10.20.22:19999`, from VLAN 10 and VLAN 20                                           |
 | One server        | `http://10.10.20.22:19999/host/<name>/`, for example `/host/voip01/`                           |
 | History           | On `mon01` (dbengine, on disk). The children keep only an hour in memory                       |
 | Alerts            | Raised by `mon01` for every server (more than 100 rules each: CPU, memory, disk, network, services) |
 | Netdata Cloud     | Turned off, as are the anonymous statistics: nothing leaves the centre                        |
+| Files             | `/etc/netdata/netdata.conf` and `stream.conf` (written by the role), `cloud.conf` (Cloud off), `.opt-out-from-anonymous-statistics` |
 
 ## Opening the dashboard
 
@@ -77,3 +78,7 @@ The playbook does `mon01` first, so it's ready when the children connect. A seco
 | A server is missing from `mirrored_hosts` | It can't reach `mon01:19999` (firewall rule 6 for VLANs 60 and 80), or its key doesn't match. On the server: `sudo journalctl -u netdata | grep -i stream` |
 | The dashboard answers "access denied" | The browser's address isn't in VLAN 10, VLAN 20 or `proxy01`. Use the SSH tunnel |
 | A server appears but grayed out in the overview | The five-server limit of the dashboard: open `/host/<name>/` |
+
+## Status
+
+As of November 30, 2026, all nine servers stream to `mon01`, which had no active alert. `ansible-playbook netdata.yml --check` changes nothing.
