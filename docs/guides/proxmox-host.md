@@ -98,7 +98,7 @@ After changing `/etc/xray-bridge/config.json` on `pve`:
 
 ## Water Sensor
 
-A water sensor in the rack is wired to the Raspberry Pi `lilguy` (`10.10.60.2`). The `surveiller-eau` service on `pve` reads it over SSH every 5 seconds and shuts `pve` down cleanly, VMs first, if it detects water for 30 seconds in a row. The Pi also checks that the sensor's wires are connected, so a loose wire never passes for water. The service runs in simulation mode until it's switched to real shutdowns. Wiring, safety checks and commands: [`proxmox/capteur-eau`](../../proxmox/capteur-eau/README.md).
+A water sensor in the rack is wired to the Raspberry Pi `lilguy` (`10.10.60.2`). The `surveiller-eau` service on `pve` reads it over SSH every 5 seconds and shuts `pve` down cleanly, VMs first, if it detects water for 30 seconds in a row. The Pi also checks that the sensor's wires are connected, so a loose wire never passes for water. Real shutdowns are on since November 30, 2026; `/etc/cde/arret-eau.desactive` blocks them during maintenance. Wiring, safety checks and commands: [`proxmox/capteur-eau`](../../proxmox/capteur-eau/README.md).
 
 ## Storage
 

@@ -46,11 +46,12 @@ Never power the module from 5 V: its `S` output would then bring 5 V to a GPIO p
 
 ## Status (November 30, 2026)
 
-Running on `pve` in **simulation** mode. Checked:
+Running on `pve` in **real** mode (`MODE=reel`): water for 30 seconds shuts `pve` down. The configuration used for the tests is kept in `/etc/cde/capteur-eau.conf.simulation`. Checked:
 
 - Self-test on the module: 3 out of 3 (power cut: `S` = 0; power back: `S` = 1); wire check: pin 35 held at 0 by the module.
 - From `pve`: `lire` answers `sec`, `autotest` answers `autotest-ok`, and any other command (`id`, `cat /etc/shadow`) is refused.
 - Test mode, five cases: water for the full delay (would shut down), a sensor never verified (no shutdown), loose wire and Pi unreachable (warnings only), short water (nothing), shutdown disabled (no shutdown).
+- The service in simulation, then in real mode: "capteur : sec" and "autotest reussi".
 
 Not tested yet: real water, and an actually loose `+` or `-` wire.
 
@@ -64,7 +65,7 @@ touch /etc/cde/arret-eau.desactive        # disable the shutdown (maintenance, t
 rm /etc/cde/arret-eau.desactive           # enable it again
 ```
 
-To switch to real shutdowns, set `MODE=reel` in `/etc/cde/capteur-eau.conf`, then run `systemctl restart surveiller-eau`. After a shutdown, someone has to power `pve` on again on site.
+`MODE=simulation` in `/etc/cde/capteur-eau.conf` only logs that `pve` would have been shut down; `MODE=reel` (the current setting) shuts it down. Run `systemctl restart surveiller-eau` after a change. After a shutdown, someone has to power `pve` on again on site.
 
 Test the logic without hardware (it never shuts anything down):
 
