@@ -79,7 +79,7 @@ The PCs reach the phone system from anywhere through the Xray VPN, which relays 
 Each PC needs:
 
 1. The Xray client must be in **TUN mode** (also called VPN mode), not system proxy: a proxy only carries web traffic, not SIP and audio. `10.85.0.0/16` must go through the VPN.
-2. Install a softphone: [MicroSIP](https://www.microsip.org/) on Windows, Linphone on Linux (`pkgs.linphone` on NixOS; choose "SIP account", not a linphone.org account).
+2. Install a softphone: [MicroSIP](https://www.microsip.org/) on Windows (step by step, with the tests: [Softphone on Windows](softphone-windows.md)), Linphone on Linux (`pkgs.linphone` on NixOS; choose "SIP account", not a linphone.org account).
 3. Enter the server `10.85.2.16`, the extension and its password, transport UDP.
 
 The VPN comes out at `10.85.2.127`: an Xray bridge runs on pve itself, on the cégep network. fw01 forwards UDP 5060 and 10000 to 20000 from that address only to `voip01`, and `voip01`'s firewall accepts it. Asterisk gives its WAN address (`10.85.2.16`) to devices outside `10.10.0.0/16`, and `10.10.20.20` to the others (`freepbx_adresse_externe` and `freepbx_reseaux_locaux` in the role). The audio always goes through Asterisk (`direct_media=no`): a direct stream between the desk phone and a PC behind fw01 wouldn't arrive.
@@ -145,6 +145,7 @@ Then open `https://localhost:8444/admin` and accept the self-signed certificate.
 | A change made in the web interface has no effect     | Click **Apply Config**, or run `sudo fwconsole reload`.                                 |
 | A PC doesn't register                                | The Xray client isn't in TUN mode, or fw01's forwarding is missing. `pjsip show contacts` lists nothing from `10.85.2.127`. |
 | A PC registers but there's no sound                  | fw01 doesn't forward UDP 10000 to 20000, or fw01's WAN address changed (see above).     |
+| Every PC softphone stops at the same time            | fail2ban (jail `asterisk-iptables`) blocked `10.85.2.127` for 30 minutes after 5 failed logins: all the PCs share that address. Fix the PC with the wrong password first, then `sudo fail2ban-client set asterisk-iptables unbanip 10.85.2.127`. |
 | Asterisk is stopped after `fwconsole restart`        | That command checks before Asterisk has finished stopping, and fails. Run `sudo fwconsole start`. To restart, use `sudo fwconsole stop --immediate && sudo fwconsole start`. |
 | `voip01` doesn't answer at all after a rebuild       | fw01 still has the old VM's MAC address: it expires after about 20 minutes, or as soon as `voip01` sends traffic. |
 | The installer failed                                 | Its log is in `/var/log/pbx/freepbx17-install-*.log`. It can be run again: it skips what is already installed. |
