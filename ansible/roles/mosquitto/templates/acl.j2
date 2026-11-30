@@ -8,4 +8,10 @@ topic read cde/commandes/#
 
 user tableau
 topic read cde/capteurs/#
+topic read cde/etat/#
 topic write cde/commandes/#
+
+# Un compte par module : %u est remplace par le nom du compte
+pattern write cde/capteurs/%u/#
+pattern write cde/etat/%u
+pattern read cde/commandes/%u/#
