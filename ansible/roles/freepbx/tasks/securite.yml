@@ -40,3 +40,17 @@
     dest: /etc/fail2ban/jail.d/cde.local
     mode: "0644"
   notify: Recharger fail2ban
+
+# FreePBX regenere logger_logfiles_additional.conf sans le journal que lit
+# fail2ban : sans lui, les echecs de connexion SIP ne sont jamais vus. Il
+# ne touche pas aux fichiers *_custom.
+- name: Journal des echecs SIP pour fail2ban
+  ansible.builtin.copy:
+    content: |
+      ; Gere par Ansible - ne pas modifier a la main
+      fail2ban => notice,security
+    dest: /etc/asterisk/logger_logfiles_custom.conf
+    owner: asterisk
+    group: asterisk
+    mode: "0664"
+  notify: Recharger les journaux d'Asterisk

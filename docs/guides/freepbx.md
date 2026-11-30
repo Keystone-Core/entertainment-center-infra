@@ -112,7 +112,7 @@ The first run takes 20 to 40 minutes, almost all of it the FreePBX installer. Af
 2. Applies a local patch, [`installateur.patch`](../../ansible/roles/freepbx/files/installateur.patch): the uninstall script of one commercial module (`oracle_connector`) fails and used to stop the whole installation. The patch continues and deletes the module's leftover files.
 3. Runs the installer with `--opensourceonly --nochrony --skipversion`; the base role keeps managing the clock. The file `/root/.freepbx-installe` marks a finished installation.
 4. Creates the `admin` account, the extensions (`fwconsole bulkimport`), the ring group and the French prompts. Sets the audio through Asterisk and the number of devices per extension, and the WAN address and local networks for the PCs behind fw01. The prompts are under a Creative Commons license (June Wallack/Digium), like Asterisk's English ones.
-5. Writes the host firewall (`/etc/iptables/rules.v4` and `rules.v6`) and the addresses fail2ban never blocks.
+5. Writes the host firewall (`/etc/iptables/rules.v4` and `rules.v6`) the log of failed SIP logins that fail2ban reads, and the addresses it never blocks.
 
 ## Host firewall
 
@@ -124,7 +124,7 @@ The first run takes 20 to 40 minutes, almost all of it the FreePBX installer. Af
 | Xray VPN exit (pve, `10.85.2.127`), forwarded by fw01 | SIP (5060), RTP (10000 to 20000) |
 | Anything else                         | Dropped                   |
 
-fail2ban, installed by FreePBX, also blocks addresses that fail to log in too often, except the VPN's exit, `10.85.2.127` (`freepbx_fail2ban_ignorer` in the role, written to `/etc/fail2ban/jail.d/cde.local`). Every PC comes from that address: one PC with a wrong password would otherwise cut off all the softphones for 30 minutes.
+fail2ban, installed by FreePBX, also blocks addresses that fail to log in too often (5 times in 10 minutes, for 30 minutes), except the VPN's exit, `10.85.2.127` (`freepbx_fail2ban_ignorer` in the role, written to `/etc/fail2ban/jail.d/cde.local`). Every PC comes from that address: one PC with a wrong password would otherwise cut off all the softphones for 30 minutes. For SIP, fail2ban reads `/var/log/asterisk/fail2ban`, which the role turns on in `/etc/asterisk/logger_logfiles_custom.conf`: FreePBX's own logger settings leave it out, and before November 30, 2026, failed SIP logins were never blocked.
 
 ## Opening the web interface from a laptop
 
