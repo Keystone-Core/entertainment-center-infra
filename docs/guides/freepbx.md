@@ -124,9 +124,18 @@ The first run takes 20 to 40 minutes, almost all of it the FreePBX installer. Af
 | Xray VPN exit (pve, `10.85.2.127`), forwarded by fw01 | SIP (5060), RTP (10000 to 20000) |
 | Anything else                         | Dropped                   |
 
-fail2ban, installed by FreePBX, also blocks an address for 30 minutes after 5 failures within 10 minutes. Two settings in the role make it work with the phones:
+fail2ban, installed by FreePBX, also blocks an address for 30 minutes after a few failed logins: 5 for SIP and the web interface (on every port), 3 for SSH. Two settings in the role make it work with the team's network:
 
-- **The VPN's exit is never blocked:** `10.85.2.127` is in `freepbx_fail2ban_ignorer`, written to `/etc/fail2ban/jail.d/cde.local`. Every PC comes from that address, so one PC with a wrong password would otherwise cut off all the softphones.
+- **Shared addresses are never blocked.** Each one carries several people's traffic, so one wrong password would cut all of them off. Behind a relay, fail2ban couldn't block the real person anyway: the connection comes from the relay. They're in `freepbx_fail2ban_ignorer`, written to `/etc/fail2ban/jail.d/cde.local`:
+
+  | Address | Whose traffic |
+  | ------- | ------------- |
+  | `10.85.2.127` | pve's Xray bridge towards fw01: the PC softphones |
+  | `10.10.10.10` | pve in VLAN 10: SSH and HTTPS of every PC on the VPN |
+  | `10.10.10.20` | `ctrl-iac`: Ansible, and the SSH tunnels to the web interface |
+  | `10.10.80.10` | `proxy01`: `freepbx.divertissementestrie.ca` through Caddy |
+
+  The team's laptops on the switch keep their own address, so they can still be blocked one by one.
 - **Failed SIP logins are logged where fail2ban reads them,** in `/var/log/asterisk/fail2ban`, turned on in `/etc/asterisk/logger_logfiles_custom.conf`. FreePBX's own logger settings leave that log out: before November 30, 2026, failed SIP logins were never blocked.
 
 One failed SIP login can count up to 4 times (a test with an unknown user gave 24 matches for 6 attempts), so a desk phone with a wrong password gets blocked after about 2 attempts.
