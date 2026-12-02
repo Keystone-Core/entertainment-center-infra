@@ -1,0 +1,7 @@
+---
+# Lancer a part : ansible-playbook code-boutons.yml
+# Le courtier (site.yml, role mosquitto) doit etre en place avant.
+- name: Verification des codes a deux boutons (T6.2)
+  hosts: mqtt01
+  roles:
+    - code_boutons

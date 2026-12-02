@@ -1,0 +1,71 @@
+---
+- name: Client MQTT pour Python
+  ansible.builtin.apt:
+    name: python3-paho-mqtt
+    state: present
+
+- name: Compte systeme du service
+  ansible.builtin.user:
+    name: code-boutons
+    system: true
+    shell: /usr/sbin/nologin
+    create_home: false
+
+# Codes generes au premier passage et gardes sur le poste de controle,
+# dans {{ code_boutons_secrets }} : jamais dans le depot ni les journaux.
+- name: Dossier des codes sur le poste de controle
+  ansible.builtin.file:
+    path: "{{ code_boutons_secrets }}"
+    state: directory
+    mode: "0700"
+  delegate_to: localhost
+  become: false
+
+- name: Codes des modules
+  ansible.builtin.set_fact:
+    code_boutons_codes: "{{ code_boutons_codes | default({}) | combine({item:
+      lookup('ansible.builtin.password', code_boutons_secrets ~ '/code-' ~ item ~ ' length=10 chars=12')}) }}"
+  loop: "{{ code_boutons_modules }}"
+  no_log: true
+
+- name: Script de verification
+  ansible.builtin.copy:
+    src: verifier-code
+    dest: /usr/local/bin/verifier-code
+    mode: "0755"
+  notify: Redemarrer code-boutons
+
+- name: Dossier de configuration
+  ansible.builtin.file:
+    path: /etc/code-boutons
+    state: directory
+    owner: root
+    group: code-boutons
+    mode: "0750"
+
+- name: Configuration (compte MQTT et codes)
+  ansible.builtin.template:
+    src: config.json.j2
+    dest: /etc/code-boutons/config.json
+    owner: root
+    group: code-boutons
+    mode: "0640"
+  no_log: true
+  diff: false
+  notify: Redemarrer code-boutons
+
+- name: Service systemd
+  ansible.builtin.template:
+    src: code-boutons.service.j2
+    dest: /etc/systemd/system/code-boutons.service
+    mode: "0644"
+  notify: Redemarrer code-boutons
+
+- name: Appliquer les changements avant de demarrer
+  ansible.builtin.meta: flush_handlers
+
+- name: Service demarre et active
+  ansible.builtin.systemd_service:
+    name: code-boutons
+    state: started
+    enabled: true

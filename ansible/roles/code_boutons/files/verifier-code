@@ -1,0 +1,98 @@
+#!/usr/bin/python3
+"""Verifie les codes a deux boutons des modules ESP32 (T6.2).
+
+Un module publie {"id": n, "code": "1212..."} sur cde/capteurs/<compte>/code ;
+la reponse {"id": n, "ok": true|false} part sur cde/commandes/<compte>/resultat.
+Apres trop d'echecs de suite, le module est bloque un moment (seulement 1024
+codes possibles). Les codes n'apparaissent jamais dans le journal.
+
+Usage : verifier-code /etc/code-boutons/config.json
+"""
+import hmac
+import json
+import logging
+import re
+import sys
+import time
+
+import paho.mqtt.client as mqtt
+
+log = logging.getLogger("verifier-code")
+FORMAT_CODE = re.compile(r"[12]{10}")
+
+
+class Verificateur:
+    def __init__(self, config):
+        self.codes = config["codes"]
+        self.essais_max = config["essais_max"]
+        self.blocage = config["blocage_secondes"]
+        self.etats = {}
+
+    def juger(self, module, ident, code):
+        """Rend (accepte, raison) et tient le compte des echecs du module."""
+        etat = self.etats.setdefault(module, {"echecs": 0, "bloque_jusqua": 0.0, "dernier": None})
+        # Un message QoS 1 peut arriver deux fois : meme reponse, sans compter d'echec
+        if etat["dernier"] and etat["dernier"][0] == ident:
+            return etat["dernier"][1], "doublon"
+        maintenant = time.monotonic()
+        if maintenant < etat["bloque_jusqua"]:
+            accepte, raison = False, "bloque"
+        elif not FORMAT_CODE.fullmatch(code):
+            accepte, raison = False, "format invalide"
+        elif hmac.compare_digest(code, self.codes[module]):
+            accepte, raison = True, "bon code"
+        else:
+            accepte, raison = False, "mauvais code"
+        if accepte:
+            etat["echecs"] = 0
+        elif raison != "bloque":
+            etat["echecs"] += 1
+            if etat["echecs"] >= self.essais_max:
+                etat["echecs"] = 0
+                etat["bloque_jusqua"] = maintenant + self.blocage
+                raison += f", {module} bloque {self.blocage} s"
+        etat["dernier"] = (ident, accepte)
+        return accepte, raison
+
+
+def main():
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s", stream=sys.stdout)
+    with open(sys.argv[1] if len(sys.argv) > 1 else "/etc/code-boutons/config.json") as f:
+        config = json.load(f)
+    verif = Verificateur(config)
+
+    def connecte(client, userdata, flags, reason_code, properties):
+        if reason_code.is_failure:
+            log.error("connexion refusee par le courtier : %s", reason_code)
+            return
+        client.subscribe("cde/capteurs/+/code", qos=1)
+        log.info("connecte comme %s, modules : %s", config["compte"], ", ".join(sorted(verif.codes)))
+
+    def message(client, userdata, msg):
+        if msg.retain:
+            return
+        module = msg.topic.split("/")[2]
+        if module not in verif.codes:
+            log.warning("code recu d'un module sans code : %s", module)
+            return
+        try:
+            essai = json.loads(msg.payload)
+            ident, code = essai["id"], str(essai["code"])
+        except (ValueError, KeyError, TypeError):
+            log.warning("%s : message illisible", module)
+            return
+        accepte, raison = verif.juger(module, ident, code)
+        client.publish(f"cde/commandes/{module}/resultat", json.dumps({"id": ident, "ok": accepte}), qos=1)
+        log.info("%s : essai %s, %s", module, ident, raison)
+
+    client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id="verifier-code")
+    client.username_pw_set(config["compte"], config["mot_de_passe"])
+    client.on_connect = connecte
+    client.on_message = message
+    client.reconnect_delay_set(1, 30)
+    client.connect(config["hote"], config["port"], keepalive=60)
+    client.loop_forever(retry_first_connection=True)
+
+
+if __name__ == "__main__":
+    main()

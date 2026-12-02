@@ -1,0 +1,6 @@
+---
+- name: Redemarrer code-boutons
+  ansible.builtin.systemd_service:
+    name: code-boutons
+    state: restarted
+    daemon_reload: true

@@ -12,7 +12,7 @@ My part of the project is the Linux side: creating the servers as code, running 
 | T3.1 VoIP              | FreePBX on `voip01`: four extensions, a ring group, French voicemail, a real IP phone and softphones on the PCs through the VPN                    | [`ansible/roles/freepbx`](../../ansible/roles/freepbx), [guide](../guides/freepbx.md)           | Done  |
 | T3.3 Netdata           | The nine Linux servers send their metrics to `mon01`, which keeps the history, raises the alerts and serves the dashboard                          | [`ansible/roles/netdata`](../../ansible/roles/netdata), [guide](../guides/netdata.md)           | Done  |
 | T5.2 Automation script | `sauvegarde-site`: a nightly backup of the website, checked by loading it into a scratch database                                                  | [`ansible/roles/sauvegarde_site`](../../ansible/roles/sauvegarde_site), [guide](../guides/website.md#nightly-backup-t52) | Done  |
-| T6.2 ESP32 module      | A two-button code (10 presses) checked over MQTT by a service on `mqtt01`, with a buzzer for the answer                                            | Not in the repository yet                                                                       | To do |
+| T6.2 ESP32 module      | A two-button code (10 presses) checked over MQTT by a service on `mqtt01`; a buzzer answers and a servo unlocks the door for 60 s                 | [`esp32/code-boutons/`](../../esp32/code-boutons), [`ansible/roles/code_boutons`](../../ansible/roles/code_boutons), [guide](../guides/esp32-code-boutons.md) | In progress |
 
 Two smaller pieces support the rest:
 
@@ -279,4 +279,4 @@ Without restoring for real, show the safety: `sauvegarde-site restore <name>` ch
 - **Password emails** from the website need an account on `mail01` (Joshua's server). Until then, the staff give the links from **Comptes**.
 - **`ctrl-iac` isn't backed up yet:** the Terraform state, the passwords and the website backups all live there, on the same physical server. A Proxmox or Veeam backup of LXC 110 would cover it.
 - **The teammates' softphones:** the [Windows guide](../guides/softphone-windows.md) is ready, but MicroSIP hasn't been tried on their PCs yet.
-- **T6.2 (ESP32):** my module isn't built yet. On November 30, 2026, no module of the team had connected to the broker on `mqtt01`.
+- **T6.2 (ESP32):** the verifier runs on `mqtt01` and passed its tests as `esp32-04`, and the module's code is ready ([guide](../guides/esp32-code-boutons.md)). It still has to be tested on `CDE-IoT`, in the lab.
