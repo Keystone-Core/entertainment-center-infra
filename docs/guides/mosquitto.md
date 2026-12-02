@@ -18,7 +18,7 @@
 | --------- | ----------------------------------------------------------- | -------------------- |
 | `admin`   | Read and write on everything                                | Administration, tests |
 | `esp32`   | Writes `cde/capteurs/#`, reads `cde/commandes/#`            | ESP32 modules        |
-| `tableau` | Reads `cde/capteurs/#`, writes `cde/commandes/#`            | Dashboard            |
+| `tableau` | Reads `cde/capteurs/#`, writes `cde/commandes/#`            | Dashboard; the code verifier of the [button modules](esp32-code-boutons.md) |
 
 The accounts are in `ansible/inventory/group_vars/mqtt/main.yml` and the access rules in the role's `acl.j2` template.
 
@@ -79,4 +79,4 @@ As of November 30, 2026:
 - **No TLS yet.** The broker listens on 1883 without encryption. The plan is TLS on 8883 with 1883 disabled (network log, section 10.2). It takes a certificate on `mqtt01` and a `listener 8883` block in `cde.conf.j2`, and `mosquitto_port` is the variable to change.
 - **VLAN 20 can't reach the broker.** The firewall only allows 8883 from VLAN 20 (rule 3), and nothing listens on that port.
 - **No ESP32 module is connected yet.** The broker's log only shows tests from `ctrl-iac` and from `mqtt01` itself. Since November 27, the modules can join `CDE-IoT`, the Wi-Fi of the Raspberry Pi at `10.10.60.2` (pve's `nic2`), which is bridged into VLAN 60. dc01 gives them an address from `10.10.60.100` to `.199`, relayed by fw01; the plan's fixed addresses (`.11` to `.14`) still work.
-- **Work in progress, not in the repository yet.** On November 30, the role was run from a local `esp32` branch of the `ctrl-iac` clone, with uncommitted changes. `mqtt01` therefore also has one account per module, `esp32-01` to `esp32-04`, and access rules based on the account name: each one writes `cde/capteurs/<account>/#` and `cde/etat/<account>`, and reads `cde/commandes/<account>/#`. `tableau` can also read `cde/etat/#`. Once these changes are committed, the tables above must follow.
+- **Work in progress, not in the repository yet.** On November 30, the role was run from a local `esp32` branch of the `ctrl-iac` clone, committed there (`a3ca103`) but not pushed. `mqtt01` therefore also has one account per module, `esp32-01` to `esp32-04`, and access rules based on the account name: each one writes `cde/capteurs/<account>/#` and `cde/etat/<account>`, and reads `cde/commandes/<account>/#`. `tableau` can also read `cde/etat/#`. A module's number is its owner's phone extension (`esp32-04` for extension 104). Since December 1, Alexy's module uses `esp32-04` ([guide](esp32-code-boutons.md)). Once these changes are pushed, the tables above must follow.

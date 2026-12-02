@@ -65,6 +65,7 @@ Techniques de l'informatique (Computer Science Technology)
 - [Softphone on Windows](guides/softphone-windows.md): Hiddify in VPN mode and MicroSIP on a team member's PC, the tests and troubleshooting
 - [Netdata Monitoring](guides/netdata.md): the nine Linux servers streaming to `mon01`, opening the dashboard and each server's page, and running the `netdata` role
 - [Mosquitto MQTT Broker](guides/mosquitto.md): the broker on `mqtt01`, its accounts and topics, the Ansible Vault passwords and what is left for TLS
+- [ESP32 Button Code Module](guides/esp32-code-boutons.md): Alexy's T6.2 module (two buttons, a buzzer, MicroPython), its wiring, and the code verifier on `mqtt01`
 - [AMP Game Server Panel](guides/amp.md): AMP on `game01`, the `amp` role, the cégep's DNS filter and the games that get through it
 - [Jellyfin Media Server](guides/jellyfin.md): Jellyfin on `media01`, its media disk, the `jellyfin` role and its publication through `proxy01`
 - [\*arr Suite and qBittorrent](guides/arr.md): Sonarr, Radarr, Prowlarr and qBittorrent on `media01`, the `arr` role, the links between them and why no indexer is configured
