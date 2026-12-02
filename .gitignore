@@ -2,3 +2,4 @@
 *.retry
 # Mots de passe des modules ESP32 (Wi-Fi, MQTT) : jamais dans le depot
 esp32/*/secrets.py
+__pycache__/
