@@ -1,0 +1,21 @@
+---
+# Verification des codes a deux boutons (T6.2) : voir
+# docs/guides/esp32-code-boutons.md.
+
+# Modules qui ont un code : leur compte MQTT (= numero du poste, 104 ->
+# esp32-04). Chaque code est genere au premier passage dans
+# {{ code_boutons_secrets }}/code-<compte> (10 chiffres 1 ou 2). Pour en
+# choisir un, ecrire la suite dans ce fichier et relancer le playbook.
+code_boutons_modules:
+  - esp32-04          # A. Despres, poste 104
+
+code_boutons_secrets: /root/.cde-secrets/mqtt01
+
+# Le compte tableau lit cde/capteurs/# et ecrit cde/commandes/# : ce qu'il
+# faut pour lire les essais et repondre.
+code_boutons_compte: tableau
+code_boutons_mot_de_passe: "{{ vault_mqtt_tableau }}"
+
+# Bloque le module apres ce nombre d'echecs de suite.
+code_boutons_essais_max: 5
+code_boutons_blocage_secondes: 60

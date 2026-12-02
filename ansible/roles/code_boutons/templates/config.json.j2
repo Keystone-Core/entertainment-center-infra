@@ -1,0 +1,9 @@
+{{ {
+  "hote": "127.0.0.1",
+  "port": mosquitto_port | default(1883),
+  "compte": code_boutons_compte,
+  "mot_de_passe": code_boutons_mot_de_passe,
+  "essais_max": code_boutons_essais_max,
+  "blocage_secondes": code_boutons_blocage_secondes,
+  "codes": code_boutons_codes
+} | to_nice_json }}
