@@ -99,6 +99,13 @@ prochain_essai = 0
 compteur = int.from_bytes(os.urandom(2), "big")
 
 
+# Etats du Wi-Fi, pour dire pourquoi la connexion n'aboutit pas
+ETATS_WIFI = {getattr(network, n): n[5:].lower().replace("_", " ")
+              for n in ("STAT_NO_AP_FOUND", "STAT_WRONG_PASSWORD", "STAT_ASSOC_FAIL",
+                        "STAT_HANDSHAKE_TIMEOUT", "STAT_BEACON_TIMEOUT", "STAT_IDLE")
+              if hasattr(network, n)}
+
+
 def demarrer_wifi():
     if not secret("WIFI_MOT_DE_PASSE"):
         print("Wi-Fi : WIFI_MOT_DE_PASSE manque dans secrets.py")
@@ -111,9 +118,22 @@ def demarrer_wifi():
             pass
         if config.ADRESSE:
             wlan.ifconfig(config.ADRESSE)
-    if wlan.status() != network.STAT_CONNECTING:
+    etat = wlan.status()
+    if etat == network.STAT_CONNECTING:
+        return
+    if etat in ETATS_WIFI:
+        print("Wi-Fi :", config.WIFI_SSID, "-", ETATS_WIFI[etat])
+    # La puce relance la connexion seule ; l'arreter avant d'en demander une
+    # autre, sinon elle repond "Wifi Internal State Error".
+    try:
+        wlan.disconnect()
+    except OSError:
+        pass
+    try:
         print("Wi-Fi : connexion a", config.WIFI_SSID)
         wlan.connect(config.WIFI_SSID, secret("WIFI_MOT_DE_PASSE"))
+    except OSError as e:
+        print("Wi-Fi : echec,", e)
 
 
 def recevoir(sujet, message):

@@ -126,7 +126,7 @@ The first terminal shows `{"id": 1, "ok": true}`; with any other code, `"ok": fa
 
 | Symptom | Likely cause and check |
 | ------- | ---------------------- |
-| The RGB LED stays blue | No Wi-Fi: `WIFI_MOT_DE_PASSE` is empty or wrong, or `CDE-IoT` isn't in range (it's the Pi in the lab, next to `pve`) |
+| The RGB LED stays blue | No Wi-Fi. The serial output (`mpremote connect /dev/ttyACM0 repl`) says why every 10 seconds: `no ap found` means `CDE-IoT` isn't in range (it's the Pi in the lab, next to `pve`), `wrong password` means `WIFI_MOT_DE_PASSE` in `secrets.py` is wrong |
 | The RGB LED is red | Wi-Fi works, MQTT doesn't: wrong MQTT password, or `mqtt01` is down. The broker's log (`/var/log/mosquitto/mosquitto.log`) shows refused logins |
 | 1 long beep after the 10th press | No answer within 5 s: the `code-boutons` service is stopped (`systemctl status code-boutons` on `mqtt01`), or the module just lost its connection |
 | Always 3 beeps, even with the right code | The module is blocked for 60 s after 5 failures: wait. Otherwise, check the code on `ctrl-iac`, then that the verifier's log shows `bon code` |
@@ -139,5 +139,5 @@ The first terminal shows `{"id": 1, "ok": true}`; with any other code, `"ok": fa
 As of December 1, 2026:
 
 - The verifier runs on `mqtt01`. Tested from `ctrl-iac` as `esp32-04`: the right code got `"ok": true` and a wrong one `"ok": false`. A second run of the playbook changes nothing.
-- The board (ESP32-S3 N16R8: 16 MB flash, 8 MB octal PSRAM) runs MicroPython 1.29.0 with the module's code. Without the `CDE-IoT` password in `secrets.py`, it waits for Wi-Fi (blue LED); its test on `CDE-IoT`, in the lab, is still to do.
+- The board (ESP32-S3 N16R8: 16 MB flash, 8 MB octal PSRAM) runs MicroPython 1.29.0 with the module's code. Its `secrets.py` holds both passwords. Away from the lab it reports `no ap found` every 10 seconds and keeps trying; its test on `CDE-IoT`, in the lab, is still to do.
 - The `esp32-04` account comes from commit `a3ca103` on `ctrl-iac`, which isn't pushed yet.
