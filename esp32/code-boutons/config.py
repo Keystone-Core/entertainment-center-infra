@@ -24,21 +24,32 @@ SUJET_VERROU = "cde/capteurs/" + COMPTE + "/verrou"   # "ouvert" ou "ferme", ret
 # Broches de l'Adafruit Metro ESP32-S3 (D5 = GPIO5, etc.)
 BOUTON_1 = 5          # D5, l'autre patte du bouton sur GND
 BOUTON_2 = 6          # D6, l'autre patte du bouton sur GND
-BUZZER = 9            # D9 vers le + du buzzer, le - sur GND
+BUZZER = 9            # D9 vers la broche S du module buzzer ; + sur 3V3, - sur GND
 LED = 13              # D13, DEL rouge de la carte : clignote a chaque appui
 NEOPIXEL = 46         # DEL RGB de la carte : bleu = connexion, vert = en ligne, rouge = hors ligne
 SERVO = 10            # D10 vers le fil orange (signal) du SG90 ; rouge sur 5V, marron sur GND
 
-# Servomoteur SG90 qui joue le verrou de la porte : ferme au demarrage,
-# ouvert apres un bon code, refermee seul apres DUREE_OUVERTURE_S.
-SERVO_FERME = 0       # angle verrouille, en degres
-SERVO_OUVERT = 90     # angle deverrouille
+# Servomoteur qui joue le verrou de la porte : ouvert apres un bon code,
+# refermee seul apres DUREE_OUVERTURE_S.
 DUREE_OUVERTURE_S = 60
+# SG90 360 degres (rotation continue) : l'impulsion donne le sens et la vitesse
+# (1500 us = arret), pas une position. On le fait tourner SERVO_ROTATION_MS dans
+# un sens pour ouvrir, dans l'autre pour fermer, puis on coupe le signal.
+SERVO_CONTINU = True
+SERVO_IMPULSION_OUVRIR_US = 1000
+SERVO_IMPULSION_FERMER_US = 2000
+SERVO_ROTATION_MS = 300
+# SG90 classique (SERVO_CONTINU = False) : angles en degres, tenus en permanence.
+SERVO_FERME = 0
+SERVO_OUVERT = 90
 
-# Buzzer passif (il lui faut une frequence) ou actif (il sonne seul sous
-# tension). Le mode passif fait aussi sonner un buzzer actif.
-BUZZER_PASSIF = True
+# Buzzer passif (il lui faut une frequence) ou actif (il sonne seul quand on
+# l'alimente, comme le module Adeept a trois broches S, + et -).
+BUZZER_PASSIF = False
 BUZZER_FREQUENCE = 2700
+# Buzzer actif : niveau de S qui le fait sonner (1 ; 0 pour un module qui
+# sonne quand S est a GND).
+BUZZER_NIVEAU_SON = 1
 
 LONGUEUR_CODE = 10
 ANTI_REBOND_MS = 30

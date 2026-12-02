@@ -53,13 +53,14 @@ class Buzzer:
             self.pwm = machine.PWM(broche, freq=config.BUZZER_FREQUENCE, duty_u16=0)
         else:
             self.pwm = None
-            self.pin = machine.Pin(config.BUZZER, machine.Pin.OUT, value=0)
+            self.son = config.BUZZER_NIVEAU_SON
+            self.pin = machine.Pin(config.BUZZER, machine.Pin.OUT, value=1 - self.son)
 
     def _sonne(self, oui):
         if self.pwm:
             self.pwm.duty_u16(32768 if oui else 0)
         else:
-            self.pin.value(1 if oui else 0)
+            self.pin.value(self.son if oui else 1 - self.son)
 
     def bips(self, nombre, duree=150, pause=150):
         for i in range(nombre):
@@ -71,16 +72,36 @@ class Buzzer:
 
 
 class Servo:
-    """SG90 : une impulsion toutes les 20 ms, de 0,5 ms (0 degre) a 2,4 ms (180 degres)."""
+    """SG90 : une impulsion toutes les 20 ms. Classique : de 0,5 ms (0 degre) a
+    2,4 ms (180 degres). 360 degres : 1,5 ms = arret, l'ecart donne sens et vitesse."""
 
     def __init__(self, broche):
         # duty_ns dans le constructeur donne "PWM is inactive" (MicroPython 1.29) :
         # demarrer a duty_u16=0, puis regler l'impulsion avec duty_ns().
         self.pwm = machine.PWM(machine.Pin(broche), freq=50, duty_u16=0)
 
+    def arret(self):
+        """Plus d'impulsion : le servo ne bouge plus."""
+        self.pwm.duty_u16(0)
+
     def angle(self, degres):
         degres = max(0, min(180, degres))
         self.pwm.duty_ns(500000 + degres * (2400000 - 500000) // 180)
+
+    def depart(self):
+        """Au demarrage : verrouille (classique) ou immobile (360 degres)."""
+        if config.SERVO_CONTINU:
+            self.arret()
+        else:
+            self.angle(config.SERVO_FERME)
+
+    def mouvement(self, ouvrir):
+        if config.SERVO_CONTINU:
+            self.pwm.duty_ns(1000 * (config.SERVO_IMPULSION_OUVRIR_US if ouvrir else config.SERVO_IMPULSION_FERMER_US))
+            time.sleep_ms(config.SERVO_ROTATION_MS)
+            self.arret()
+        else:
+            self.angle(config.SERVO_OUVERT if ouvrir else config.SERVO_FERME)
 
 
 class Voyant:
@@ -183,18 +204,20 @@ def publier_verrou():
 
 
 def verrou(ouvrir):
-    """Tourne le servomoteur ; une ouverture (re)lance le compte a rebours."""
+    """Ouvre ou ferme ; une ouverture (re)lance le compte a rebours. Le servo ne
+    bouge qu'au changement d'etat : un servo 360 degres tournerait trop loin."""
     global porte_ouverte, fermeture
-    servo.angle(config.SERVO_OUVERT if ouvrir else config.SERVO_FERME)
     if ouvrir:
         fermeture = time.ticks_add(time.ticks_ms(), config.DUREE_OUVERTURE_S * 1000)
-    if ouvrir != porte_ouverte:
-        porte_ouverte = ouvrir
-        if ouvrir:
-            print("porte deverrouillee pour", config.DUREE_OUVERTURE_S, "s")
-        else:
-            print("porte verrouillee")
-        publier_verrou()
+    if ouvrir == porte_ouverte:
+        return
+    servo.mouvement(ouvrir)
+    porte_ouverte = ouvrir
+    if ouvrir:
+        print("porte deverrouillee pour", config.DUREE_OUVERTURE_S, "s")
+    else:
+        print("porte verrouillee")
+    publier_verrou()
 
 
 def maintenir_connexion():
@@ -249,7 +272,7 @@ def principal():
     code = ""
     dernier_appui = dernier_ping = led_eteinte = time.ticks_ms()
     voyant.etat("connexion")
-    verrou(False)
+    servo.depart()
     print("Module", config.COMPTE, "pret : bouton 1 sur GPIO", config.BOUTON_1, ", bouton 2 sur GPIO", config.BOUTON_2)
     while True:
         maintenir_connexion()

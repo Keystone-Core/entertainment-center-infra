@@ -1,6 +1,6 @@
 # ESP32 Button Code Module
 
-Alexy's connected module (task T6.2): you press two buttons 10 times in a given order, the ESP32 sends the sequence to `mqtt01` over MQTT, and a service there checks it against the stored code. The buzzer answers: **1 beep** if the code is right, **3 beeps** if it's wrong. A right code also turns an SG90 servo that plays the door lock: it unlocks the door for 60 seconds, then locks it again.
+Alexy's connected module (task T6.2): you press two buttons 10 times in a given order, the ESP32 sends the sequence to `mqtt01` over MQTT, and a service there checks it against the stored code. The buzzer answers: **1 beep** if the code is right, **3 beeps** if it's wrong. A right code also turns a servo (SG90 360°) that plays the door lock: it unlocks the door for 60 seconds, then locks it again.
 
 | Item | Value |
 | ---- | ----- |
@@ -19,7 +19,7 @@ Alexy's connected module (task T6.2): you press two buttons 10 times in a given 
 buttons ─> ESP32 (10 presses) ─Wi-Fi CDE-IoT─> mqtt01: Mosquitto ─> code-boutons service
                                                            <─ answer ─┘
 buzzer: 1 beep = right, 3 beeps = wrong, 1 long beep = no answer
-servo:  right code = unlocked (90°) for 60 s, then locked (0°)
+servo:  right code = turn to unlock, 60 s later turn back to lock
 ```
 
 | Topic | Sent by | Message |
@@ -31,23 +31,23 @@ servo:  right code = unlocked (90°) for 60 s, then locked (0°)
 
 - **On the module:** the red LED (D13) blinks at each press. A sequence left unfinished for 5 seconds is dropped. After the 10th press, the module waits up to 5 seconds for the answer; presses during the wait and the beeps don't count. The RGB LED shows the connection: blue while connecting, green when online, red when the broker can't be reached.
 - **On `mqtt01`:** the verifier only answers modules that have a code, compares in constant time, and never writes the codes to its log. There are only 2¹⁰ = 1,024 possible codes, so **after 5 wrong codes in a row, the module is blocked for 60 seconds**: every attempt gets "wrong" (3 beeps), even the right code.
-- **The lock:** the servo turns to 0° (locked) when the board starts, so a restart never leaves the door open. A right code turns it to 90° (unlocked) for 60 seconds; another right code meanwhile restarts the 60 seconds. It only opens on an answer from `mqtt01`, never on its own. The angles and the delay are in `config.py` (`SERVO_FERME`, `SERVO_OUVERT`, `DUREE_OUVERTURE_S`).
+- **The lock:** the servo is an SG90 **360°**, a continuous-rotation servo: its signal sets a direction and a speed (1.5 ms = stop), not an angle. A right code turns it one way for 0.3 seconds (unlocked), and 60 seconds later the other way for 0.3 seconds (locked); in between, the module sends no signal, so it stays still. Another right code while the door is open restarts the 60 seconds without turning it again. The module assumes the door is locked when it starts, and only opens it on an answer from `mqtt01`, never on its own. The settings are in `config.py`: `SERVO_ROTATION_MS`, the two pulses `SERVO_IMPULSION_OUVRIR_US` and `SERVO_IMPULSION_FERMER_US`, and `DUREE_OUVERTURE_S`. A regular SG90 (180°) works too with `SERVO_CONTINU = False`: it then holds the angles `SERVO_FERME` and `SERVO_OUVERT`.
 - The module reconnects on its own: it retries Wi-Fi then MQTT every 10 seconds, and keeps reading the buttons meanwhile.
 
 ## Wiring
 
-The buttons and the buzzer go between a pin of the digital header and a GND pin; the servo also takes 5 V. No resistor is needed for the buttons: the ESP32's internal pull-ups hold the pins high, and a press pulls them to GND.
+The buttons go between a pin of the digital header and a GND pin; the buzzer module and the servo also need power. No resistor is needed for the buttons: the ESP32's internal pull-ups hold the pins high, and a press pulls them to GND.
 
 | Part | One leg | Other leg |
 | ---- | ------- | --------- |
 | Button 1 | D5 (GPIO5) | GND |
 | Button 2 | D6 (GPIO6) | GND |
-| Buzzer | **+** (long leg) to D9 (GPIO9) | **−** to GND |
-| Servo SG90 | **Orange** (signal) to D10 (GPIO10), **red** to 5V | **Brown** to GND |
+| Buzzer module (Adeept, active, pins S, + and −) | **S** to D9 (GPIO9), **+** to 3V3 | **−** to GND |
+| Servo SG90 360° | **Orange** (signal) to D10 (GPIO10), **red** to 5V | **Brown** to GND |
 
 - On a four-leg push button, use two legs that are diagonally opposite: two legs on the same side may be connected inside.
-- A small buzzer runs straight off the pin (3.3 V, a few mA). A buzzer that draws more than about 20 mA, or a 5 V one, needs an NPN transistor (2N2222 with a 1 kΩ resistor on its base) between D9 and the buzzer.
-- `BUZZER_PASSIF = True` (in `config.py`) drives the buzzer with a 2.7 kHz signal, which suits a passive buzzer and also makes an active one sound. For an active buzzer, `False` gives a cleaner tone.
+- The buzzer module has its own transistor: **S** only switches it, **+** powers it. With + on D9 instead of 3V3, only the module's LED blinks, without sound. If 3V3 is too quiet, try + on 5V.
+- `BUZZER_PASSIF = False` (in `config.py`) switches the active buzzer on and off; `True` sends a 2.7 kHz tone, for a passive buzzer. `BUZZER_NIVEAU_SON = 1` means the module sounds when S is high (the Adeept module, whose LED lights then); set it to 0 for a module that sounds when S is at GND.
 - The SG90 runs on 5 V (the Metro's **5V** pin, fed by USB) and takes the 3.3 V signal as is. It draws up to about 0.7 A for an instant when it starts moving: if the board restarts when the servo moves, power the servo from a separate 5 V supply, with its GND joined to the board's GND.
 - Don't use D0 and D1 (serial port), D13 (the red LED) or GPIO0, 45 and 46 (they decide how the chip starts).
 
@@ -136,10 +136,12 @@ The first terminal shows `{"id": 1, "ok": true}`; with any other code, `"ok": fa
 | 1 long beep after the 10th press | No answer within 5 s: the `code-boutons` service is stopped (`systemctl status code-boutons` on `mqtt01`), or the module just lost its connection |
 | Always 3 beeps, even with the right code | The module is blocked for 60 s after 5 failures: wait. Otherwise, check the code on `ctrl-iac`, then that the verifier's log shows `bon code` |
 | A press counts twice, or not at all | A loose wire, or a button between two legs that are connected inside: use diagonal legs |
-| Nothing sounds | Buzzer reversed (+ goes to D9), or an active buzzer that needs more current: try `BUZZER_PASSIF = False`, or add a transistor |
-| The servo doesn't move | Its wires: orange on D10, red on 5V (not 3V3), brown on GND. It only moves on a right code, and at startup if it wasn't at 0° |
+| The buzzer module's LED blinks, but nothing sounds | **+** isn't powered: S goes to D9, + to 3V3 (or 5V), − to GND |
+| The buzzer sounds all the time and stops when it should beep | The module sounds when S is low: `BUZZER_NIVEAU_SON = 0` in `config.py` |
+| The servo doesn't move | Its wires: orange on D10, red on 5V (not 3V3), brown on GND. It only moves when the lock opens or closes |
+| The servo keeps spinning | A 360° servo with `SERVO_CONTINU = False`: the angles are read as speeds. Set `SERVO_CONTINU = True` |
 | The board restarts when the servo moves | The servo's current spike drops the supply: power it from a separate 5 V source, GNDs joined |
-| The lock turns the wrong way or too far | Change `SERVO_FERME` and `SERVO_OUVERT` (0 to 180) in `config.py`, then copy it to the board |
+| The lock turns too far, not enough, or the wrong way | 360° servo: change `SERVO_ROTATION_MS`, or swap the two `SERVO_IMPULSION_*_US` values. Regular servo: `SERVO_FERME` and `SERVO_OUVERT` (0 to 180). Then copy `config.py` to the board |
 | `mpremote` can't open `/dev/ttyACM0` | Permissions: `sudo`, or the `dialout` group |
 
 ## Status
@@ -147,5 +149,6 @@ The first terminal shows `{"id": 1, "ok": true}`; with any other code, `"ok": fa
 As of December 1, 2026:
 
 - The verifier runs on `mqtt01`. Tested from `ctrl-iac` as `esp32-04`: the right code got `"ok": true` and a wrong one `"ok": false`. A second run of the playbook changes nothing.
-- The board (ESP32-S3 N16R8: 16 MB flash, 8 MB octal PSRAM) runs MicroPython 1.29.0 with the module's code. The servo signal was checked on D10 (0.5 ms at 0°, 1.45 ms at 90°, 2.4 ms at 180°, 50 Hz) and the buzzer's on D9 (2.7 kHz). Its `secrets.py` holds both passwords. Away from the lab it reports `no ap found` every 10 seconds and keeps trying; its test on `CDE-IoT`, in the lab, is still to do.
+- The board (ESP32-S3 N16R8: 16 MB flash, 8 MB octal PSRAM) runs MicroPython 1.29.0 with the module's code. Its `secrets.py` holds both passwords. Away from the lab it reports `no ap found` every 10 seconds and keeps trying.
+- **Tested at home on December 1**, the module on a phone hotspot and the laptop relaying to the broker through `ctrl-iac` (`ssh -L <laptop address>:1883:10.10.60.10:1883 ctrl-iac`, with port 1883 opened for a moment in the laptop's firewall): the module connected as `esp32-04`, the right code and a wrong one got the right answers, with the real buttons too, and the 360° servo unlocked then locked. The test on `CDE-IoT`, in the lab, is still to do.
 - The `esp32-04` account comes from commit `a3ca103` on `ctrl-iac`, which isn't pushed yet.
