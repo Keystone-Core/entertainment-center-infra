@@ -1,6 +1,6 @@
 # Button Code Module (T6.2)
 
-MicroPython code of Alexy's ESP32 module: two buttons, 10 presses, checked by the `code-boutons` service on `mqtt01`; the buzzer gives 1 beep for a right code, 3 for a wrong one.
+MicroPython code of Alexy's ESP32 module: two buttons, 10 presses, checked by the `code-boutons` service on `mqtt01`; the buzzer gives 1 beep for a right code, 3 for a wrong one, and a right code turns the SG90 servo to unlock the door for 60 seconds.
 
 | File | Contents |
 | ---- | -------- |

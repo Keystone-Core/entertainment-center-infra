@@ -1,5 +1,6 @@
 # Module a deux boutons (T6.2) : un code de 10 appuis, verifie par mqtt01.
-# Bon code : 1 bip. Mauvais code : 3 bips. Pas de reponse du serveur : 1 bip long.
+# Bon code : 1 bip, et le servomoteur deverrouille la porte pour 60 s.
+# Mauvais code : 3 bips. Pas de reponse du serveur : 1 bip long.
 # Guide : docs/guides/esp32-code-boutons.md
 import json
 import os
@@ -69,6 +70,19 @@ class Buzzer:
                 time.sleep_ms(pause)
 
 
+class Servo:
+    """SG90 : une impulsion toutes les 20 ms, de 0,5 ms (0 degre) a 2,4 ms (180 degres)."""
+
+    def __init__(self, broche):
+        # duty_ns dans le constructeur donne "PWM is inactive" (MicroPython 1.29) :
+        # demarrer a duty_u16=0, puis regler l'impulsion avec duty_ns().
+        self.pwm = machine.PWM(machine.Pin(broche), freq=50, duty_u16=0)
+
+    def angle(self, degres):
+        degres = max(0, min(180, degres))
+        self.pwm.duty_ns(500000 + degres * (2400000 - 500000) // 180)
+
+
 class Voyant:
     """DEL RGB de la carte, si elle repond."""
 
@@ -91,6 +105,9 @@ boutons = [Bouton(config.BOUTON_1, "1"), Bouton(config.BOUTON_2, "2")]
 buzzer = Buzzer()
 led = machine.Pin(config.LED, machine.Pin.OUT, value=0)
 voyant = Voyant()
+servo = Servo(config.SERVO)
+porte_ouverte = False
+fermeture = 0
 wlan = network.WLAN(network.STA_IF)
 client = None
 reponse = None
@@ -155,6 +172,31 @@ def perdre_connexion(erreur):
     voyant.etat("hors_ligne")
 
 
+def publier_verrou():
+    """Etat du verrou sur MQTT, retenu par le courtier pour un futur tableau de bord."""
+    if client is None:
+        return
+    try:
+        client.publish(config.SUJET_VERROU, b"ouvert" if porte_ouverte else b"ferme", retain=True)
+    except Exception as e:
+        perdre_connexion(e)
+
+
+def verrou(ouvrir):
+    """Tourne le servomoteur ; une ouverture (re)lance le compte a rebours."""
+    global porte_ouverte, fermeture
+    servo.angle(config.SERVO_OUVERT if ouvrir else config.SERVO_FERME)
+    if ouvrir:
+        fermeture = time.ticks_add(time.ticks_ms(), config.DUREE_OUVERTURE_S * 1000)
+    if ouvrir != porte_ouverte:
+        porte_ouverte = ouvrir
+        if ouvrir:
+            print("porte deverrouillee pour", config.DUREE_OUVERTURE_S, "s")
+        else:
+            print("porte verrouillee")
+        publier_verrou()
+
+
 def maintenir_connexion():
     """Relance le Wi-Fi puis MQTT toutes les 10 s, sans bloquer les boutons longtemps."""
     global client, prochain_essai
@@ -175,6 +217,7 @@ def maintenir_connexion():
         c.publish(config.SUJET_ETAT, b"en ligne", retain=True, qos=1)
         client = c
         voyant.etat("en_ligne")
+        publier_verrou()
         print("MQTT : connecte a", config.COURTIER, "comme", config.COMPTE, "- adresse", wlan.ifconfig()[0])
     except Exception as e:
         print("MQTT : echec,", e)
@@ -206,6 +249,7 @@ def principal():
     code = ""
     dernier_appui = dernier_ping = led_eteinte = time.ticks_ms()
     voyant.etat("connexion")
+    verrou(False)
     print("Module", config.COMPTE, "pret : bouton 1 sur GPIO", config.BOUTON_1, ", bouton 2 sur GPIO", config.BOUTON_2)
     while True:
         maintenir_connexion()
@@ -221,6 +265,9 @@ def principal():
         if led.value() and time.ticks_diff(maintenant, led_eteinte) >= 0:
             led.value(0)
 
+        if porte_ouverte and time.ticks_diff(maintenant, fermeture) >= 0:
+            verrou(False)
+
         if code and time.ticks_diff(maintenant, dernier_appui) > config.DELAI_SAISIE_MS:
             print("saisie abandonnee apres", len(code), "appuis")
             code = ""
@@ -231,6 +278,7 @@ def principal():
             if resultat is True:
                 print("code accepte")
                 buzzer.bips(1)
+                verrou(True)
             elif resultat is False:
                 print("code refuse")
                 buzzer.bips(3)

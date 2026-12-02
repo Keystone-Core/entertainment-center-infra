@@ -12,7 +12,7 @@ My part of the project is the Linux side: creating the servers as code, running 
 | T3.1 VoIP              | FreePBX on `voip01`: four extensions, a ring group, French voicemail, a real IP phone and softphones on the PCs through the VPN                    | [`ansible/roles/freepbx`](../../ansible/roles/freepbx), [guide](../guides/freepbx.md)           | Done  |
 | T3.3 Netdata           | The nine Linux servers send their metrics to `mon01`, which keeps the history, raises the alerts and serves the dashboard                          | [`ansible/roles/netdata`](../../ansible/roles/netdata), [guide](../guides/netdata.md)           | Done  |
 | T5.2 Automation script | `sauvegarde-site`: a nightly backup of the website, checked by loading it into a scratch database                                                  | [`ansible/roles/sauvegarde_site`](../../ansible/roles/sauvegarde_site), [guide](../guides/website.md#nightly-backup-t52) | Done  |
-| T6.2 ESP32 module      | A two-button code (10 presses) checked over MQTT by a service on `mqtt01`, with a buzzer for the answer                                            | [`esp32/code-boutons/`](../../esp32/code-boutons), [`ansible/roles/code_boutons`](../../ansible/roles/code_boutons), [guide](../guides/esp32-code-boutons.md) | In progress |
+| T6.2 ESP32 module      | A two-button code (10 presses) checked over MQTT by a service on `mqtt01`; a buzzer answers and a servo unlocks the door for 60 s                 | [`esp32/code-boutons/`](../../esp32/code-boutons), [`ansible/roles/code_boutons`](../../ansible/roles/code_boutons), [guide](../guides/esp32-code-boutons.md) | In progress |
 
 Two smaller pieces support the rest:
 

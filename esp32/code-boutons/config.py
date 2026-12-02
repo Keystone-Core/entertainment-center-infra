@@ -19,6 +19,7 @@ COMPTE = "esp32-04"
 SUJET_CODE = "cde/capteurs/" + COMPTE + "/code"
 SUJET_RESULTAT = "cde/commandes/" + COMPTE + "/resultat"
 SUJET_ETAT = "cde/etat/" + COMPTE
+SUJET_VERROU = "cde/capteurs/" + COMPTE + "/verrou"   # "ouvert" ou "ferme", retenu
 
 # Broches de l'Adafruit Metro ESP32-S3 (D5 = GPIO5, etc.)
 BOUTON_1 = 5          # D5, l'autre patte du bouton sur GND
@@ -26,6 +27,13 @@ BOUTON_2 = 6          # D6, l'autre patte du bouton sur GND
 BUZZER = 9            # D9 vers le + du buzzer, le - sur GND
 LED = 13              # D13, DEL rouge de la carte : clignote a chaque appui
 NEOPIXEL = 46         # DEL RGB de la carte : bleu = connexion, vert = en ligne, rouge = hors ligne
+SERVO = 10            # D10 vers le fil orange (signal) du SG90 ; rouge sur 5V, marron sur GND
+
+# Servomoteur SG90 qui joue le verrou de la porte : ferme au demarrage,
+# ouvert apres un bon code, refermee seul apres DUREE_OUVERTURE_S.
+SERVO_FERME = 0       # angle verrouille, en degres
+SERVO_OUVERT = 90     # angle deverrouille
+DUREE_OUVERTURE_S = 60
 
 # Buzzer passif (il lui faut une frequence) ou actif (il sonne seul sous
 # tension). Le mode passif fait aussi sonner un buzzer actif.
