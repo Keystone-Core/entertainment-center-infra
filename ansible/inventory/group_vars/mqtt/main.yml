@@ -6,8 +6,8 @@ mosquitto_utilisateurs:
     mot_de_passe: "{{ vault_mqtt_esp32 }}"
   - nom: tableau
     mot_de_passe: "{{ vault_mqtt_tableau }}"
-  - nom: esp32-01
-    mot_de_passe: "{{ vault_mqtt_esp32_01 }}"
+  - nom: rpi-01
+    mot_de_passe: "{{ vault_mqtt_rpi_01 }}"
   - nom: esp32-02
     mot_de_passe: "{{ vault_mqtt_esp32_02 }}"
   - nom: esp32-03

@@ -1,0 +1,17 @@
+[Unit]
+Description=Module IoT rpi-01 (bouton, MQ-2 en option) vers MQTT
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=nicolas_anillo
+SupplementaryGroups=gpio
+EnvironmentFile=/etc/cde-capteurs.env
+Environment=GPIOZERO_PIN_FACTORY=lgpio
+Environment=LG_WD=/tmp
+ExecStart=/usr/bin/python3 /opt/cde-capteurs/capteurs.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
