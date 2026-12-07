@@ -8,7 +8,7 @@ The complete FMECA table (eleven risks, with their severity, frequency, non-dete
 
 ## Revisions During Implementation
 
-The team reviewed the FMECA during the implementation, on October 16, November 2, November 9 and November 30, 2026. Each review adds a block below the previous ones in the workbook's "AMDEC" tab, so the earlier ratings stay visible. The scale (1 to 4) and the threshold (15) don't change. This repository keeps the workbook submitted in September in `docs/originals/`; the revision blocks are only in the team's current workbook.
+The team reviewed the FMECA during the implementation, on October 16, November 2, November 9 and November 30, 2026. Each review adds a block below the previous ones in the workbook's "AMDEC" tab, so the earlier ratings stay visible. The scale (1 to 4) and the threshold (15) don't change. The workbook submitted in September is in `docs/originals/`; the team's current workbook, with every revision block, is [`docs/Planification_calculs.xlsx`](Planification_calculs.xlsx).
 
 ### Revision of November 30, 2026 (testing and integration)
 
