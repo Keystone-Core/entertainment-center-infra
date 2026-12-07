@@ -18,7 +18,7 @@ The work breakdown structure (*organigramme technique de projet*, OTP) breaks th
 
 ## 6.2 Task Table
 
-The thirty-six tasks are distributed across eight execution packages and one management package, for a total of 346 hours. Each task is numbered, assigned to a resource, dated (start and end week, with week 6 beginning on September 28, 2026) and costed. The complete table, with the subtotals and the automatically calculated cost, is found in the Excel workbook.
+The thirty-six tasks are distributed across eight execution packages and one management package, for a total of 308 hours (284 hours of execution and 24 hours of management). Each task is numbered, assigned to a resource, dated (start and end week, with week 6 beginning on September 28, 2026) and costed. The complete table, with the subtotals and the automatically calculated cost, is found in the Excel workbook.
 
 The detailed task list (number, description, package, resource, type, duration, start and end dates, cost) is found in the “OTP” tab of the Planification_calculs.xlsx workbook, submitted with this report. The cost of each task is calculated there from its duration and the applicable hourly rate.
 

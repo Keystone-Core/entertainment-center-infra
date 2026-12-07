@@ -12,17 +12,17 @@ The following table presents the situation at week zero, before the start of the
 
 | Indicator                              | Value   |
 | -------------------------------------- | ------- |
-| Internal cost — initial budget         | $10,285 |
-| Internal cost — updated budget         | $10,285 |
+| Internal cost — initial budget         | $9,152  |
+| Internal cost — updated budget         | $9,152  |
 | Actual cost to date                    | $0      |
-| Remaining to commit (before reserve)   | $9,350  |
-| Remaining contingency reserve          | $935    |
-| Total price offered to the client      | $17,677 |
-| Projected gross margin                 | $7,392  |
+| Remaining to commit (before reserve)   | $8,320  |
+| Remaining contingency reserve          | $832    |
+| Total price offered to the client      | $15,796 |
+| Projected gross margin                 | $6,644  |
 
 ## Earned Value at Week 13 (December 7, 2026)
 
-The S-curve of the "Budget à jour" tab compares, each week, the budgeted cost of the work scheduled (CBTP), the actual cost of the work performed (CRTE) and the budgeted cost of the work performed (CBTE, the earned value). These figures come from the team's current workbook, [`Planification_calculs.xlsx`](Planification_calculs.xlsx), whose task list totals 308 hours and $7,820 of labour; the figures above come from the planning version.
+The S-curve of the "Budget à jour" tab compares, each week, the budgeted cost of the work scheduled (CBTP), the actual cost of the work performed (CRTE) and the budgeted cost of the work performed (CBTE, the earned value). These figures come from the team's current workbook, [`Planification_calculs.xlsx`](Planification_calculs.xlsx).
 
 | Week | S6 | S7 | S8 | S9 | S10 | S11 | S12 | S13 |
 | ---- | -- | -- | -- | -- | --- | --- | --- | --- |
@@ -31,5 +31,14 @@ The S-curve of the "Budget à jour" tab compares, each week, the budgeted cost o
 | CBTE ($) | 492 | 1,087 | 1,849 | 2,258 | 3,593 | 5,276 | 6,344 | 6,711 |
 
 At week 13, the schedule performance index (CBTE ÷ CBTP) is 1.00 and the cost performance index (CBTE ÷ CRTE) is 1.08: the project is on schedule and slightly under budget.
+
+| Budget at week 13                       | Value             |
+| --------------------------------------- | ----------------- |
+| Actual cost to date                     | $6,205 (244 h)    |
+| Forecast at completion (before reserve) | $8,445            |
+| Contingency reserve used                | $0 of $832        |
+| Projected gross margin                  | $6,519 (41.3 %)   |
+
+The forecast exceeds the packages' budget ($8,320) by $125, all in Package 3 (Linux services), which the contingency reserve covers.
 
 On December 7, the earned value was corrected. It had dropped from week to week (down to $1,785 at week 13) because the progress table was filled week by week: a finished task went back to 0 the next week, and the management and testing tasks were marked 100 % from the start. The table is now cumulative (a finished task stays at 100 %), management progresses by 10 % a week, testing starts at week 14, and T0.4 costs $200 as in the task list instead of $240. Cell A83 of the tab lists these assumptions.
