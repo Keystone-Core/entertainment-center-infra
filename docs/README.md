@@ -63,7 +63,7 @@ The team's planning workbook, as of December 7, 2026, is [`Planification_calculs
 
 ## Demos
 
-[Demos](demos/README.md): one file per team member, with a full demo of their part and the explanations to give. [Alexy Després](demos/alexy-despres.md): Terraform, k3s, the website, FreePBX, Netdata and the backup script ([5-minute version](demos/alexy-despres-abr.md)). [Loucas Viens](demos/loucas-viens-t54.md): the employee import script.
+[Demos](demos/README.md): one file per team member, with a full demo of their part and the explanations to give. [Alexy Després](demos/alexy-despres.md): Terraform, k3s, the website, FreePBX, Netdata and the backup script ([5-minute version](demos/alexy-despres-abr.md)). [Loucas Viens](demos/loucas-viens.md): Proxmox, the network and VLANs, the Xray VPN, Caddy, Active Directory, the \*arr suite, AMP and the water sensor ([employee import script](demos/loucas-viens-t54.md)).
 
 ## Guides
 
