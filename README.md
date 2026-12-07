@@ -147,7 +147,7 @@ The critical path is infrastructure, then security, then services, then the medi
 | Linux services        | FreePBX, the centre's website on k3s, the development server on web01 and Netdata in service |
 | Windows services      | Active Directory, DNS, DHCP, hMailServer (internal email only), Veeam (nightly backup of dc01, mail01 and tick01) and Microsoft Defender Antivirus (domain GPO) in service; osTicket runs on Debian |
 | MQTT and ESP32        | Broker in service without TLS, and the `CDE-IoT` Wi-Fi access point (Raspberry Pi, VLAN 60) since November 27. One module connected so far: Alexy's button code module (December 4) |
-| Automation scripts    | The website backup (T5.2), Veeam monitoring (T5.3) and the employee import (T5.4) in service and in the repository. T5.1 (fw01's configuration backup) runs every night from `ctrl-iac`, but isn't in the repository yet |
+| Automation scripts    | The four scripts in service and in the repository: fw01's configuration backup (T5.1, every night from `ctrl-iac`), the website backup (T5.2), Veeam monitoring (T5.3) and the employee import (T5.4) |
 | Media, Homarr and AMP | Homarr, Jellyfin, the \*arr suite with qBittorrent, and AMP in service. No indexer configured (team decision) and no game server for now (the cégep's DNS filter blocks Minecraft)                      |
 | Water sensor          | In service since November 30: `pve` shuts down cleanly if the rack's sensor sees water for 30 s ([details](proxmox/capteur-eau/README.md)) |
 | Testing               | Done: full check after the November 30 restart, review of every document against the live infrastructure (November 30), new check on December 7 |

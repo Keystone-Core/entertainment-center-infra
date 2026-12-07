@@ -4,7 +4,7 @@ The project set out to give the Centre de divertissement de l'Estrie a complete 
 
 ## 11.1 Results Against the Functional Specification
 
-Of the fourteen main functions, eight are met and six are partly met. Three of the partly met functions are F0 (mandatory): external email (Fp2), the fourth automation script, which runs but isn't in the repository yet (Fp8), and the public workstations, whose network is ready but whose PCs aren't installed (Fp12).
+Of the fourteen main functions, nine are met and five are partly met. Two of the partly met functions are F0 (mandatory): external email (Fp2) and the public workstations, whose network is ready but whose PCs aren't installed (Fp12).
 
 | No.  | Function                     | Result on December 7, 2026                                                                              | Status       |
 | ---- | ---------------------------- | -------------------------------------------------------------------------------------------------------- | ------------ |
@@ -15,7 +15,7 @@ Of the fourteen main functions, eight are met and six are partly met. Three of t
 | Fp5  | Web development server       | LAMP stack on `web01`                                                                                    | Met          |
 | Fp6  | Ticketing                    | osTicket on `tick01`, which fetches the support mailbox every 5 minutes                                  | Met          |
 | Fp7  | Resource monitoring          | Netdata: nine Linux servers stream their CPU, RAM and disk data to `mon01`                               | Met          |
-| Fp8  | Automation                   | Terraform and Ansible roles run from `ctrl-iac`; three of the four individual scripts (T5.2, T5.3, T5.4) are in the repository, and T5.1 runs every night but isn't | Partly met   |
+| Fp8  | Automation                   | Terraform and Ansible roles run from `ctrl-iac`; the four individual scripts (T5.1 to T5.4) are in service and in the repository | Met          |
 | Fp9  | Backups                      | Veeam backs up `dc01`, `mail01` and `tick01` every night (seven restore points); T5.3 checks the result every morning | Met          |
 | Fp10 | Connected devices (MQTT)     | Broker and `CDE-IoT` Wi-Fi access point in service; one module of four connected (December 4)            | Partly met   |
 | Fp11 | Account directory            | Active Directory `cde.lan` with DNS and DHCP; the employees are imported by T5.4                         | Met          |
@@ -51,7 +51,7 @@ The only overrun is in Package 3 (Linux services): 22 hours instead of 17, or $1
 
 ## 11.4 Lessons Learned
 
-1. **Test a full restart, not only each service.** After the power outage of November 27, three VMs (`bkp01`, `tick01` and `ctrl-iac`) stayed off and no backup ran for three days; the MQTT broker also failed to restart. Nobody noticed until a full check on November 30. The three VMs now start with the host, and the November 30 check is the model for the next restart.
+1. **Test a full restart, not only each service.** After the power outage of November 27, `bkp01` stayed off, so Veeam made no backup for three days, and the MQTT broker failed to restart. Nobody noticed until a full check on November 30; after the restart that followed, `tick01` and `ctrl-iac` stayed off too. The three VMs now start with the host, and the November 30 check is the model for the next restart.
 2. **Everything goes in the repository the same day.** Work kept on `ctrl-iac` (the Jellyfin role for two weeks, the T5.1 script) was invisible to the rest of the team and would have been lost with the container.
 3. **Infrastructure as code pays off.** The Terraform files and Ansible roles are both the configuration and its documentation: a service can be redeployed, and a dry run (`--check`) shows what a run would change before it touches anything.
 4. **The environment is a risk of its own.** The cégep's DNS filter blocks the game servers, and its TLS inspection cut the VPN and the certificate renewals on November 30. Both are outside the team's control; the team could only plan around them, for example by keeping the certificates valid until February 2, 2027 and by not restarting the VPN bridge during an inspection.
@@ -63,7 +63,6 @@ The only overrun is in Package 3 (Linux services): 22 hours instead of 17, or $1
 Before the final deadline of December 11, 2026:
 
 - connect the ESP32 modules of the three other team members (Fp10);
-- push the T5.1 script to the repository (Fp8);
 - give the remaining demos and the final presentation (T8.3 and T8.4);
 - replace the temporary password with a distinct password per service;
 - enter the hours of weeks 14 and 15 in the workbook.
