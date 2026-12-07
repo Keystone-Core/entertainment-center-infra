@@ -54,6 +54,24 @@ A dry run (`--check`) always shows the repository key task as changed: it can't 
 
 Jellyfin also listens on 7359/UDP, which its apps use to find servers on the local network. UPnP is off.
 
+## Projection PCs
+
+The two rooms' PCs are VMs created by Terraform. The `poste_salle` role (N.-A. Anillo), applied by `site.yml` to the `salles` group, turns them into Jellyfin kiosks.
+
+| Host                   | VM   | Address       | VLAN | System                                  |
+| ---------------------- | ---- | ------------- | ---- | --------------------------------------- |
+| `pc-salle-01` (room 1) | 2051 | `10.10.20.51` | 20   | Debian 13, 2 vCPU, 4 GB RAM, 16 GB disk |
+| `pc-salle-02` (room 2) | 2052 | `10.10.20.52` | 20   | Debian 13, 2 vCPU, 4 GB RAM, 16 GB disk |
+
+What the role does:
+
+- **Kernel:** Debian's cloud image has no graphics drivers, so Xorg can't start. The role installs the standard kernel (`linux-image-amd64`), removes the cloud kernel so GRUB doesn't boot it again, and reboots.
+- **Desktop:** Xorg, Xfce, LightDM and Firefox ESR, plus `libavcodec61` for video decoding.
+- **Session:** a local `salle` account without admin rights, logged in automatically by LightDM.
+- **Kiosk:** at login, Firefox opens `http://10.10.20.40:8096` in kiosk mode (`poste_salle_url`).
+
+Checked on December 10, 2026: on both PCs LightDM is active, the standard kernel runs and Firefox shows Jellyfin in kiosk mode. `terraform plan` shows no changes, and `ansible-playbook site.yml --limit salles --check` changes nothing.
+
 ## Adding Media
 
 1. Put the files in `/srv/media/films` or `/srv/media/series`, readable by the `media` group. Radarr and Sonarr do it on their own for what they download ([\*arr guide](arr.md)).

@@ -1,0 +1,65 @@
+---
+- name: Noyau avec pilotes graphiques
+  ansible.builtin.import_tasks: noyau.yml
+
+- name: Bureau leger, serveur graphique et navigateur
+  ansible.builtin.apt:
+    name:
+      - xserver-xorg
+      - xfce4
+      - lightdm
+      - dbus-x11
+      - accountsservice
+      - firefox-esr
+      - libavcodec61
+      - fonts-dejavu
+    state: present
+    install_recommends: false
+    update_cache: true
+
+- name: Demarrer en mode graphique
+  ansible.builtin.file:
+    src: /lib/systemd/system/graphical.target
+    dest: /etc/systemd/system/default.target
+    state: link
+
+- name: Utilisateur local sans droits d'admin
+  ansible.builtin.user:
+    name: "{{ poste_salle_utilisateur }}"
+    shell: /bin/bash
+    create_home: true
+
+- name: Dossier de configuration de LightDM
+  ansible.builtin.file:
+    path: /etc/lightdm/lightdm.conf.d
+    state: directory
+    mode: "0755"
+
+- name: Ouverture de session automatique
+  ansible.builtin.template:
+    src: autologin.conf.j2
+    dest: /etc/lightdm/lightdm.conf.d/50-autologin.conf
+    mode: "0644"
+  notify: Redemarrer lightdm
+
+- name: Dossier de demarrage automatique
+  ansible.builtin.file:
+    path: "/home/{{ poste_salle_utilisateur }}/.config/autostart"
+    state: directory
+    owner: "{{ poste_salle_utilisateur }}"
+    group: "{{ poste_salle_utilisateur }}"
+    mode: "0755"
+
+- name: Jellyfin en plein ecran au demarrage
+  ansible.builtin.template:
+    src: jellyfin.desktop.j2
+    dest: "/home/{{ poste_salle_utilisateur }}/.config/autostart/jellyfin.desktop"
+    owner: "{{ poste_salle_utilisateur }}"
+    group: "{{ poste_salle_utilisateur }}"
+    mode: "0644"
+
+- name: LightDM demarre et active
+  ansible.builtin.service:
+    name: lightdm
+    state: started
+    enabled: true

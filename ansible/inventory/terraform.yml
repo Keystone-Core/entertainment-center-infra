@@ -18,6 +18,10 @@ all:
               ansible_host: 10.10.20.22
             mqtt01:
               ansible_host: 10.10.60.10
+            pc-salle-01:
+              ansible_host: 10.10.20.51
+            pc-salle-02:
+              ansible_host: 10.10.20.52
             proxy01:
               ansible_host: 10.10.80.10
             voip01:

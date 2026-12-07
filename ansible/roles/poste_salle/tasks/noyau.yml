@@ -1,0 +1,17 @@
+---
+# L'image cloud de Debian n'a pas de pilotes graphiques : Xorg ne peut pas demarrer.
+- name: Installer le noyau Debian standard
+  ansible.builtin.apt:
+    name: linux-image-amd64
+    state: present
+    update_cache: true
+  notify: Redemarrer le poste
+
+- name: Retirer le noyau cloud (sinon GRUB demarre encore dessus)
+  ansible.builtin.apt:
+    name:
+      - linux-image-cloud-amd64
+      - "linux-image-*-cloud-amd64"
+    state: absent
+    purge: true
+  notify: Redemarrer le poste

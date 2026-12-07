@@ -11,3 +11,7 @@ all:
     media:
       hosts:
         media01:
+    salles:
+      hosts:
+        pc-salle-01:
+        pc-salle-02:
