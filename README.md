@@ -138,18 +138,20 @@ The project is in the **implementation phase**, which runs from week 6 to week 1
 
 The critical path is infrastructure, then security, then services, then the media stack/Homarr/AMP, then testing: 10 weeks with no slack.
 
-### Status (November 20, 2026)
+### Status (December 7, 2026)
 
 | Work package          | State                                                                                       |
 | --------------------- | ------------------------------------------------------------------------------------------- |
 | Base infrastructure   | Done: Proxmox, VLANs, Terraform, Ansible and k3s. The team's laptops join VLAN 10 through the managed switch |
 | Security              | Firewall, rules, Caddy and the Xray VPN in service. The VPN leads to the centre's VLANs with the rights of VLAN 10 |
 | Linux services        | FreePBX, the centre's website on k3s, the development server on web01 and Netdata in service |
-| Windows services      | Active Directory, DNS, DHCP, hMailServer, Veeam and Defender in service; osTicket runs on Debian |
-| MQTT and ESP32        | Broker in service without TLS. No module connected yet                                      |
-| Automation scripts    | Veeam monitoring (T5.3), the website backup (T5.2) and the employee import (T5.4) in service. T5.1 isn't in the repository yet |
+| Windows services      | Active Directory, DNS, DHCP, hMailServer (internal email only), Veeam (nightly backup of dc01, mail01 and tick01) and Microsoft Defender Antivirus (domain GPO) in service; osTicket runs on Debian |
+| MQTT and ESP32        | Broker in service without TLS, and the `CDE-IoT` Wi-Fi access point (Raspberry Pi, VLAN 60) since November 27. One module connected so far: Alexy's button code module (December 4) |
+| Automation scripts    | The website backup (T5.2), Veeam monitoring (T5.3) and the employee import (T5.4) in service and in the repository. T5.1 (fw01's configuration backup) runs every night from `ctrl-iac`, but isn't in the repository yet |
 | Media, Homarr and AMP | Homarr, Jellyfin, the \*arr suite with qBittorrent, and AMP in service. No indexer configured (team decision) and no game server for now (the cégep's DNS filter blocks Minecraft)                      |
-| Testing               | Weeks 14 and 15, from November 23                                                           |
+| Water sensor          | In service since November 30: `pve` shuts down cleanly if the rack's sensor sees water for 30 s ([details](proxmox/capteur-eau/README.md)) |
+| Testing               | Done: full check after the November 30 restart, review of every document against the live infrastructure (November 30), new check on December 7 |
+| Demos and presentation | Alexy's demos ready. L. Viens's full demo, N.-A. Anillo's and J. Leclerc's demos and the final presentation in progress |
 
 ## Documentation
 
