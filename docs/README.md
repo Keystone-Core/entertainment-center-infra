@@ -47,6 +47,11 @@ Techniques de l'informatique (Computer Science Technology)
     - 10.2 Ports, Services and Firewall Rules
     - 10.3 Configuration as Built on fw01
 11. [Conclusion](11-conclusion.md)
+    - 11.1 Results Against the Functional Specification
+    - 11.2 Schedule and Budget
+    - 11.3 Changes From the Plan
+    - 11.4 Lessons Learned
+    - 11.5 Remaining Work and Recommendations
 
 ---
 
