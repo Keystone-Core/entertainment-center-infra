@@ -83,5 +83,6 @@ The team's planning workbook, as of December 7, 2026, is [`Planification_calculs
 - [Homarr Dashboard](guides/homarr.md): the dashboard on `dash01`, its encryption key, the `homarr` role and backing it up
 - [Email and Help Desk](guides/email-and-tickets.md): hMailServer on `mail01` and osTicket on `tick01`
 - [Veeam Backups](guides/veeam-backups.md): what is backed up, the backup job and the monitoring script
+- [pfSense Configuration Backup](guides/pfsense-backup.md): the T5.1 script on `ctrl-iac`, its nightly copies of `fw01`'s configuration, its commands and restoring a copy
 - [Physical Switch](guides/switch.md): the Aruba switch's ports, VLAN 10 for the team's laptops, connecting a laptop and console access
 - [Proxmox Host](guides/proxmox-host.md): the host's network, the Xray bridge that carries the team's VPN, storage and accounts, which tool manages each VM, and backups

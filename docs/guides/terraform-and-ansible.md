@@ -52,7 +52,7 @@ Two scheduled jobs run on `ctrl-iac`:
 | Job | When | What |
 | --- | ---- | ---- |
 | `sauvegarde-site.timer` | Every day at 03:15 Toronto time | Backs up the website's database and posters from k3s (T5.2) |
-| `cde-pfbackup` (root's crontab) | Every day at 02:00 UTC | `scripts/pfbackup.py sauvegarder`: Nicolas-André's T5.1 script, which backs up `fw01`'s configuration over SSH. On November 30, 2026, the script was only in the clone, not committed |
+| `cde-pfbackup` (root's crontab) | Every day at 02:00 UTC | `scripts/pfbackup.py sauvegarder`: Nicolas-André's T5.1 script, which backs up `fw01`'s configuration over SSH ([pfSense Configuration Backup](pfsense-backup.md)) |
 
 **`ctrl-iac` isn't backed up.** Proxmox has no backup job and Veeam doesn't cover it ([Veeam guide](veeam-backups.md)). Losing LXC 110 loses the Terraform state, the Vault key and every generated password.
 
