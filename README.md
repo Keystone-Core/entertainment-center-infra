@@ -155,7 +155,7 @@ The critical path is infrastructure, then security, then services, then the medi
 
 ## Documentation
 
-The project planning is in [`docs/`](docs/README.md). It covers the management plan, functional specification, risk analysis (FMECA), work breakdown, budgets, schedule (with the PERT chart) and the [network log](docs/10-network-log.md). The detailed figures (FMECA table, task table, budgets, Gantt chart and S-curve) are in the [`Planification_calculs.xlsx`](docs/originals/Planification_calculs.xlsx) workbook. The network log is the reference for the network's configuration and is updated with every change.
+The project planning is in [`docs/`](docs/README.md). It covers the management plan, functional specification, risk analysis (FMECA), work breakdown, budgets, schedule (with the PERT chart), the [network log](docs/10-network-log.md) and the [conclusion](docs/11-conclusion.md). The detailed figures (FMECA table, task table, budgets, Gantt chart and S-curve) are in the [`Planification_calculs.xlsx`](docs/Planification_calculs.xlsx) workbook. The network log is the reference for the network's configuration and is updated with every change.
 
 Operating guides are in [`docs/guides/`](docs/guides/), listed in the [documentation index](docs/README.md#guides).
 
