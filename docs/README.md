@@ -80,7 +80,7 @@ The team's planning workbook, as of December 7, 2026, is [`Planification_calculs
 - [AMP Game Server Panel](guides/amp.md): AMP on `game01`, the `amp` role, the cégep's DNS filter and the games that get through it
 - [Jellyfin Media Server](guides/jellyfin.md): Jellyfin on `media01`, its media disk, the `jellyfin` role and its publication through `proxy01`
 - [\*arr Suite and qBittorrent](guides/arr.md): Sonarr, Radarr, Prowlarr and qBittorrent on `media01`, the `arr` role, the links between them and why no indexer is configured
-- [Homarr Dashboard](guides/homarr.md): the dashboard on `dash01`, its encryption key, the `homarr` role and backing it up
+- [Homarr Dashboard](guides/homarr.md): the dashboard on `dash01`, its 14 tiles, its encryption key, the `homarr` role and backing it up
 - [Email and Help Desk](guides/email-and-tickets.md): hMailServer on `mail01` and osTicket on `tick01`
 - [Veeam Backups](guides/veeam-backups.md): what is backed up, the backup job and the monitoring script
 - [pfSense Configuration Backup](guides/pfsense-backup.md): the T5.1 script on `ctrl-iac`, its nightly copies of `fw01`'s configuration, its commands and restoring a copy
