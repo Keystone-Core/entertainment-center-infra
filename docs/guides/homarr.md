@@ -12,6 +12,32 @@
 | Secret    | `SECRET_ENCRYPTION_KEY` in `/opt/homarr/.env` (mode 600), never in the repository; the same file sets `TZ` (`America/Toronto`) |
 | Accounts  | Homarr's own users, in `appdata/db`; the site opens on its login page (`/auth/login`) |
 
+## The Board
+
+The `divertissement-estrie` board is private: users sign in first. It has one tile for each web interface of the centre, 14 in all. A tile opens its interface in a new tab. The dot in its corner is Homarr's status check: `dash01` requests the address, and the dot turns green when it answers and red when it doesn't.
+
+| Tile         | Address                                           |
+| ------------ | ------------------------------------------------- |
+| Proxmox VE   | `https://proxmox.divertissementestrie.ca/`        |
+| pfSense      | `https://pfsense.divertissementestrie.ca/`        |
+| osTicket     | `https://osticket.divertissementestrie.ca/`       |
+| Veeam Backup | `https://veeam.divertissementestrie.ca/`          |
+| FreePBX      | `https://freepbx.divertissementestrie.ca/admin/`  |
+| Site public  | `https://www.divertissementestrie.ca/`            |
+| phpMyAdmin   | `https://phpmyadmin.divertissementestrie.ca/`     |
+| Netdata      | `http://10.10.20.22:19999/`                       |
+| Jellyfin     | `https://jellyfin.divertissementestrie.ca/`       |
+| Sonarr       | `https://sonarr.divertissementestrie.ca/`         |
+| Radarr       | `https://radarr.divertissementestrie.ca/`         |
+| Prowlarr     | `https://prowlarr.divertissementestrie.ca/`       |
+| qBittorrent  | `https://qbittorrent.divertissementestrie.ca/`    |
+| AMP          | `https://amp.divertissementestrie.ca/`            |
+
+- **The tiles live in Homarr's database** (`appdata/db`), not in the repository: the `homarr` role doesn't create them. Change them in Homarr itself, and back up `appdata/` first (below).
+- **The icons** come from the [dashboard-icons](https://github.com/homarr-labs/dashboard-icons) collection on `cdn.jsdelivr.net`, so the user's browser needs Internet access to show them. The public site's tile uses the site's own `favicon.svg`.
+- **Netdata isn't published by `proxy01`:** its tile only works from VLANs 10 and 20 (see the [Netdata guide](netdata.md)).
+- **FreePBX's address must end with `/admin/`.** Without the final slash, FreePBX redirects to `https://10.10.20.20/admin/`, which `dash01` and VLAN 20 can't reach: the link fails and the dot turns red.
+
 ## Applying the role
 
 On `ctrl-iac`:
@@ -56,3 +82,5 @@ As of November 30, 2026:
 - **The image follows `latest`,** so a `docker-compose pull` can bring a new version. Pin a version before relying on it for the final demonstration.
 - The container is healthy, and `ansible-playbook homarr.yml --check` changes nothing.
 - A local `admin` account with `sudo` was created by hand on `dash01`. It isn't managed by Ansible.
+
+On December 9, 2026, seven tiles were added (Netdata, Jellyfin, Sonarr, Radarr, Prowlarr, qBittorrent and AMP), and two were fixed: FreePBX's address gained its final slash, and the public site's icon now points to `favicon.svg` (`favicon.ico` doesn't exist). All 14 dots were green afterwards. A copy of the database from before these changes is in `/opt/homarr/db.sqlite.avant-apps-2026-12-09` on `dash01` (mode 600).
