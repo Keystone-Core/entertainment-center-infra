@@ -1,0 +1,1193 @@
+{
+ "taches": [
+  {
+   "no": "T0.1",
+   "nom": "Rencontres hebdomadaires de suivi",
+   "lot": "Lot 0",
+   "ressource": "Chef de projet",
+   "type": "Gestion",
+   "prevu_sept": 20,
+   "prevu": 8,
+   "cout": 240,
+   "sem_debut": 6,
+   "sem_fin": 15,
+   "reel": 6.5,
+   "avancement_s13": 0.8,
+   "semaines_travaillees": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "no": "T0.2",
+   "nom": "Mise à jour de l'AMDEC et du budget à jour",
+   "lot": "Lot 0",
+   "ressource": "Chef de projet",
+   "type": "Gestion",
+   "prevu_sept": 10,
+   "prevu": 8,
+   "cout": 240,
+   "sem_debut": 6,
+   "sem_fin": 15,
+   "reel": 7.5,
+   "avancement_s13": 0.8,
+   "semaines_travaillees": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "no": "T0.3",
+   "nom": "Coordination et comptes rendus",
+   "lot": "Lot 0",
+   "ressource": "Chef de projet",
+   "type": "Gestion",
+   "prevu_sept": 10,
+   "prevu": 8,
+   "cout": 240,
+   "sem_debut": 6,
+   "sem_fin": 15,
+   "reel": 7,
+   "avancement_s13": 0.8,
+   "semaines_travaillees": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "no": "T0.4",
+   "nom": "Participation des équipiers aux rencontres de suivi",
+   "lot": "Lot 0",
+   "ressource": "Équipe",
+   "type": "Réalisation",
+   "prevu_sept": 30,
+   "prevu": 8,
+   "cout": 200,
+   "sem_debut": 6,
+   "sem_fin": 15,
+   "reel": 7,
+   "avancement_s13": 0.8,
+   "semaines_travaillees": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "no": "T1.1",
+   "nom": "Installation et configuration de Proxmox VE",
+   "lot": "Lot 1",
+   "ressource": "Loucas",
+   "type": "Réalisation",
+   "prevu_sept": 8,
+   "prevu": 8,
+   "cout": 200,
+   "sem_debut": 6,
+   "sem_fin": 6,
+   "reel": 8,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    6
+   ]
+  },
+  {
+   "no": "T1.2",
+   "nom": "Réseau physique et configuration des VLAN",
+   "lot": "Lot 1",
+   "ressource": "Loucas",
+   "type": "Réalisation",
+   "prevu_sept": 8,
+   "prevu": 8,
+   "cout": 200,
+   "sem_debut": 6,
+   "sem_fin": 7,
+   "reel": 12,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    6,
+    10,
+    12
+   ]
+  },
+  {
+   "no": "T1.3",
+   "nom": "Provisionnement des VM/LXC avec Terraform",
+   "lot": "Lot 1",
+   "ressource": "Alexy",
+   "type": "Réalisation",
+   "prevu_sept": 7,
+   "prevu": 7,
+   "cout": 175,
+   "sem_debut": 7,
+   "sem_fin": 7,
+   "reel": 6,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    7
+   ]
+  },
+  {
+   "no": "T1.4",
+   "nom": "Playbooks Ansible (automatisation centralisée)",
+   "lot": "Lot 1",
+   "ressource": "Nicolas-André",
+   "type": "Réalisation",
+   "prevu_sept": 8,
+   "prevu": 8,
+   "cout": 200,
+   "sem_debut": 7,
+   "sem_fin": 8,
+   "reel": 6,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    7,
+    8
+   ]
+  },
+  {
+   "no": "T1.5",
+   "nom": "Orchestration de conteneurs avec Kubernetes (k3s)",
+   "lot": "Lot 1",
+   "ressource": "Alexy",
+   "type": "Réalisation",
+   "prevu_sept": 30,
+   "prevu": 30,
+   "cout": 750,
+   "sem_debut": 7,
+   "sem_fin": 13,
+   "reel": 25,
+   "avancement_s13": 0.9,
+   "semaines_travaillees": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "no": "T1.6",
+   "nom": "Plan d'adressage IP et segmentation VLAN",
+   "lot": "Lot 1",
+   "ressource": "Nicolas-André",
+   "type": "Réalisation",
+   "prevu_sept": 6,
+   "prevu": 6,
+   "cout": 150,
+   "sem_debut": 7,
+   "sem_fin": 7,
+   "reel": 2,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    7
+   ]
+  },
+  {
+   "no": "T2.1",
+   "nom": "Installation du pare-feu pfSense/OPNsense",
+   "lot": "Lot 2",
+   "ressource": "Nicolas-André",
+   "type": "Réalisation",
+   "prevu_sept": 8,
+   "prevu": 8,
+   "cout": 200,
+   "sem_debut": 8,
+   "sem_fin": 8,
+   "reel": 3,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    8
+   ]
+  },
+  {
+   "no": "T2.2",
+   "nom": "Configuration du VPN avec Xray",
+   "lot": "Lot 2",
+   "ressource": "Loucas",
+   "type": "Réalisation",
+   "prevu_sept": 8,
+   "prevu": 8,
+   "cout": 200,
+   "sem_debut": 8,
+   "sem_fin": 9,
+   "reel": 14,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    8,
+    9
+   ]
+  },
+  {
+   "no": "T2.3",
+   "nom": "Règles de pare-feu et segmentation",
+   "lot": "Lot 2",
+   "ressource": "Nicolas-André",
+   "type": "Réalisation",
+   "prevu_sept": 6,
+   "prevu": 6,
+   "cout": 150,
+   "sem_debut": 9,
+   "sem_fin": 9,
+   "reel": 5,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    8,
+    9
+   ]
+  },
+  {
+   "no": "T2.4",
+   "nom": "Reverse proxy et HTTPS avec Caddy",
+   "lot": "Lot 2",
+   "ressource": "Loucas",
+   "type": "Réalisation",
+   "prevu_sept": 6,
+   "prevu": 6,
+   "cout": 150,
+   "sem_debut": 9,
+   "sem_fin": 9,
+   "reel": 2,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    10
+   ]
+  },
+  {
+   "no": "T3.1",
+   "nom": "Service VoIP avec FreePBX",
+   "lot": "Lot 3",
+   "ressource": "Alexy",
+   "type": "Réalisation",
+   "prevu_sept": 5,
+   "prevu": 5,
+   "cout": 125,
+   "sem_debut": 10,
+   "sem_fin": 11,
+   "reel": 9,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    10,
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "no": "T3.2",
+   "nom": "Serveur de développement web (Apache, MariaDB, PHP)",
+   "lot": "Lot 3",
+   "ressource": "Alexy",
+   "type": "Réalisation",
+   "prevu_sept": 4,
+   "prevu": 4,
+   "cout": 100,
+   "sem_debut": 10,
+   "sem_fin": 11,
+   "reel": 8,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "no": "T3.3",
+   "nom": "Supervision des ressources avec Netdata",
+   "lot": "Lot 3",
+   "ressource": "Alexy",
+   "type": "Réalisation",
+   "prevu_sept": 8,
+   "prevu": 8,
+   "cout": 200,
+   "sem_debut": 11,
+   "sem_fin": 11,
+   "reel": 5,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    11
+   ]
+  },
+  {
+   "no": "T4.1",
+   "nom": "Déploiement d'Active Directory Domain Services",
+   "lot": "Lot 4",
+   "ressource": "Loucas",
+   "type": "Réalisation",
+   "prevu_sept": 8,
+   "prevu": 8,
+   "cout": 200,
+   "sem_debut": 10,
+   "sem_fin": 10,
+   "reel": 6,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    10
+   ]
+  },
+  {
+   "no": "T4.2",
+   "nom": "Serveur de courriel avec hMailServer",
+   "lot": "Lot 4",
+   "ressource": "Joshua",
+   "type": "Réalisation",
+   "prevu_sept": 10,
+   "prevu": 10,
+   "cout": 250,
+   "sem_debut": 10,
+   "sem_fin": 11,
+   "reel": 10,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    10
+   ]
+  },
+  {
+   "no": "T4.3",
+   "nom": "Gestion des tickets avec osTicket",
+   "lot": "Lot 4",
+   "ressource": "Joshua",
+   "type": "Réalisation",
+   "prevu_sept": 8,
+   "prevu": 8,
+   "cout": 200,
+   "sem_debut": 10,
+   "sem_fin": 11,
+   "reel": 8,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    9,
+    10
+   ]
+  },
+  {
+   "no": "T4.4",
+   "nom": "Sauvegardes avec Veeam Backup & Replication",
+   "lot": "Lot 4",
+   "ressource": "Joshua",
+   "type": "Réalisation",
+   "prevu_sept": 10,
+   "prevu": 10,
+   "cout": 250,
+   "sem_debut": 11,
+   "sem_fin": 11,
+   "reel": 8,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    11
+   ]
+  },
+  {
+   "no": "T4.5",
+   "nom": "Déploiement de Microsoft Defender for Endpoint",
+   "lot": "Lot 4",
+   "ressource": "Joshua",
+   "type": "Réalisation",
+   "prevu_sept": 8,
+   "prevu": 8,
+   "cout": 200,
+   "sem_debut": 10,
+   "sem_fin": 11,
+   "reel": 4,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    11
+   ]
+  },
+  {
+   "no": "T5.1",
+   "nom": "Script d'automatisation individuel",
+   "lot": "Lot 5",
+   "ressource": "Nicolas-André",
+   "type": "Réalisation",
+   "prevu_sept": 6,
+   "prevu": 6,
+   "cout": 150,
+   "sem_debut": 12,
+   "sem_fin": 12,
+   "reel": 4,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    11
+   ]
+  },
+  {
+   "no": "T5.2",
+   "nom": "Script d'automatisation individuel",
+   "lot": "Lot 5",
+   "ressource": "Alexy",
+   "type": "Réalisation",
+   "prevu_sept": 6,
+   "prevu": 6,
+   "cout": 150,
+   "sem_debut": 12,
+   "sem_fin": 12,
+   "reel": 4,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    12
+   ]
+  },
+  {
+   "no": "T5.3",
+   "nom": "Script d'automatisation individuel",
+   "lot": "Lot 5",
+   "ressource": "Joshua",
+   "type": "Réalisation",
+   "prevu_sept": 6,
+   "prevu": 6,
+   "cout": 150,
+   "sem_debut": 12,
+   "sem_fin": 12,
+   "reel": 4,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    11
+   ]
+  },
+  {
+   "no": "T5.4",
+   "nom": "Script d'automatisation individuel",
+   "lot": "Lot 5",
+   "ressource": "Loucas",
+   "type": "Réalisation",
+   "prevu_sept": 6,
+   "prevu": 6,
+   "cout": 150,
+   "sem_debut": 12,
+   "sem_fin": 12,
+   "reel": 3,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    11
+   ]
+  },
+  {
+   "no": "T6.1",
+   "nom": "Installation du courtier MQTT avec Mosquitto",
+   "lot": "Lot 6",
+   "ressource": "Nicolas-André",
+   "type": "Réalisation",
+   "prevu_sept": 6,
+   "prevu": 6,
+   "cout": 150,
+   "sem_debut": 10,
+   "sem_fin": 10,
+   "reel": 3,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    10
+   ]
+  },
+  {
+   "no": "T6.2",
+   "nom": "Intégration des modules ESP32 (individuel)",
+   "lot": "Lot 6",
+   "ressource": "Équipe",
+   "type": "Réalisation",
+   "prevu_sept": 20,
+   "prevu": 20,
+   "cout": 500,
+   "sem_debut": 10,
+   "sem_fin": 11,
+   "reel": 10,
+   "avancement_s13": 0.5,
+   "semaines_travaillees": [
+    13
+   ]
+  },
+  {
+   "no": "T7.1",
+   "nom": "Diffusion multimédia avec Jellyfin",
+   "lot": "Lot 7",
+   "ressource": "Nicolas-André",
+   "type": "Réalisation",
+   "prevu_sept": 8,
+   "prevu": 8,
+   "cout": 200,
+   "sem_debut": 12,
+   "sem_fin": 13,
+   "reel": 5,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    11,
+    12
+   ]
+  },
+  {
+   "no": "T7.2",
+   "nom": "Suite *arr et téléchargement (Radarr, Sonarr, Prowlarr, qBittorrent)",
+   "lot": "Lot 7",
+   "ressource": "Loucas",
+   "type": "Réalisation",
+   "prevu_sept": 8,
+   "prevu": 8,
+   "cout": 200,
+   "sem_debut": 13,
+   "sem_fin": 13,
+   "reel": 8,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    12
+   ]
+  },
+  {
+   "no": "T7.3",
+   "nom": "Tableau de bord avec Homarr",
+   "lot": "Lot 7",
+   "ressource": "Joshua",
+   "type": "Réalisation",
+   "prevu_sept": 8,
+   "prevu": 8,
+   "cout": 200,
+   "sem_debut": 12,
+   "sem_fin": 13,
+   "reel": 5,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    11,
+    12
+   ]
+  },
+  {
+   "no": "T7.4",
+   "nom": "Panneau de serveurs de jeux avec AMP",
+   "lot": "Lot 7",
+   "ressource": "Loucas",
+   "type": "Réalisation",
+   "prevu_sept": 8,
+   "prevu": 8,
+   "cout": 200,
+   "sem_debut": 12,
+   "sem_fin": 13,
+   "reel": 4,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    12
+   ]
+  },
+  {
+   "no": "T8.1",
+   "nom": "Tests d'intégration des services",
+   "lot": "Lot 8",
+   "ressource": "Équipe",
+   "type": "Réalisation",
+   "prevu_sept": 12,
+   "prevu": 12,
+   "cout": 300,
+   "sem_debut": 14,
+   "sem_fin": 14,
+   "reel": 16,
+   "avancement_s13": 0,
+   "semaines_travaillees": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "no": "T8.2",
+   "nom": "Rédaction de la documentation technique",
+   "lot": "Lot 8",
+   "ressource": "Équipe",
+   "type": "Réalisation",
+   "prevu_sept": 10,
+   "prevu": 10,
+   "cout": 250,
+   "sem_debut": 14,
+   "sem_fin": 15,
+   "reel": 6,
+   "avancement_s13": 0.6,
+   "semaines_travaillees": [
+    9,
+    10,
+    12,
+    13
+   ]
+  },
+  {
+   "no": "T8.3",
+   "nom": "Démonstrations d'état d'avancement",
+   "lot": "Lot 8",
+   "ressource": "Équipe",
+   "type": "Réalisation",
+   "prevu_sept": 8,
+   "prevu": 8,
+   "cout": 200,
+   "sem_debut": 14,
+   "sem_fin": 15,
+   "reel": 3,
+   "avancement_s13": 1,
+   "semaines_travaillees": [
+    11
+   ]
+  },
+  {
+   "no": "T8.4",
+   "nom": "Préparation de la présentation finale",
+   "lot": "Lot 8",
+   "ressource": "Équipe",
+   "type": "Réalisation",
+   "prevu_sept": 8,
+   "prevu": 8,
+   "cout": 200,
+   "sem_debut": 15,
+   "sem_fin": 15,
+   "reel": 0,
+   "avancement_s13": 0,
+   "semaines_travaillees": []
+  }
+ ],
+ "lots": [
+  {
+   "lot": "Lot 0",
+   "heures_sept": 70,
+   "total_sept": 1950,
+   "heures": 32,
+   "main_oeuvre": 920,
+   "fournitures": 0,
+   "total": 920,
+   "heures_reelles": 28,
+   "fournitures_reelles": 0,
+   "cout_reel": 805,
+   "prevision": 920,
+   "ecart": 0
+  },
+  {
+   "lot": "Lot 1",
+   "heures_sept": 67,
+   "total_sept": 1675,
+   "heures": 67,
+   "main_oeuvre": 1675,
+   "fournitures": 0,
+   "total": 1675,
+   "heures_reelles": 59,
+   "fournitures_reelles": 0,
+   "cout_reel": 1475,
+   "prevision": 1675,
+   "ecart": 0
+  },
+  {
+   "lot": "Lot 2",
+   "heures_sept": 28,
+   "total_sept": 850,
+   "heures": 28,
+   "main_oeuvre": 700,
+   "fournitures": 150,
+   "total": 850,
+   "heures_reelles": 24,
+   "fournitures_reelles": 0,
+   "cout_reel": 600,
+   "prevision": 850,
+   "ecart": 0
+  },
+  {
+   "lot": "Lot 3",
+   "heures_sept": 17,
+   "total_sept": 425,
+   "heures": 17,
+   "main_oeuvre": 425,
+   "fournitures": 0,
+   "total": 425,
+   "heures_reelles": 22,
+   "fournitures_reelles": 0,
+   "cout_reel": 550,
+   "prevision": 550,
+   "ecart": -125
+  },
+  {
+   "lot": "Lot 4",
+   "heures_sept": 44,
+   "total_sept": 1220,
+   "heures": 44,
+   "main_oeuvre": 1100,
+   "fournitures": 120,
+   "total": 1220,
+   "heures_reelles": 36,
+   "fournitures_reelles": 0,
+   "cout_reel": 900,
+   "prevision": 1220,
+   "ecart": 0
+  },
+  {
+   "lot": "Lot 5",
+   "heures_sept": 24,
+   "total_sept": 600,
+   "heures": 24,
+   "main_oeuvre": 600,
+   "fournitures": 0,
+   "total": 600,
+   "heures_reelles": 15,
+   "fournitures_reelles": 0,
+   "cout_reel": 375,
+   "prevision": 600,
+   "ecart": 0
+  },
+  {
+   "lot": "Lot 6",
+   "heures_sept": 26,
+   "total_sept": 790,
+   "heures": 26,
+   "main_oeuvre": 650,
+   "fournitures": 140,
+   "total": 790,
+   "heures_reelles": 13,
+   "fournitures_reelles": 0,
+   "cout_reel": 325,
+   "prevision": 790,
+   "ecart": 0
+  },
+  {
+   "lot": "Lot 7",
+   "heures_sept": 32,
+   "total_sept": 800,
+   "heures": 32,
+   "main_oeuvre": 800,
+   "fournitures": 0,
+   "total": 800,
+   "heures_reelles": 22,
+   "fournitures_reelles": 0,
+   "cout_reel": 550,
+   "prevision": 800,
+   "ecart": 0
+  },
+  {
+   "lot": "Lot 8",
+   "heures_sept": 38,
+   "total_sept": 1040,
+   "heures": 38,
+   "main_oeuvre": 950,
+   "fournitures": 90,
+   "total": 1040,
+   "heures_reelles": 25,
+   "fournitures_reelles": 0,
+   "cout_reel": 625,
+   "prevision": 1040,
+   "ecart": 0
+  }
+ ],
+ "semaines": {
+  "semaines": [
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "heures_prevues_sept": [
+   15.38,
+   30.75,
+   60.12,
+   89.5,
+   148.38,
+   207.25,
+   262.62,
+   294,
+   320,
+   346
+  ],
+  "heures_prevues": [
+   11.57,
+   23.15,
+   48.72,
+   74.3,
+   129.38,
+   184.45,
+   236.02,
+   263.6,
+   285.8,
+   308.0
+  ],
+  "heures_reelles": [
+   17,
+   37,
+   64,
+   91,
+   139,
+   190,
+   226,
+   244,
+   "#N/A",
+   "#N/A"
+  ],
+  "heures_semaine": [
+   17,
+   20,
+   27,
+   27,
+   48,
+   51,
+   36,
+   18,
+   0,
+   0
+  ],
+  "cbtp": [
+   301.38,
+   602.75,
+   1254.12,
+   1905.5,
+   3294.38,
+   4683.25,
+   5984.62,
+   6686,
+   7253,
+   7820
+  ],
+  "crte": [
+   430,
+   940,
+   1630,
+   2320,
+   3535,
+   4825,
+   5740,
+   6205,
+   "#N/A",
+   "#N/A"
+  ],
+  "cbte": [
+   492,
+   1086.5,
+   1848.5,
+   2258,
+   3592.5,
+   5275.75,
+   6344,
+   6711,
+   "#N/A",
+   "#N/A"
+  ]
+ },
+ "indicateurs": {
+  "Coût interne — budget initial": 9152,
+  "Coût interne — budget à jour": 9152,
+  "Coût réel à ce jour": 6205,
+  "Reste à engager (estimation)": 2240,
+  "Prévision à terminaison (avant provision)": 8445,
+  "Provision pour aléas — initiale": 832,
+  "Provision pour aléas — consommée": 0,
+  "Provision pour aléas — restante": 832,
+  "Marge de manœuvre des lots (budget des lots − prévision)": -125,
+  "Dépassement non couvert par la provision": 0,
+  "Prix total offert au client": 15796,
+  "Coût à terminaison retenu (prévision + provision restante)": 9277,
+  "Marge brute initiale ($)": 6644,
+  "Marge brute prévue ($)": 6519,
+  "Marge brute prévue (%)": 0.41,
+  "Heures prévues cumulées à la semaine de suivi (courbe en S)": 263.6,
+  "Heures réelles cumulées": 244,
+  "Écart en heures (réel − prévu)": -19.6,
+  "Indice d'avancement (réel ÷ prévu)": 0.93
+ },
+ "synthese_sept": {
+  "Coût du personnel pour l'entreprise": 8850,
+  "Coût du personnel facturé au client": 15570,
+  "Écart sur la main-d'œuvre (marge)": 6720,
+  "Coût interne total (fournitures et aléas compris)": 10285,
+  "Prix total offert au client": 17677,
+  "Marge brute du projet ($)": 7392,
+  "Marge brute du projet (%)": 0.42
+ },
+ "synthese": {
+  "Coût du personnel pour l'entreprise": 7820,
+  "Coût du personnel facturé au client": 13860,
+  "Écart sur la main-d'œuvre (marge)": 6040,
+  "Coût interne total (fournitures et aléas compris)": 9152,
+  "Prix total offert au client": 15796,
+  "Marge brute du projet ($)": 6644,
+  "Marge brute du projet (%)": 0.42
+ },
+ "cout_interne_sept": 10285,
+ "cout_interne": 9152,
+ "prix_client_sept": 17677,
+ "prix_client": 15796,
+ "provision_sept": 935,
+ "provision": 832,
+ "fournitures": [
+  {
+   "poste": "Onduleur (UPS) — Lot 2",
+   "montant": 150
+  },
+  {
+   "poste": "Disque de sauvegarde — Lot 4",
+   "montant": 120
+  },
+  {
+   "poste": "ESP32 et capteurs — Lot 6",
+   "montant": 140
+  },
+  {
+   "poste": "Câblage et divers — Lot 8",
+   "montant": 90
+  }
+ ],
+ "risques_30nov": [
+  {
+   "fonction": "Alimentation électrique (coupure du 2026-11-27)",
+   "mode": "Redémarrage incomplet après une coupure",
+   "g": 4,
+   "f": 3,
+   "nd": 3,
+   "c": 36,
+   "action": "Démarrage automatique activé sur bkp01, tick01 et ctrl-iac (2026-11-30) ; vérification complète après redémarrage (services et 14 sites HTTPS) ; onduleur à prévoir",
+   "responsable": "L. Viens",
+   "statut": "En cours",
+   "c_apres": 8
+  },
+  {
+   "fonction": "T6.1 — Mosquitto (mqtt01)",
+   "mode": "Courtier arrêté après un redémarrage",
+   "g": 3,
+   "f": 3,
+   "nd": 3,
+   "c": 27,
+   "action": "Propriétaire corrigé (mosquitto), publication et abonnement testés le 2026-11-30 ; faire imposer le propriétaire par le rôle Ansible à chaque exécution ; alerte Netdata sur l'arrêt du service",
+   "responsable": "N.-A. Anillo",
+   "statut": "En cours",
+   "c_apres": 6
+  },
+  {
+   "fonction": "Accès Internet (pare-feu du cégep)",
+   "mode": "Inspection TLS par le FortiGate du labo (10.85.2.1)",
+   "g": 4,
+   "f": 2,
+   "nd": 2,
+   "c": 16,
+   "action": "Demander au cégep d'exempter 10.85.2.16 (fw01) et 10.85.2.127 (pve) ; ne pas redémarrer pve ni le pont Xray pendant une inspection ; certificats valides jusqu'au 2027-02-02 ; dépannage Internet par partage cellulaire",
+   "responsable": "L. Viens",
+   "statut": "Ouvert",
+   "c_apres": 8
+  },
+  {
+   "fonction": "Stockage Proxmox (thin pool vm-data)",
+   "mode": "Saturation du pool",
+   "g": 4,
+   "f": 2,
+   "nd": 2,
+   "c": 16,
+   "action": "Mesurer Data%/Meta% (lvs) chaque semaine ; alerte Netdata avant 80 % ; vérifier l'espace avant d'ajouter une source à la suite *arr",
+   "responsable": "A. Després",
+   "statut": "En cours",
+   "c_apres": 4
+  },
+  {
+   "fonction": "Nœud de contrôle (ctrl-iac) et code",
+   "mode": "Travail fait directement sur ctrl-iac, hors du dépôt",
+   "g": 3,
+   "f": 3,
+   "nd": 2,
+   "c": 18,
+   "action": "Rôle Jellyfin poussé et fusionné (PR 49) ; règle : tout travail sur ctrl-iac dans une branche poussée le jour même ; démarrage automatique de ctrl-iac activé",
+   "responsable": "Chef de projet en poste",
+   "statut": "En cours",
+   "c_apres": 6
+  },
+  {
+   "fonction": "Lot 6 — ESP32 (T6.2)",
+   "mode": "Aucun module connecté avant la démo",
+   "g": 3,
+   "f": 3,
+   "nd": 2,
+   "c": 18,
+   "action": "Connecter au moins un ESP32 par équipier à CDE-IoT cette semaine ; le capteur d'eau du Raspberry Pi fonctionne déjà",
+   "responsable": "N.-A. Anillo",
+   "statut": "Ouvert",
+   "c_apres": 6
+  },
+  {
+   "fonction": "Raspberry Pi lilguy (point d'accès IoT)",
+   "mode": "Horloge non synchronisée",
+   "g": 2,
+   "f": 4,
+   "nd": 2,
+   "c": 16,
+   "action": "Autoriser 10.10.60.2 vers le NTP de fw01 (règle IOT), comme pour mqtt01",
+   "responsable": "N.-A. Anillo",
+   "statut": "Ouvert",
+   "c_apres": 2
+  },
+  {
+   "fonction": "Baie du serveur (dégât d'eau)",
+   "mode": "Infiltration d'eau ou fuite près de pve",
+   "g": 4,
+   "f": 1,
+   "nd": 3,
+   "c": 12,
+   "action": "Capteur d'eau sur le Raspberry Pi lilguy : pve s'arrête proprement après 30 s d'eau (proxmox/capteur-eau) ; test avec de la vraie eau à faire",
+   "responsable": "L. Viens",
+   "statut": "En cours",
+   "c_apres": 4
+  },
+  {
+   "fonction": "Capteur d'eau (arrêt automatique)",
+   "mode": "Arrêt de pve sans eau réelle",
+   "g": 4,
+   "f": 2,
+   "nd": 1,
+   "c": 8,
+   "action": "Fils + et − vérifiés avant chaque détection, autotest chaque minute, aucun arrêt si le Pi ne répond pas ; interrupteur /etc/cde/arret-eau.desactive pendant l'entretien",
+   "responsable": "L. Viens",
+   "statut": "En cours",
+   "c_apres": 4
+  },
+  {
+   "fonction": "Services *arr et AMP (comptes admin)",
+   "mode": "Mot de passe administrateur temporaire commun à cinq services",
+   "g": 3,
+   "f": 2,
+   "nd": 2,
+   "c": 12,
+   "action": "Remplacer par un mot de passe distinct par service avant la démo (pour qBittorrent, mettre aussi à jour Sonarr, Radarr et Prowlarr)",
+   "responsable": "L. Viens",
+   "statut": "Ouvert",
+   "c_apres": 3
+  },
+  {
+   "fonction": "T7.4 — AMP (game01)",
+   "mode": "Serveur de jeux non démontrable",
+   "g": 2,
+   "f": 4,
+   "nd": 1,
+   "c": 8,
+   "action": "Décision d'équipe (2026-11-20) : AMP conservé sans serveur de jeu ; jeux compatibles identifiés pour plus tard (Luanti, Mindustry, Teeworlds, Sauerbraten)",
+   "responsable": "L. Viens",
+   "statut": "Fermé (risque accepté)",
+   "c_apres": 8
+  },
+  {
+   "fonction": "T2.4 — Caddy (proxy01)",
+   "mode": "Routes ou certificats HTTPS non fonctionnels",
+   "g": 3,
+   "f": 1,
+   "nd": 1,
+   "c": 3,
+   "action": "Risque fermé ; surveiller les renouvellements (voir l'inspection TLS du cégep)",
+   "responsable": "L. Viens",
+   "statut": "Fermé",
+   "c_apres": 3
+  },
+  {
+   "fonction": "T1.5 — Kubernetes (k3s01)",
+   "mode": "Cluster non fonctionnel",
+   "g": 3,
+   "f": 1,
+   "nd": 1,
+   "c": 3,
+   "action": "Risque fermé",
+   "responsable": "A. Després",
+   "statut": "Fermé",
+   "c_apres": 3
+  }
+ ],
+ "risques_initiaux": [
+  {
+   "fonction": "Serveur Proxmox",
+   "mode": "Panne matérielle",
+   "c": 16,
+   "c_apres": 8,
+   "responsable": "N.-A. Anillo"
+  },
+  {
+   "fonction": "Alimentation électrique",
+   "mode": "Coupure de courant",
+   "c": 6,
+   "c_apres": 3,
+   "responsable": "L. Viens"
+  },
+  {
+   "fonction": "Pare-feu / VPN (pfSense, Tailscale)",
+   "mode": "Règles mal configurées",
+   "c": 24,
+   "c_apres": 8,
+   "responsable": "L. Viens"
+  },
+  {
+   "fonction": "Sauvegardes (Veeam)",
+   "mode": "Copie corrompue ou non testée",
+   "c": 24,
+   "c_apres": 8,
+   "responsable": "J. Leclerc"
+  },
+  {
+   "fonction": "Hôte (ressources)",
+   "mode": "Surcharge CPU / RAM",
+   "c": 12,
+   "c_apres": 4,
+   "responsable": "A. Després"
+  },
+  {
+   "fonction": "Planification",
+   "mode": "Durées sous-estimées",
+   "c": 18,
+   "c_apres": 12,
+   "responsable": "Chef de projet en poste"
+  },
+  {
+   "fonction": "Équipe",
+   "mode": "Indisponibilité d'un équipier",
+   "c": 8,
+   "c_apres": 4,
+   "responsable": "Chef de projet en poste"
+  },
+  {
+   "fonction": "Réseau (VLAN)",
+   "mode": "Mauvaise segmentation",
+   "c": 12,
+   "c_apres": 6,
+   "responsable": "L. Viens"
+  },
+  {
+   "fonction": "ESP32 / MQTT (Mosquitto)",
+   "mode": "Module défaillant",
+   "c": 8,
+   "c_apres": 4,
+   "responsable": "N.-A. Anillo"
+  },
+  {
+   "fonction": "Reverse proxy / HTTPS (Caddy)",
+   "mode": "Échec de renouvellement de certificat",
+   "c": 12,
+   "c_apres": 3,
+   "responsable": "L. Viens"
+  },
+  {
+   "fonction": "Automatisation (Terraform, Ansible)",
+   "mode": "Script ou plan erroné appliqué",
+   "c": 12,
+   "c_apres": 6,
+   "responsable": "N.-A. Anillo"
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+// Schema conceptuel du reseau tel qu'implante (verifie sur pve et fw01 le 9 decembre 2026).
+// dot -Tsvg reseau.dot -o figures/reseau.svg
+digraph reseau {
+  graph [rankdir=TB, fontname="IBM Plex Sans", fontsize=11, nodesep=0.28, ranksep=0.42,
+         bgcolor="transparent", pad=0.1, newrank=true, compound=true]
+  node  [fontname="IBM Plex Sans", fontsize=10, shape=plain, color="#1B2B34", fontcolor="#1B2B34"]
+  edge  [color="#6B7A83", penwidth=1.3, arrowhead=none, fontname="IBM Plex Sans", fontsize=8.5, fontcolor="#6B7A83"]
+
+  internet [label=<<table border="1" cellborder="0" cellpadding="5" color="#6B7A83" bgcolor="#F4F6F7" style="rounded">
+    <tr><td><b>Internet</b></td></tr></table>>]
+  xray_ext [label=<<table border="1" cellborder="0" cellpadding="4" color="#6B7A83" bgcolor="#F4F6F7" style="rounded,dashed">
+    <tr><td><b>Serveur Xray</b> (hors du centre)</td></tr>
+    <tr><td><font point-size="8.5" color="#6B7A83">PC de l'équipe en VPN</font></td></tr></table>>]
+  cegep [label=<<table border="1" cellborder="0" cellpadding="4" color="#6B7A83" bgcolor="#F4F6F7" style="rounded">
+    <tr><td><b>Réseau du cégep</b> 10.85.2.0/24</td></tr>
+    <tr><td><font point-size="8.5" color="#6B7A83">FortiGate 10.85.2.1 · filtre DNS · inspection TLS</font></td></tr></table>>]
+
+  subgraph cluster_pve {
+    label=<<b>Serveur physique pve</b> · Proxmox VE 9.2 · 40 fils · 251 Go de RAM · 1,1 To (vm-data)>
+    labeljust=l; labelloc=b; fontsize=11; color="#0F5257"; penwidth=1.6; style="rounded"; fontcolor="#0F5257"; margin=12
+
+    vmbr0 [label=<<table border="1" cellborder="0" cellpadding="4" color="#0F5257" bgcolor="#FFFFFF" style="rounded">
+      <tr><td><b>vmbr0</b> (cégep) · pve 10.85.2.127</td></tr>
+      <tr><td><font point-size="8.5">pont Xray (VPN sortant) · capteur d'eau</font></td></tr></table>>]
+
+    fw01 [label=<<table border="0" cellborder="0" cellpadding="5" bgcolor="#0F5257" style="rounded">
+      <tr><td><font color="#FFFFFF"><b>fw01 · pfSense 2.9</b></font></td></tr>
+      <tr><td><font color="#D7E8E9" point-size="8.5">WAN 10.85.2.16 · passerelle .1 de chaque VLAN</font></td></tr>
+      <tr><td><font color="#D7E8E9" point-size="8.5">38 règles, refus par défaut · relais DHCP vers dc01</font></td></tr></table>>]
+
+    vmbr1 [label=<<table border="1" cellborder="0" cellpadding="3" color="#0F5257" bgcolor="#FFFFFF" style="rounded">
+      <tr><td><b>vmbr1</b> · pont sensible aux VLAN (tronc)</td></tr>
+      <tr><td><font point-size="8.5">nic0 : téléphone SPA303 · nic1 : switch Aruba 2930F · nic2 : Raspberry Pi lilguy</font></td></tr></table>>]
+
+    v10 [label=<<table border="1" cellborder="0" cellpadding="2" color="#0F5257" bgcolor="#EAF3F3" style="rounded">
+      <tr><td colspan="2" bgcolor="#0F5257"><font color="#FFFFFF"><b>VLAN 10 · Gestion</b></font></td></tr>
+      <tr><td colspan="2"><font point-size="8.5" color="#6B7A83">10.10.10.0/24</font></td></tr>
+      <tr><td align="left">.10</td><td align="left">pve (administration)</td></tr>
+      <tr><td align="left">.20</td><td align="left"><b>ctrl-iac</b> Terraform, Ansible</td></tr>
+      <tr><td align="left">.31–.34</td><td align="left">portables de l'équipe</td></tr></table>>]
+
+    v20 [label=<<table border="1" cellborder="0" cellpadding="2" color="#0F5257" bgcolor="#EAF3F3" style="rounded">
+      <tr><td colspan="2" bgcolor="#0F5257"><font color="#FFFFFF"><b>VLAN 20 · Interne</b> (non étiqueté)</font></td></tr>
+      <tr><td colspan="2"><font point-size="8.5" color="#6B7A83">10.10.20.0/24</font></td></tr>
+      <tr><td align="left">.10</td><td align="left"><b>dc01</b> AD, DNS, DHCP</td></tr>
+      <tr><td align="left">.12</td><td align="left"><b>tick01</b> osTicket</td></tr>
+      <tr><td align="left">.13</td><td align="left"><b>bkp01</b> Veeam</td></tr>
+      <tr><td align="left">.20</td><td align="left"><b>voip01</b> FreePBX</td></tr>
+      <tr><td align="left">.21</td><td align="left"><b>web01</b> LAMP (dév.)</td></tr>
+      <tr><td align="left">.22</td><td align="left"><b>mon01</b> Netdata</td></tr>
+      <tr><td align="left">.31</td><td align="left"><b>k3s01</b> site web (k3s)</td></tr>
+      <tr><td align="left">.40</td><td align="left"><b>media01</b> Jellyfin, *arr</td></tr>
+      <tr><td align="left">.41</td><td align="left"><b>dash01</b> Homarr</td></tr>
+      <tr><td align="left">.201</td><td align="left"><b>mail01</b> hMailServer</td></tr>
+      <tr><td align="left">.51–.52</td><td align="left">postes des 2 salles</td></tr>
+      <tr><td align="left">.202–.205</td><td align="left">4 postes du personnel</td></tr>
+      <tr><td align="left">.122</td><td align="left">téléphone de l'accueil</td></tr></table>>]
+
+    v40 [label=<<table border="1" cellborder="0" cellpadding="2" color="#0F5257" bgcolor="#EAF3F3" style="rounded">
+      <tr><td colspan="2" bgcolor="#0F5257"><font color="#FFFFFF"><b>VLAN 40 · Public</b></font></td></tr>
+      <tr><td colspan="2"><font point-size="8.5" color="#6B7A83">10.10.40.0/24</font></td></tr>
+      <tr><td align="left">.11–.22</td><td align="left">12 postes publics</td></tr>
+      <tr><td colspan="2" align="left"><font point-size="8.5" color="#6B7A83">réseau prêt, postes</font></td></tr>
+      <tr><td colspan="2" align="left"><font point-size="8.5" color="#6B7A83">non installés ; isolé</font></td></tr>
+      <tr><td colspan="2" align="left"><font point-size="8.5" color="#6B7A83">des réseaux internes</font></td></tr></table>>]
+
+    v60 [label=<<table border="1" cellborder="0" cellpadding="2" color="#0F5257" bgcolor="#EAF3F3" style="rounded">
+      <tr><td colspan="2" bgcolor="#0F5257"><font color="#FFFFFF"><b>VLAN 60 · Objets connectés</b></font></td></tr>
+      <tr><td colspan="2"><font point-size="8.5" color="#6B7A83">10.10.60.0/24</font></td></tr>
+      <tr><td align="left">.2</td><td align="left"><b>lilguy</b> Wi-Fi CDE-IoT</td></tr>
+      <tr><td align="left">.10</td><td align="left"><b>mqtt01</b> Mosquitto</td></tr>
+      <tr><td align="left">.12</td><td align="left">ESP32 (serrure à code)</td></tr>
+      <tr><td colspan="2" align="left"><font point-size="8.5" color="#6B7A83">aucun accès à Internet</font></td></tr></table>>]
+
+    v80 [label=<<table border="1" cellborder="0" cellpadding="2" color="#0F5257" bgcolor="#EAF3F3" style="rounded">
+      <tr><td colspan="2" bgcolor="#0F5257"><font color="#FFFFFF"><b>VLAN 80 · DMZ</b></font></td></tr>
+      <tr><td colspan="2"><font point-size="8.5" color="#6B7A83">10.10.80.0/24</font></td></tr>
+      <tr><td align="left">.10</td><td align="left"><b>proxy01</b> Caddy</td></tr>
+      <tr><td colspan="2" align="left"><font point-size="8.5" color="#6B7A83">14 sites HTTPS (Let's Encrypt)</font></td></tr>
+      <tr><td align="left">.20</td><td align="left"><b>game01</b> AMP</td></tr></table>>]
+  }
+
+  internet -> cegep
+  internet -> xray_ext [style=dashed]
+  cegep -> vmbr0
+  xray_ext -> vmbr0 [style=dashed, label="  tunnel sortant", constraint=false]
+  vmbr0 -> fw01 [label="  WAN"]
+  fw01 -> vmbr1 [label="  LAN (tronc)"]
+  vmbr1 -> v10
+  vmbr1 -> v20
+  vmbr1 -> v40
+  vmbr1 -> v60
+  vmbr1 -> v80
+  {rank=same; v10; v20; v40; v60; v80}
+}
