@@ -92,3 +92,5 @@ target lamp.
 ## Checks and AI agents
 
 Every pull request runs the checks in [`.github/workflows/checks.yml`](.github/workflows/checks.yml): Terraform format and validation, Ansible syntax and lint, a secret scan of the whole history, shell, Python, PHP and Kubernetes checks, the tests of the Claude Code hooks and this commit format. [CLAUDE.md](CLAUDE.md) lists the same commands to run them locally, and the rules that AI agents (and people) follow in this repository.
+
+`main` only accepts pull requests whose checks pass: a GitHub ruleset enforces it for everyone, and nobody can bypass it. GitHub also refuses a push that contains a known kind of secret, such as an access token.

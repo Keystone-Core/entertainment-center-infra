@@ -9,6 +9,11 @@ The rules read the whole command line, so they also catch a command sent
 through ssh (for example ssh ctrl-iac 'terraform destroy'), which the
 prefix rules in .claude/settings.json can't see.
 
+They read text, not intent: a command built at run time (a variable, eval,
+a decoded string piped into a shell) can hide what it does. Those cases go to
+a person. The hard limits are on GitHub: main only accepts pull requests
+whose checks pass, and push protection refuses known secrets.
+
 Tests: python3 .claude/hooks/test_hooks.py (also run by CI). By hand:
   echo '{"tool_input": {"command": "git push origin main"}}' | python3 .claude/hooks/garde_bash.py
 """
@@ -19,7 +24,7 @@ import sys
 
 # Commands that are never run by an agent in this repository.
 DENY = [
-    (r"\bgit\b[^;&|\n]*\bpush\b[^;&|\n]*[\s:+](main|master)(?=$|[\s;&|)'\"])",
+    (r"\bgit\b[^;&|\n]*\bpush\b[^;&|\n]*[\s:+/](main|master)(?=$|[\s;&|)'\"])",
      "Pushing to main is not allowed: push a branch and open a pull request (CLAUDE.md)."),
     (r"\bgit\b[^;&|\n]*\bpush\b[^;&|\n]*(\s--force(?!-with-lease)\b|\s-f\b|\s\+\S)",
      "Force pushes are not allowed. On your own branch, use --force-with-lease."),
@@ -49,6 +54,10 @@ ASK = [
      "This changes something on pve, which is read-only unless a person allows the change."),
     (r"\b(ssh|scp|sftp|rsync)\b[^;&|\n]*(10\.10\.60\.2\b|lilguy)",
      "lilguy (10.10.60.2) is N.-A. Anillo's Raspberry Pi: only with his consent."),
+    (r"\bgit\b[^;&|\n]*\bpush\b[^;&|\n]*\$",
+     "The destination of this push is in a variable, so this hook can't read it. A person checks it."),
+    (r"\beval\b|\|\s*(sh|bash|zsh)\b",
+     "This command runs code built at run time, which this hook can't read. A person checks it."),
 ]
 
 

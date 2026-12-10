@@ -33,7 +33,7 @@ Terraform and Ansible run only from `ctrl-iac`, where the Terraform state, the S
 
 - **Proxmox is read-only** unless a person allows the change. `qm`, `pct` and `pvesh` commands that change something need that permission first.
 - **Secrets stay out of the repository and out of the conversation.** Generated passwords are in `/root/.cde-secrets/` on `ctrl-iac`, Ansible secrets in encrypted `vault.yml` files (a person edits them with `ansible-vault edit` on `ctrl-iac`), ESP32 secrets in `esp32/*/secrets.py`, which git ignores. Use them through files and variables, without printing them.
-- **No destructive shortcuts:** no `terraform destroy`, no `qm destroy` or `pct destroy`, no force push. Removing a host goes through a reviewed change to `terraform/hosts.tf`.
+- **No destructive shortcuts:** no `terraform destroy`, no `qm destroy` or `pct destroy`, no force push (`--force-with-lease` on your own branch is fine). Removing a host goes through a reviewed change to `terraform/hosts.tf`.
 - **Other people's devices need their owner's consent.** The Raspberry Pi `lilguy` (10.10.60.2) belongs to N.-A. Anillo: ask him before logging in.
 - **The cégep's network isn't ours.** Don't scan 10.85.0.0/16 beyond our own hosts.
 
@@ -42,13 +42,17 @@ Terraform and Ansible run only from `ctrl-iac`, where the Terraform state, the S
 | Where | What it does |
 | ----- | ------------ |
 | `.claude/settings.json` | Denies reading `.env`, Terraform states and ESP32 secrets; asks before `gh pr merge` and `terraform apply`; runs the hooks below |
-| `.claude/hooks/garde_bash.py` | Before each shell command: blocks pushes to `main`, force pushes, `terraform destroy`, destroying VMs or storage on `pve`, and printing secrets; asks before a merge, a `terraform apply`, a change on `pve` or a login to `lilguy`. It reads the whole command, including what is sent through `ssh` |
+| `.claude/hooks/garde_bash.py` | Before each shell command: blocks pushes to `main`, force pushes, `terraform destroy`, destroying VMs or storage on `pve`, and printing secrets; asks before a merge, a `terraform apply`, a change on `pve`, a login to `lilguy`, a push whose destination is in a variable, and code built at run time (`eval`, a pipe into a shell). It reads the whole command, including what is sent through `ssh` |
 | `.claude/hooks/garde_fichiers.py` | Before each file edit: blocks private keys and access tokens, Terraform state files and hand edits of encrypted vault files |
 | `.claude/hooks/fmt_terraform.py` | After each edit of a `.tf` file: runs `terraform fmt` |
 | `.claude/hooks/contexte.py` | At the start of a session: tells the agent the current branch, and warns when it is `main` |
 | `.claude/hooks/test_hooks.py` | Tests the hooks; CI runs it |
 | `.claude/skills/` | `apply-change` (from a merged pull request to the infrastructure) and `audit-infra` (read-only comparison of the docs with the live infrastructure) |
 | `.github/workflows/checks.yml` | The checks below, on every pull request and on `main` |
+| GitHub ruleset on `main` | Changes reach `main` only through a pull request whose 5 CI jobs pass. No force push, no deletion, and nobody can bypass it. No review is required |
+| GitHub push protection | GitHub refuses a push that contains a known kind of secret, such as an access token or an API key |
+
+The hooks only run in Claude Code, and they match the text of a command: a command built at run time can hide what it does, so those go to a person. The GitHub rules apply to everyone, with or without an agent.
 
 The hooks need Python 3. If it is missing, Claude Code shows a hook error and the command runs unchecked.
 
