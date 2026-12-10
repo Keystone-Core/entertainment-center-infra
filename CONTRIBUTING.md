@@ -88,3 +88,7 @@ target lamp.
 
 - Make one logical change per commit. If the description needs "and", consider splitting it.
 - Any network change (address, VLAN, port or firewall rule) must also update the [network log](docs/10-network-log.md) in the same commit.
+
+## Checks and AI agents
+
+Every pull request runs the checks in [`.github/workflows/checks.yml`](.github/workflows/checks.yml): Terraform format and validation, Ansible syntax and lint, a secret scan of the whole history, shell, Python, PHP and Kubernetes checks, the tests of the Claude Code hooks and this commit format. [CLAUDE.md](CLAUDE.md) lists the same commands to run them locally, and the rules that AI agents (and people) follow in this repository.

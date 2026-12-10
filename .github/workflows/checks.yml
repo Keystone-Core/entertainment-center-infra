@@ -1,0 +1,163 @@
+# Checks on every pull request and on main. They are the guardrails that an
+# AI agent and a person both go through: nothing reaches main without them.
+# The same commands are listed in CLAUDE.md, to run them locally.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Read-only token: no job here can push, comment or change the repository.
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  terraform:
+    name: Terraform
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: "~1.16"
+          terraform_wrapper: false
+      - name: Format
+        run: terraform fmt -check -recursive -diff terraform/
+      - name: Validate
+        run: |
+          terraform -chdir=terraform init -backend=false -input=false
+          terraform -chdir=terraform validate
+
+  ansible:
+    name: Ansible
+    runs-on: ubuntu-latest
+    env:
+      # The playbooks read their secrets from a vault on ctrl-iac. The syntax
+      # check never decrypts them, but Ansible wants a password file to exist.
+      ANSIBLE_VAULT_PASSWORD_FILE: ${{ github.workspace }}/../vault-factice
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install Ansible
+        run: |
+          python -m pip install --quiet "ansible~=12.0" "ansible-lint~=25.0"
+          echo "not-the-real-password" > "$ANSIBLE_VAULT_PASSWORD_FILE"
+      - name: Syntax check of each playbook
+        working-directory: ansible
+        run: |
+          for playbook in *.yml; do
+            echo "::group::$playbook"
+            ansible-playbook -i localhost, --syntax-check "$playbook"
+            echo "::endgroup::"
+          done
+      - name: Lint
+        working-directory: ansible
+        run: ansible-lint --offline --profile min ./*.yml roles
+
+  secrets:
+    name: Secrets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install gitleaks
+        env:
+          VERSION: 8.30.1
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          curl -sSfL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "${SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+      - name: Scan the whole history
+        run: ./gitleaks git --redact --no-banner .
+      - name: Forbidden files
+        run: |
+          bad=$(git ls-files | grep -E '(^|/)(\.env|[^/]*\.tfstate(\.backup)?|[^/]*\.tfvars|secrets\.py|id_(rsa|ecdsa|ed25519)|[^/]*\.key|[^/]*\.p12|[^/]*\.pfx)$' || true)
+          if [ -n "$bad" ]; then
+            echo "These files must not be in the repository:"
+            echo "$bad"
+            exit 1
+          fi
+
+  code:
+    name: Scripts, website and Kubernetes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install tools
+        env:
+          KUBECONFORM: 0.8.0
+          SHA256: 9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883
+        run: |
+          if ! command -v shellcheck >/dev/null || ! command -v php >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends shellcheck php-cli
+          fi
+          curl -sSfL -o kubeconform.tar.gz "https://github.com/yannh/kubeconform/releases/download/v${KUBECONFORM}/kubeconform-linux-amd64.tar.gz"
+          echo "${SHA256}  kubeconform.tar.gz" | sha256sum -c -
+          tar -xzf kubeconform.tar.gz kubeconform
+      - name: ShellCheck
+        run: |
+          git ls-files | while IFS= read -r f; do
+            head -n 1 "$f" | grep -qE '^#!.*\b(ba|da)?sh\b' && echo "$f"
+          done > shell-files.txt
+          cat shell-files.txt
+          xargs -a shell-files.txt shellcheck -S warning -e SC1090,SC1091
+      - name: Python syntax
+        run: |
+          git ls-files '*.py' | while IFS= read -r f; do
+            python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read(), sys.argv[1])' "$f"
+          done
+      - name: PHP syntax
+        run: git ls-files '*.php' | xargs -n 1 php -l
+      - name: Kubernetes manifests
+        run: ./kubeconform -strict -summary -ignore-missing-schemas -ignore-filename-pattern kustomization k8s/web/*.yaml
+      - name: Claude Code hooks
+        run: python3 .claude/hooks/test_hooks.py
+
+  commits:
+    name: Conventional Commits
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Title and commits follow CONTRIBUTING.md
+        # The title comes from the pull request: it goes through an
+        # environment variable, never straight into the script.
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          pattern='^(feat|fix|docs|refactor|perf|test|ci|style|chore|revert)(\([a-z0-9._/-]+\))?!?: [a-z0-9`]'
+          status=0
+          check() {
+            if ! printf '%s\n' "$1" | grep -qE "$pattern"; then
+              echo "::error::Not Conventional Commits ($2): $1"; status=1
+            elif [ "${#1}" -gt 72 ]; then
+              echo "::error::Longer than 72 characters ($2): $1"; status=1
+            fi
+          }
+          check "$TITLE" "pull request title"
+          while IFS= read -r subject; do
+            check "$subject" "commit"
+          done < <(git log --no-merges --format=%s "$BASE..$HEAD")
+          exit $status
