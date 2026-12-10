@@ -241,7 +241,7 @@ La rencontre hebdomadaire a été maintenue et durait environ une heure. Cette d
 
 Quand Joshua Leclerc a été indisponible en semaine 10, l'AMDEC a rendu le risque visible et l'équipe s'est partagé ses tâches. Le 9 novembre, le risque était fermé et les services Windows étaient livrés dans leur fenêtre.
 
-Dans les faits, l'équipe s'est coordonnée dans GitHub. Les 54 demandes de fusion (*pull requests*) acceptées ont servi de revue entre équipiers et gardent la trace des décisions, et le journal réseau en est à sa version 1.23. Ce qui restait hors du dépôt (le rôle Jellyfin pendant deux semaines, le script T5.1, les postes de salle) était invisible pour les autres.
+Dans les faits, l'équipe s'est coordonnée dans GitHub. Les 54 demandes de fusion (*pull requests*) acceptées gardent la trace de chaque changement et de sa raison, et le journal réseau en est à sa version 1.23. Presque toutes ont toutefois été fusionnées par leur auteur, sans relecture d'un autre équipier. Ce qui restait hors du dépôt (le rôle Jellyfin pendant deux semaines, le script T5.1, les postes de salle) était invisible pour les autres.
 
 La charge saisie est inégale. À la semaine 13, hors gestion et tâches d'équipe, Loucas Viens et Alexy Després avaient saisi 57 heures chacun pour 60 prévues, Joshua Leclerc 39 pour 50 et Nicolas-André Anillo 28 pour 48, en partie parce que plusieurs de ses tâches (adressage, pfSense, Mosquitto) ont été bien plus courtes que prévu. Un suivi des heures par personne aurait montré l'écart plus tôt.
 
@@ -457,7 +457,7 @@ Les neuf serveurs Linux, les postes de salle et la VM du pare-feu sont décrits 
 
 L'équipe a livré, sur un seul serveur, un réseau segmenté, un annuaire, le courriel interne, la téléphonie, les sauvegardes, la supervision, l'accès à distance et un site web public. Les serveurs Linux sont décrits en code et chaque service a son guide, de sorte qu'une autre équipe pourrait reprendre l'infrastructure. Dix fonctions principales sur quatorze sont atteintes et les quatre autres le sont en partie, surtout à cause du réseau du cégep (pas d'adresse publique, filtre DNS) et de matériel qui n'a pas été acheté. À la semaine 13, le projet était à l'heure et légèrement sous le budget.
 
-Le découpage par portion a bien fonctionné. Chacun savait ce qu'il devait livrer et démontrer, et les services sont arrivés dans leur fenêtre, même pendant l'absence d'un équipier. GitHub est devenu l'outil de coordination de l'équipe : les demandes de fusion ont servi de revue et de mémoire commune, et des serveurs ont été reconstruits à partir du code sans rien perdre. L'AMDEC a été relue après chaque incident, et la coupure de courant a mené à deux changements concrets, le démarrage automatique des VM et le capteur d'eau.
+Le découpage par portion a bien fonctionné. Chacun savait ce qu'il devait livrer et démontrer, et les services sont arrivés dans leur fenêtre, même pendant l'absence d'un équipier. GitHub est devenu l'outil de coordination de l'équipe : les demandes de fusion ont servi de mémoire commune, et des serveurs ont été reconstruits à partir du code sans rien perdre. L'AMDEC a été relue après chaque incident, et la révision du 30 novembre a mené à deux changements concrets, le démarrage automatique des VM et le capteur d'eau.
 
 Les difficultés venaient surtout de ce qu'aucune tâche ne prévoyait. Le pare-feu du cégep, son inspection TLS et son filtre DNS ont coûté des heures. Le travail fait hors du dépôt, sur `ctrl-iac` ou sur des appareils personnels, restait invisible pour les autres jusqu'à ce qu'il cause un problème. Enfin, la gestion s'est relâchée à la fin du projet, avec les semaines 14 et 15 non saisies et une valeur acquise corrigée tard.
 
@@ -498,7 +498,7 @@ Ce décompte ne voit que le dépôt. L'usage de l'IAG pour la recherche ou dans 
 
 L'IAG a surtout accéléré le travail long et répétitif, comme écrire des rôles Ansible complets, documenter chaque changement ou relire la configuration réelle avant de l'écrire dans un guide. Elle explique en partie que les tâches d'automatisation aient été plus courtes que prévu et que le journal réseau en soit à sa version 1.23.
 
-Elle propose aussi des correctifs plausibles qui sont parfois faux. L'équipe n'acceptait un résultat qu'après l'avoir vérifié sur la machine, et chaque demande de fusion était relue. L'assistant a lui-même refusé une action : il n'a pas voulu se connecter au Raspberry Pi d'un équipier sans l'accord de son propriétaire, qui a fait la correction lui-même. L'usage varie beaucoup d'un équipier à l'autre (de 0 à 100 % des contributions), et les démonstrations individuelles obligeaient chacun à expliquer sa portion sans l'assistant.
+Elle propose aussi des correctifs plausibles qui sont parfois faux. L'équipe n'acceptait un résultat qu'après l'avoir vérifié sur la machine. L'assistant a lui-même refusé une action : il n'a pas voulu se connecter au Raspberry Pi d'un équipier sans l'accord de son propriétaire, qui a fait la correction lui-même. L'usage varie beaucoup d'un équipier à l'autre (de 0 à 100 % des contributions), et les démonstrations individuelles obligeaient chacun à expliquer sa portion sans l'assistant.
 
 // ================================================================ Annexes
 #set heading(numbering: none)
