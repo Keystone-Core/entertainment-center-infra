@@ -7,7 +7,7 @@
 #show raw: set text(font: "IBM Plex Mono", size: 0.94em)
 #set list(indent: 0.5em, spacing: 0.6em)
 
-#grid(columns: (1fr, auto),
+#grid(columns: (1fr, auto), gutter: 1.2em,
   [#text(size: 15pt, weight: "semibold", fill: sarcelle)[Réflexion individuelle sur le travail d'équipe] \
    #text(fill: gris)[Nicolas-André Anillo, équipe 004, projet d'implantation de réseaux, 11 décembre 2026]],
   align(right + bottom, text(size: 8.5pt, fill: gris)[Chef de projet en S6–S7 et S14–S15 \ Lots 1, 2, 5, 6 et 7])
