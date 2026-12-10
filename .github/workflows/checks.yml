@@ -114,7 +114,7 @@ jobs:
       - name: ShellCheck
         run: |
           git ls-files | while IFS= read -r f; do
-            head -n 1 "$f" | grep -qE '^#!.*\b(ba|da)?sh\b' && echo "$f"
+            if head -n 1 "$f" | grep -qE '^#!.*\b(ba|da)?sh\b'; then echo "$f"; fi
           done > shell-files.txt
           cat shell-files.txt
           xargs -a shell-files.txt shellcheck -S warning -e SC1090,SC1091
