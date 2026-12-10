@@ -17,7 +17,7 @@
 
 *Mon rôle.* J'ai créé les serveurs Linux avec Terraform (T1.3), monté le cluster Kubernetes qui sert le site du centre (T1.5), installé la téléphonie FreePBX (T3.1), le serveur web (T3.2) et la supervision Netdata (T3.3), écrit le script de sauvegarde vérifiée du site (T5.2) et construit la serrure à code ESP32 (T6.2). J'ai aussi été chef de projet aux semaines 8 et 9, et j'ai comparé la documentation à l'infrastructure réelle le 30 novembre.
 
-*Points forts, gestion collective.* Chaque service avait une personne responsable de le livrer et de le démontrer, et ça a bien fonctionné. Quand un équipier a été indisponible en semaine 10, le risque est apparu dans l'AMDEC, on s'est partagé ses tâches et les services Windows ont été livrés à temps. Les demandes de fusion sur GitHub sont devenues notre revue entre équipiers, et on y retrouve encore pourquoi chaque décision a été prise.
+*Points forts, gestion collective.* Chaque service avait une personne responsable de le livrer et de le démontrer, et ça a bien fonctionné. Quand un équipier a été indisponible en semaine 10, le risque est apparu dans l'AMDEC, on s'est partagé ses tâches et les services Windows ont été livrés à temps. Les demandes de fusion sur GitHub gardent la trace de chaque changement, et on y retrouve encore pourquoi chaque décision a été prise.
 
 *Points forts, gestion individuelle.* Mes serveurs sont décrits en code, donc je peux les reconstruire sans crainte. `voip01` a été recréé deux fois le 9 novembre, lors d'un changement d'image Debian, sans rien perdre. J'ai aussi pris l'habitude de vérifier sur la machine avant d'écrire quoi que ce soit dans un document, et c'est la méthode que j'ai suivie pour la revue du 30 novembre.
 
