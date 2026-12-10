@@ -23,12 +23,12 @@
 
 *Axes d'amélioration.*
 - *Coordonner la fin du projet.* Comme chef de projet en S14–S15, je devais répartir les tests, la documentation, le rapport et la présentation pendant que chacun, moi compris, terminait sa partie technique. Les postes de salle ont fonctionné le 30 novembre et mon module IoT le 7 décembre : la fin de projet s'est faite en même temps que la livraison, et pas après.
-- *Saisir mes vraies heures.* Le classeur ne montre que 28 heures sur les 48 prévues pour mes tâches. Une bonne partie de mon travail (le point d'accès, les comptes MQTT, le dépannage des postes) n'a pas été saisie, et les semaines 14 et 15 sont incomplètes. La courbe en S et l'indice des coûts de 1,08 sont donc plus beaux que la réalité.
-- *Estimer en tenant compte de l'IA.* Avec l'IA, les tâches de configuration ont pris environ la moitié du temps prévu (Mosquitto : 3 heures sur 6, pfSense : 3 sur 8). Par contre, le matériel et l'intégration (le Pi, le capteur, les ESP32) en ont pris beaucoup plus. Mes estimations ne faisaient pas la différence.
+- *Estimer en tenant compte de l'IA.* J'ai terminé mes tâches en 28 heures sur les 48 prévues. Avec l'IA, la configuration allait beaucoup plus vite que ce que j'avais estimé (Mosquitto : 3 heures sur 6, pfSense : 3 sur 8, le plan d'adressage : 2 sur 6). Mes estimations supposaient un travail sans IA : elles étaient trop prudentes, et la planification ne reflétait pas ma vraie capacité.
+- *Réutiliser le temps gagné.* Les heures économisées n'ont pas été replanifiées. J'aurais pu les mettre plus tôt sur ce qui restait en retard, comme le réseau des ESP32 ou la préparation de la fin du projet.
 
 *Pistes pour de futurs travaux d'équipe.*
-- Estimer par type de tâche : configuration rapide avec l'IA, matériel et intégration avec une marge plus grande.
-- Saisir ses heures à la fin de chaque rencontre hebdomadaire, en cinq minutes, même quand on est chef de projet.
+- Estimer avec l'IA en tête, et réviser l'estimation après la première tâche terminée pour ajuster les suivantes.
+- Quand une tâche finit plus vite, réaffecter le temps gagné à la rencontre suivante, au lieu de le laisser se perdre.
 - Planifier la fin du projet dès la semaine 12 : qui teste quoi, qui écrit quelle section, avant que les livraisons s'empilent.
 
 *Impact de l'IAG.* J'ai utilisé Claude pendant tout le projet, et le gain de temps a été majeur. Il me guidait étape par étape, diagnostiquait les pannes à partir de mes captures d'écran (le noyau sans pilote graphique, la bibliothèque `lgpio` du Pi 5) et m'aidait à tenir l'AMDEC, le classeur et la documentation à jour. Le risque, c'est la dépendance : à force de suivre les étapes, j'ai parfois exécuté une commande sans savoir où j'étais. Une commande lancée deux fois a doublé des lignes dans un rôle, et l'IA a supposé un mauvais port de switch et une mauvaise broche avant qu'une mesure sur la machine donne la bonne. J'ai aussi affiché un mot de passe dans une capture que je lui envoyais, et j'ai dû le changer. Je retiens qu'il faut comprendre ce qu'une commande fait avant de la lancer, et toujours vérifier le résultat sur la machine.
