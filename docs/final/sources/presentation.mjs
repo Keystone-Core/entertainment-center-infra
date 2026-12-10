@@ -350,7 +350,7 @@ pres.addSection({ title: "Alexy Després" });
   const etapes = [
     ["personne", "La demande", "Le besoin, décrit en français."],
     ["agent", "Le code", "Terraform, Ansible ou la doc, sur une branche."],
-    ["ci", "La pull request", "12 vérifications automatiques, chaque fois."],
+    ["ci", "La pull request", "12 vérifications, obligatoires pour fusionner."],
     ["personne", "« merge it »", "Une personne lit et décide."],
     ["agent", "L'application", "Depuis ctrl-iac, essai à blanc d'abord."],
     ["agent", "La vérification", "Sur la machine, puis dans le guide."],
@@ -370,7 +370,7 @@ pres.addSection({ title: "Alexy Després" });
     { text: "faites avec Claude Code au 10 décembre, dont 38 de mes 56.", options: { fontSize: 15 } },
   ], { x: 0.6, y: 4.6, w: 5.8, h: 1.4 });
   texte(s, "L'agent travaille depuis mon portable : GitHub avec gh, l'infrastructure par ssh vers ctrl-iac, à travers pve. Il a une clé SSH à lui, installée par Terraform sur chaque serveur Linux.", { x: 6.9, y: 4.65, w: 5.8, h: 1.4, fontSize: 14, color: C.accent4 });
-  s.addNotes("L'agent fait le travail long : écrire le code, appliquer, vérifier. Une personne décide au début et au moment de fusionner. Entre les deux, la CI vérifie tout ce qui entre dans main.");
+  s.addNotes("L'agent fait le travail long : écrire le code, appliquer, vérifier. Une personne décide au début et au moment de fusionner. Entre les deux, la CI vérifie tout ce qui entre dans main, et GitHub refuse de fusionner une PR dont un job échoue.");
 }
 
 // Les couches de garde-fous : tableau couche, role, exemple vecu
@@ -382,10 +382,10 @@ pres.addSection({ title: "Alexy Després" });
     ["Permissions", "settings.json refuse ou demande", "Lire .env : refusé. Fusionner : une personne confirme"],
     ["Hooks", "Un script avant chaque commande et chaque fichier", "Push sur main, terraform destroy, clé privée : bloqués"],
     ["Mode auto", "Le classificateur de Claude Code juge les actions risquées", "Se connecter au Pi d'un coéquipier sans son accord : refusé"],
-    ["GitHub Actions", "12 vérifications sur chaque pull request, en 5 jobs", "Format, validation, lint, secrets, scripts, commits"],
+    ["GitHub", "12 vérifications en 5 jobs, obligatoires pour fusionner dans main", "PR en échec : impossible à fusionner, même pour un admin"],
     ["Une personne", "Le « merge it » explicite", "Aucune fusion par l'agent sans cet accord"],
   ], { x: 0.6, y: 1.45, w: 12.1, colW: [2.4, 4.6, 5.1], rowH: 0.74 }, true);
-  s.addNotes("Chaque couche attrape ce que la précédente laisse passer. Les règles se lisent, mais un agent peut les oublier. Les permissions et les hooks s'exécutent, eux, avant chaque commande. Dans ce projet, le mode auto de Claude Code a refusé entre autres trois actions : se connecter au Raspberry Pi de Nicolas-André sans son accord, installer sshpass sur ctrl-iac et fusionner une PR sans accord explicite. La CI vérifie tout ce qui entre dans main, peu importe qui l'a écrit.");
+  s.addNotes("Chaque couche attrape ce que la précédente laisse passer. Les règles se lisent, mais un agent peut les oublier. Les permissions et les hooks s'exécutent, eux, avant chaque commande. Dans ce projet, le mode auto de Claude Code a refusé entre autres trois actions : se connecter au Raspberry Pi de Nicolas-André sans son accord, installer sshpass sur ctrl-iac et fusionner une PR sans accord explicite. La CI vérifie tout ce qui entre dans main, peu importe qui l'a écrit. Depuis le 10 décembre, GitHub l'impose : une règle sur main exige une PR avec les 5 jobs au vert, sans exception, et la push protection refuse un push qui contient une clé ou un jeton connu.");
 }
 
 // Les garde-fous en action : sorties reelles du 10 decembre
@@ -404,15 +404,15 @@ pres.addSection({ title: "Alexy Després" });
     { texte: "ok   garde_bash.py   ask   gh pr merge 70 --merge" },
     { texte: "…" },
     { texte: "0 failure(s)" },
-    { texte: "# 27 cas, relancés par la CI sur chaque PR", couleur: "8FA9AE" },
+    { texte: "# 35 cas, relancés par la CI sur chaque PR", couleur: "8FA9AE" },
   ], 0.6, 1.8, 5.9, 3.35, "hook", 12);
   texte(s, "La CI sur sa propre pull request (#70)", { x: 6.85, y: 1.4, w: 5.9, h: 0.35, fontSize: 13, bold: true, color: C.accent4 });
   terminal(s, CI_LIGNES, 6.85, 1.8, 5.9, 3.35, "ci", 12);
   texte(s, [
     { text: "Ce que ça m'a appris : ", options: { bold: true } },
-    { text: "la CI a trouvé un bogue dans mon propre script de CI dès son premier essai. Et le hook ne comprend pas l'intention : il a aussi bloqué la description de la PR, parce qu'elle nommait terraform destroy." },
+    { text: "la CI a trouvé un bogue dans mon propre script de CI dès son premier essai. Le hook, lui, lit du texte : il a bloqué la description de la PR parce qu'elle nommait terraform destroy, et il laissait passer un push vers refs/heads/main. La limite stricte est donc dans GitHub, qui refuse tout push direct sur main." },
   ], { x: 0.6, y: 5.45, w: 12.1, h: 1.0, fontSize: 15, color: C.accent1 });
-  s.addNotes("À gauche, le hook a bloqué une de mes commandes de test pendant que je l'écrivais : la commande contenait un push vers main. Le fichier de tests fait 27 vérifications, et la CI le relance sur chaque PR. À droite, la première exécution de la CI a échoué sur une boucle shell qui marchait chez moi, mais pas sous bash -e, l'interpréteur de GitHub. Corrigée, tout passe.");
+  s.addNotes("À gauche, le hook a bloqué une de mes commandes de test pendant que je l'écrivais : la commande contenait un push vers main. Le fichier de tests fait 35 vérifications, et la CI le relance sur chaque PR. J'ai aussi essayé de contourner le hook : un push vers HEAD:refs/heads/main passait. Je l'ai corrigé, puis j'ai activé une règle sur main dans GitHub, qui s'applique à tout le monde, avec ou sans agent. À droite, la première exécution de la CI a échoué sur une boucle shell qui marchait chez moi, mais pas sous bash -e, l'interpréteur de GitHub. Corrigée, tout passe.");
 }
 
 // Verifier plutot que croire
@@ -449,7 +449,7 @@ pres.addSection({ title: "Alexy Després" });
     ["L'agent donne des réponses plausibles, parfois fausses.", "Vérifier sur la machine, et lui demander comment il a vérifié."],
     ["Mon lot a dépassé de 5 heures (FreePBX, site web).", "Faire réviser l'estimation dès que la tâche grossit."],
   ], { x: 0.6, y: 1.6, w: 12.1, colW: [6.3, 5.8], rowH: 1.0, fontSize: 16 }, false);
-  s.addNotes("Ce que je referais dès le premier jour : écrire les règles de l'agent et la CI avant la première ligne de code, parce qu'un agent va vite, et les erreurs aussi.");
+  s.addNotes("Ce que je referais dès le premier jour : écrire les règles de l'agent et la CI avant la première ligne de code, parce qu'un agent va vite, et les erreurs aussi. Si on me demande si c'est prêt pour la production : non. Ces garde-fous évitent les erreurs, ils ne sont pas une frontière de sécurité. Il manquerait une identité à part pour l'agent, un jeton Proxmox en lecture seule, le plan Terraform dans la CI et une relecture par un autre équipier.");
 }
 
 // Parties des equipiers : a completer par chacun
