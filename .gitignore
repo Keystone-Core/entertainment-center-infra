@@ -3,3 +3,6 @@
 # Mots de passe des modules ESP32 (Wi-Fi, MQTT) : jamais dans le depot
 esp32/*/secrets.py
 __pycache__/
+# Reglages personnels de Claude Code et cache d'ansible-lint
+.claude/settings.local.json
+.ansible/
