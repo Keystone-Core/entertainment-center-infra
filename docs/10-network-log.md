@@ -33,6 +33,7 @@ The following table records each version of the log.
 | 1.22    | November 30, 2026  | Alexy Després | Log compared with the infrastructure: equipment table (actual names, VM IDs, systems, owners), vmbr1's three ports, VLAN 60 DHCP scope, only voip01 has a host firewall, SIP over UDP only, web01 and Netdata not published by proxy01, pve reachable from the cégep network, AMP ports; voip01's fail2ban never blocks the shared addresses (10.85.2.127, 10.10.10.10, 10.10.10.20, 10.10.80.10) |
 | 1.23    | December 1, 2026   | Alexy Després | Code verifier for the ESP32 button modules (T6.2) on mqtt01 (`code_boutons` role), connected to the broker locally: no new port. Alexy's module ESP32-AD uses the MQTT account esp32-04 (extension 104) at 10.10.60.12 |
 | 1.24    | December 10, 2026  | Alexy Després | Projection PCs pc-salle-01 and pc-salle-02 (VMs 2051 and 2052, Debian 13, created by Terraform and set up as Jellyfin kiosks by N.-A. Anillo's poste_salle role) use static addresses 10.10.20.51 and .52 in VLAN 20, instead of the planned DHCP reservations .111 and .112; they reach Jellyfin directly on media01 (8096/TCP) |
+| 1.25    | December 10, 2026  | Alexy Després | Records N.-A. Anillo's MQTT setup of November 30 and December 7: one broker account per module (rpi-01, esp32-02 to esp32-04), whose access rules use the account name (`%u`); his module is rpi-01, on the Raspberry Pi lilguy (10.10.60.2), instead of ESP32-NA at .11. No new address range, port or rule |
 
 ## 10.1 Addressing Plan, Equipment and Assigned Users
 
@@ -122,7 +123,7 @@ Each staff workstation is assigned to a specific use and always receives the sam
 | pc-salle-01, pc-salle-02 | Projection, room 1 and room 2 (VMs 2051 and 2052)                        | 20   | 10.10.20.51 and .52  | Static (Terraform) |
 | TEL-01 to TEL-04       | Staff IP phones (management, reception, support, multipurpose)             | 20   | 10.10.20.121 to .124 | DHCP reservation |
 | PC-PUB-01 to PC-PUB-12 | Self-service public workstations (no assigned user)                        | 40   | 10.10.40.11 to .22   | DHCP reservation |
-| ESP32-NA               | Nicolas-André Anillo's module                                              | 60   | 10.10.60.11          | Fixed address    |
+| rpi-01 (on lilguy)     | Nicolas-André Anillo's module: MQ-2 gas sensor, button, temperature        | 60   | 10.10.60.2           | DHCP reservation (the Pi) |
 | ESP32-AD               | Alexy Després's module                                                     | 60   | 10.10.60.12          | Fixed address    |
 | ESP32-JL               | Joshua Leclerc's module                                                    | 60   | 10.10.60.13          | Fixed address    |
 | ESP32-LV               | Loucas Viens's module                                                      | 60   | 10.10.60.14          | Fixed address    |
