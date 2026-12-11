@@ -26,7 +26,13 @@ def nombre(v):
     return round(v, 2) if isinstance(v, float) else v
 
 
-# Taches : prevu (OTP), reel cumule a S13, avancement saisi a S13
+# Semaine de suivi inscrite au classeur (cellule B4) et sa colonne d'avancement cumule
+# (ligne 45 : colonne O = S6 ... colonne X = S15)
+SUIVI = int(suivi["B4"].value)
+COL_AVANCEMENT = 15 + SUIVI - 6
+assert suivi.cell(45, COL_AVANCEMENT).value == SUIVI, suivi.cell(45, COL_AVANCEMENT).value
+
+# Taches : prevu (OTP), reel cumule et avancement a la semaine de suivi
 heures_sept = {sept["OTP"].cell(r, 1).value: sept["OTP"].cell(r, 6).value for r in range(4, 40)}
 taches = []
 for i, r in enumerate(range(4, 40)):
@@ -45,11 +51,11 @@ for i, r in enumerate(range(4, 40)):
         "sem_debut": otp.cell(r, 10).value,
         "sem_fin": otp.cell(r, 11).value,
         "reel": nombre(suivi.cell(rs, 12).value),
-        "avancement_s13": nombre(suivi.cell(rs, 22).value),
+        "avancement": nombre(suivi.cell(rs, COL_AVANCEMENT).value),
         "semaines_travaillees": [6 + j for j in range(10) if suivi.cell(rs, 2 + j).value],
     })
 
-# Budget par lot : septembre, decembre, suivi a S13
+# Budget par lot : septembre, decembre, suivi a la semaine de suivi
 lots = []
 for k, r in enumerate(range(5, 14)):
     rs = 8 + k

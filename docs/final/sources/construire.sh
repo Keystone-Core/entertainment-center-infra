@@ -4,8 +4,9 @@
 #
 #   ./construire.sh
 #
-# Apres une mise a jour de docs/Planification_calculs.xlsx (par exemple les
-# heures des semaines 14 et 15), relancer ce script : les graphiques, les
+# Le classeur de l'equipe est un fichier Excel partage dans Teams, rempli chaque
+# semaine. docs/Planification_calculs.xlsx en est une copie : apres l'avoir
+# remplacee par la derniere version, relancer ce script. Les graphiques, les
 # tableaux et les chiffres du rapport suivent.
 set -euo pipefail
 cd "$(dirname "$0")"

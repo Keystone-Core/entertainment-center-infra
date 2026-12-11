@@ -4,7 +4,7 @@
 
 Sources :
   docs/originals/Planification_calculs.xlsx  planification remise en septembre
-  docs/Planification_calculs.xlsx            classeur de l'equipe au 7 decembre
+  docs/Planification_calculs.xlsx            classeur partage de l'equipe (Teams), version du 10 decembre (semaines 6 a 15)
 """
 import sys
 from pathlib import Path
@@ -55,6 +55,9 @@ SEM = [f"S{s}" for s in SEMAINES]
 wb = openpyxl.load_workbook(CLASSEUR, data_only=True)
 wb_sept = openpyxl.load_workbook(CLASSEUR_SEPT, data_only=True)
 suivi = wb["Budget à jour"]
+# Semaine de suivi saisie dans le classeur (cellule B4) : les semaines suivantes sont grisees
+SUIVI = int(suivi["B4"].value)
+NON_SAISIES = [s for s in SEMAINES if s > SUIVI]
 
 
 def ligne(ws, rangee, col0=2, n=10):
@@ -94,8 +97,9 @@ for i in (3, derniere):
                 xytext=(-4, 8), ha="right", color=SARCELLE, fontsize=8.5, fontweight="semibold")
 ax.annotate(f"{prevues[derniere]:.0f} h", (SEM[derniere], prevues[derniere]), textcoords="offset points",
             xytext=(6, -2), color=GRIS, fontsize=8.5)
-ax.axvspan(derniere + 0.5, len(SEM) - 0.5, color=TRAME, alpha=0.55, linewidth=0)
-ax.text(derniere + 1.5, 20, "S14–S15\nnon saisies", ha="center", color=GRIS, fontsize=8)
+if NON_SAISIES:
+    ax.axvspan(derniere + 0.5, len(SEM) - 0.5, color=TRAME, alpha=0.55, linewidth=0)
+    ax.text(derniere + 1.5, 20, f"S{NON_SAISIES[0]}–S{NON_SAISIES[-1]}\nnon saisies", ha="center", color=GRIS, fontsize=8)
 ax.set_ylabel("Heures cumulées")
 ax.set_ylim(0, 360)
 grille(ax)
@@ -113,8 +117,9 @@ ax.plot(SEM[: derniere + 1], cbte[: derniere + 1], color=SARCELLE, linewidth=2.2
 for serie, couleur, dy in ((crte, BRIQUE, -14), (cbte, SARCELLE, 8)):
     ax.annotate(f"{serie[derniere]:,.0f} $".replace(",", " "), (SEM[derniere], serie[derniere]),
                 textcoords="offset points", xytext=(6, dy), color=couleur, fontsize=8.5, fontweight="semibold")
-ax.annotate("7 820 $", (SEM[-1], cbtp[-1]), textcoords="offset points", xytext=(-8, 6), ha="right", color=GRIS, fontsize=8.5)
-ax.axvspan(derniere + 0.5, len(SEM) - 0.5, color=TRAME, alpha=0.55, linewidth=0)
+if NON_SAISIES:
+    ax.annotate(f"{cbtp[-1]:,.0f} $".replace(",", " "), (SEM[-1], cbtp[-1]), textcoords="offset points", xytext=(-8, 6), ha="right", color=GRIS, fontsize=8.5)
+    ax.axvspan(derniere + 0.5, len(SEM) - 0.5, color=TRAME, alpha=0.55, linewidth=0)
 ax.set_ylabel("Coût cumulé ($)")
 ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}".replace(",", " ")))
 grille(ax)
@@ -160,8 +165,9 @@ for i, t in enumerate(taches):
 for lot, ys in lots.items():
     if min(ys) > 0:
         ax.axhline(min(ys) - 0.5, color=TRAME, linewidth=0.8)
-ax.add_patch(Rectangle((13.5, -0.6), 2, n + 0.2, facecolor="none", edgecolor=GRIS, hatch="////", linewidth=0, alpha=0.35))
-ax.text(14.5, n - 0.2, "non saisies", ha="center", va="bottom", fontsize=7.2, color=GRIS)
+if NON_SAISIES:
+    ax.add_patch(Rectangle((NON_SAISIES[0] - 0.5, -0.6), len(NON_SAISIES), n + 0.2, facecolor="none", edgecolor=GRIS, hatch="////", linewidth=0, alpha=0.35))
+    ax.text((NON_SAISIES[0] + NON_SAISIES[-1]) / 2, n - 0.2, "non saisies", ha="center", va="bottom", fontsize=7.2, color=GRIS)
 ax.set_xlim(5.5, 15.5)
 ax.set_ylim(-0.7, n + 0.6)
 ax.set_xticks(SEMAINES)
@@ -179,7 +185,7 @@ ax.legend(handles=[Patch(color=SARCELLE_PALE, alpha=0.75, label="Période prévu
           frameon=False, loc="lower center", bbox_to_anchor=(0.4, -0.05), ncol=2, fontsize=8)
 enregistrer(fig, "gantt-a-jour.svg")
 
-# 4. Budget par lot : budget, cout reel a la semaine 13, prevision a terminaison
+# 4. Budget par lot : budget, cout reel a la semaine de suivi, prevision a terminaison
 fig, ax = plt.subplots(figsize=(6.6, 3.2))
 noms_lots = ["Gestion", "Infra.", "Sécurité", "Linux", "Windows", "Scripts", "IoT", "Nouveautés", "Tests"]
 budget = [suivi.cell(r, 4).value for r in range(8, 17)]
@@ -187,11 +193,13 @@ reel = [suivi.cell(r, 9).value for r in range(8, 17)]
 prevision = [suivi.cell(r, 12).value for r in range(8, 17)]
 x = range(len(noms_lots))
 ax.bar([i - 0.27 for i in x], budget, width=0.27, color=SARCELLE_PALE, label="Budget à jour")
-ax.bar(x, reel, width=0.27, color=SARCELLE, label="Coût réel à S13")
+ax.bar(x, reel, width=0.27, color=SARCELLE, label=f"Coût réel à S{SUIVI}")
 ax.bar([i + 0.27 for i in x], prevision, width=0.27,
        color=[BRIQUE if p > b else GRIS for p, b in zip(prevision, budget)], label="Prévision à terminaison")
-ax.annotate("+125 $", (3.27, prevision[3]), textcoords="offset points", xytext=(0, 3), ha="center",
-            color=BRIQUE, fontsize=8, fontweight="semibold")
+for i, (p_, b_) in enumerate(zip(prevision, budget)):
+    if p_ > b_:
+        ax.annotate(f"+{p_ - b_:.0f} $", (i + 0.27, p_), textcoords="offset points", xytext=(0, 3), ha="center",
+                    color=BRIQUE, fontsize=8, fontweight="semibold")
 ax.set_xticks(list(x))
 ax.set_xticklabels([f"Lot {i}\n{nom}" for i, nom in enumerate(noms_lots)], fontsize=7.5)
 ax.set_ylabel("Coût interne ($)")

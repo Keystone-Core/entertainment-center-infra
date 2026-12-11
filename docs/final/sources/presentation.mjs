@@ -106,11 +106,11 @@ pres.addSection({ title: "Partie équipe" });
   s.addText("Le projet en chiffres", { placeholder: "title" });
   const lignes = [
     ["1", "serveur physique", "Proxmox VE 9.2, 40 fils, 251 Go de RAM"],
-    ["23", "machines", "22 VM et 1 conteneur, dont 19 en marche"],
+    ["22", "machines", "21 VM et 1 conteneur, dont 19 en marche"],
     ["5", "VLAN", "un pare-feu pfSense de 38 règles, qui refuse le reste"],
     ["14", "sites en HTTPS", "certificats Let's Encrypt valides jusqu'en février"],
     ["10 sur 14", "fonctions atteintes", "les 4 autres en partie"],
-    ["244 h", "travaillées à la semaine 13", "6 205 $ dépensés, indice des coûts de 1,08"],
+    ["274 h", "travaillées sur 308 prévues", "6 985 $ dépensés, indice des coûts de 1,12"],
   ];
   lignes.forEach(([n, l, desc], i) => {
     const col = Math.floor(i / 3), x = 0.6 + col * 6.25, y = 1.55 + (i % 3) * 1.65;
@@ -119,7 +119,7 @@ pres.addSection({ title: "Partie équipe" });
     texte(s, l, { x: x + 2.7, y: y + 0.22, w: 3.15, h: 0.4, fontSize: 18, bold: true });
     texte(s, desc, { x: x + 2.7, y: y + 0.66, w: 3.15, h: 0.6, fontSize: 14, color: C.accent4 });
   });
-  s.addNotes("Les chiffres viennent de la vérification de l'infrastructure du 9 décembre et du classeur à la semaine 13. Tout tient sur un seul serveur, comme le demandait la contrainte Fc2.");
+  s.addNotes("Les chiffres viennent des vérifications de l'infrastructure des 9 et 10 décembre et du classeur à la semaine 15. Tout tient sur un seul serveur, comme le demandait la contrainte Fc2.");
 }
 
 // 3. Ce qu'on a construit
@@ -131,7 +131,7 @@ pres.addSection({ title: "Partie équipe" });
   const items = [
     ["Un réseau segmenté", "5 VLAN et un pare-feu qui refuse tout ce qu'une règle n'autorise pas."],
     ["Les services d'une entreprise", "Annuaire, courriel, tickets, téléphonie et site web."],
-    ["Surveillé et sauvegardé", "Netdata sur les 9 serveurs Linux, sauvegardes vérifiées chaque nuit."],
+    ["Surveillé et sauvegardé", "Netdata sur les 9 serveurs Linux, sauvegardes chaque nuit, vérifiées chaque matin."],
     ["Accessible à distance", "Un VPN qui passe par une connexion sortante, le cégep ne donnant pas d'adresse publique."],
   ];
   items.forEach(([t, desc], i) => {
@@ -163,7 +163,7 @@ pres.addSection({ title: "Partie équipe" });
   const methode = [
     ["Une rencontre par semaine", "Environ une heure. Le lot 0 est passé de 70 à 32 heures quand on a vu que la gestion en prenait moins que prévu."],
     ["Un chef de projet aux deux semaines", "Il anime la rencontre et tient l'AMDEC et le budget à jour. Chacun est passé par la gestion."],
-    ["GitHub pour le code et les décisions", "54 demandes de fusion gardent la trace de chaque changement. Le journal réseau en est à sa version 1.23."],
+    ["GitHub pour le code et les décisions", "Près de 70 demandes de fusion gardent la trace de chaque changement. Le journal réseau en est à sa version 1.25."],
   ];
   methode.forEach(([t, desc], i) => {
     const x = 0.6 + i * 4.1;
@@ -208,9 +208,9 @@ pres.addSection({ title: "Partie équipe" });
   s.addText("Ce qui a bien marché", { placeholder: "title" });
   const blocs = [
     ["Une portion, un responsable", "Chacun livrait et démontrait sa partie. Quand un équipier a manqué la semaine 10, on s'est partagé ses tâches, et les services Windows sont arrivés à temps."],
-    ["Le code et GitHub", "Terraform crée les serveurs Linux et Ansible les configure avec 11 rôles. Les 54 demandes de fusion gardent la trace de chaque changement et de sa raison."],
+    ["Le code et GitHub", "Terraform crée les serveurs Linux et Ansible les configure avec 14 rôles. Près de 70 demandes de fusion gardent la trace de chaque changement et de sa raison."],
     ["Une AMDEC qui a changé l'infrastructure", "Révisée quatre fois. La révision du 30 novembre a fait démarrer les VM avec l'hôte et ajouter un capteur d'eau qui arrête le serveur proprement."],
-    ["À l'heure et dans le budget", "Indices de 1,00 pour les délais et de 1,08 pour les coûts à la semaine 13. Un seul dépassement, de 125 $, couvert par la provision."],
+    ["À l'heure et dans le budget", "Indices de 1,00 pour les délais et de 1,12 pour les coûts à la semaine 15. Deux dépassements, 240 $ en tout, couverts par la provision."],
   ];
   blocs.forEach(([t, desc], i) => {
     const x = 0.6 + (i % 2) * 6.25, y = 1.6 + Math.floor(i / 2) * 2.5;
@@ -227,11 +227,11 @@ pres.addSection({ title: "Partie équipe" });
   tableau(s, ["Problème", "Ce qui s'est passé", "Où on en est"], [
     ["Le réseau du cégep", "Pas d'adresse publique, filtre DNS, inspection TLS", "VPN sortant par un pont Xray"],
     ["La coupure du 27 novembre", "3 machines restées éteintes, courtier MQTT arrêté, 3 jours sans sauvegarde", "Les VM démarrent seules, capteur d'eau en place"],
-    ["Le travail hors du dépôt", "Rôle Jellyfin, script T5.1 et postes de salle invisibles pour l'équipe", "Le code des postes de salle n'est pas encore poussé"],
+    ["Le travail hors du dépôt", "Rôle Jellyfin, script T5.1 et postes de salle invisibles pour l'équipe", "Poussé le 10 décembre, avec les comptes MQTT"],
     ["Le Wi-Fi des objets connectés", "Point d'accès en WPA1, que les ESP32 refusent", "Passé en WPA2 le 4 décembre"],
-    ["La gestion en fin de projet", "Valeur acquise fausse jusqu'au 7 décembre, semaines 14 et 15 non saisies", "Formules corrigées le 7 décembre"],
+    ["La valeur acquise", "Valeur acquise fausse pendant plusieurs semaines, sans que personne le voie", "Formules corrigées le 7 décembre"],
   ], { x: 0.6, y: 1.5, w: 12.1, colW: [3.0, 5.4, 3.7], rowH: 0.82 });
-  s.addNotes("Le cégep ne donne pas d'adresse publique, donc le VPN prévu ne pouvait recevoir aucune connexion. Le pont Xray ouvre une connexion sortante vers un serveur hors du cégep. La coupure de courant nous a montré qu'on n'avait jamais testé un redémarrage complet. Le travail fait sur ctrl-iac sans être poussé restait invisible pour les autres. Le Wi-Fi en WPA1 bloquait les ESP32. Et en fin de projet, le suivi s'est relâché.");
+  s.addNotes("Le cégep ne donne pas d'adresse publique, donc le VPN prévu ne pouvait recevoir aucune connexion. Le pont Xray ouvre une connexion sortante vers un serveur hors du cégep. La coupure de courant nous a montré qu'on n'avait jamais testé un redémarrage complet. Le travail fait sur ctrl-iac sans être poussé restait invisible pour les autres. Le Wi-Fi en WPA1 bloquait les ESP32. Et une erreur de formule a faussé la valeur acquise du classeur pendant plusieurs semaines.");
 }
 
 // 8. Un incident en detail : la coupure du 27 novembre
@@ -268,8 +268,8 @@ pres.addSection({ title: "Partie équipe" });
 // 9. Valeur acquise
 {
   const s = pres.addSlide({ masterName: "CONTENU", sectionTitle: "Partie équipe" });
-  s.addText("La valeur acquise, semaines 6 à 13", { placeholder: "title" });
-  const n = 8, labels = d.semaines.semaines.slice(0, n).map((w) => "S" + w);
+  s.addText("La valeur acquise, semaines 6 à 15", { placeholder: "title" });
+  const n = 10, labels = d.semaines.semaines.slice(0, n).map((w) => "S" + w);
   s.addChart(pres.charts.LINE, [
     { name: "CBTP (prévu)", labels, values: d.semaines.cbtp.slice(0, n).map(Math.round) },
     { name: "CRTE (coût réel)", labels, values: d.semaines.crte.slice(0, n).map(Math.round) },
@@ -285,8 +285,8 @@ pres.addSection({ title: "Partie équipe" });
   });
   const valeurs = [
     ["1,00", "indice des délais", "Le travail fait correspond au plan."],
-    ["1,08", "indice des coûts", "Chaque dollar dépensé a produit 1,08 $ de travail prévu."],
-    ["+1,5 %", "prévision à terminaison", "8 445 $ pour 8 320 $ prévus, à cause du lot 3."],
+    ["1,12", "indice des coûts", "Chaque dollar dépensé a produit 1,12 $ de travail prévu."],
+    ["+2,9 %", "prévision à terminaison", "8 560 $ pour 8 320 $ prévus, à cause des lots 0 et 3."],
   ];
   valeurs.forEach(([v, l, desc], i) => {
     const y = 1.55 + i * 1.75;
@@ -294,7 +294,7 @@ pres.addSection({ title: "Partie équipe" });
     texte(s, l, { x: 9.0, y: y + 0.78, w: 3.8, h: 0.35, fontSize: 16, bold: true });
     texte(s, desc, { x: 9.0, y: y + 1.12, w: 3.8, h: 0.5, fontSize: 13, color: C.accent4 });
   });
-  s.addNotes("Jusqu'en S11, on travaillait plus d'heures que prévu. En S12 et S13, on en a fait moins, mais la valeur acquise reste au-dessus du prévu, donc on a produit autant avec moins d'heures. Le seul dépassement est le lot 3 (FreePBX et le site web), 125 $, couvert par la provision. La courbe s'arrête à S13, la dernière semaine saisie.");
+  s.addNotes("Jusqu'en S11, on travaillait plus d'heures que prévu. À partir de S12, on en a fait moins, mais la valeur acquise reste au niveau du prévu, donc on a produit autant avec moins d'heures. Deux dépassements : le lot 3 (FreePBX et le site web), 125 $, et la gestion, 115 $, couverts par la provision.");
 }
 
 // 10. Recommandations, chacune avec ce qui l'a fait naitre
@@ -306,7 +306,7 @@ pres.addSection({ title: "Partie équipe" });
     ["Pousser son travail dans le dépôt le jour même, y compris ce qui est fait sur le poste de contrôle.", "Le rôle Jellyfin, le script T5.1 et les postes de salle sont restés sur ctrl-iac, invisibles pour les autres."],
     ["Avant la fin, redémarrer tout le serveur et vérifier que chaque service revient seul.", "Après la coupure du 27 novembre, Veeam n'a rien sauvegardé pendant trois jours, et personne ne l'a vu."],
     ["Faire vérifier les formules de la valeur acquise par un second équipier dès la première semaine.", "La valeur acquise est restée fausse jusqu'au 7 décembre."],
-    ["Garder la même personne responsable du classeur, même quand le chef de projet change.", "Les heures des semaines 14 et 15 n'ont jamais été saisies."],
+    ["Garder la même personne responsable du classeur, même quand le chef de projet change.", "L'erreur de valeur acquise a traversé plusieurs mandats sans que personne la voie."],
   ];
   recos.forEach(([t, vecu], i) => {
     const y = 1.5 + i * 1.04;
@@ -317,19 +317,12 @@ pres.addSection({ title: "Partie équipe" });
 }
 
 // ================================================================ PARTIES INDIVIDUELLES
-// Sortie reelle de « gh pr checks 70 », 10 decembre : le premier essai, puis le second apres le correctif.
-const CI_LIGNES = [
-  { texte: "$ gh pr checks 70", couleur: "E8B86A" },
-  { texte: "# 1er essai", couleur: "8FA9AE" },
-  { texte: "Scripts, website and Kubernetes  fail  10s", couleur: "F09A8A" },
-  { texte: "Ansible, Commits, Secrets, Terraform  pass" },
-  { texte: "# correctif 8836c8f, 2e essai", couleur: "8FA9AE" },
-  { texte: "Ansible                          pass  33s" },
-  { texte: "Conventional Commits             pass   6s" },
-  { texte: "Scripts, website and Kubernetes  pass   8s" },
-  { texte: "Secrets                          pass   6s" },
-  { texte: "Terraform                        pass  13s" },
-];
+// Capture d'ecran de sources/captures, avec un filet gris si demande et sa source en petit dessous.
+function capture(slide, fichier, x, y, w, h, alt, nom, cadre, source) {
+  slide.addImage({ path: path.join(ICI, "captures", fichier), x, y, w, h, altText: alt, objectName: "capture " + nom });
+  if (cadre) slide.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: "FFFFFF", transparency: 100 }, line: { color: "D0D7DE", width: 0.75 }, objectName: "cadre " + nom });
+  if (source) texte(slide, source, { x, y: y + h + 0.05, w, h: 0.25, fontSize: 10, color: C.accent4 });
+}
 
 pres.addSection({ title: "Alexy Després" });
 {
@@ -339,7 +332,7 @@ pres.addSection({ title: "Alexy Després" });
     { text: "Alexy Després", options: { breakLine: true } },
     { text: "Claude Code, hooks et GitHub Actions, 5 minutes", options: { fontSize: 15 } },
   ], { placeholder: "body" });
-  s.addNotes("Mon aspect technique : faire travailler un agent IA, Claude Code, sur une infrastructure réelle, et l'encadrer. Au 10 décembre, 94 des 113 contributions au dépôt ont été faites avec lui. Je vais montrer comment on l'empêche de faire une erreur coûteuse sur le serveur.");
+  s.addNotes("Mon aspect technique : faire travailler un agent IA, Claude Code, sur une infrastructure réelle, et l'encadrer. Au 10 décembre, 114 des 133 contributions au dépôt ont été faites avec lui. Je vais montrer comment on l'empêche de faire une erreur coûteuse sur le serveur.");
 }
 
 // Le parcours d'une demande : qui agit a chaque etape (personne, agent ou CI)
@@ -366,11 +359,19 @@ pres.addSection({ title: "Alexy Després" });
   });
   filet(s, 0.6, 4.35, 12.1, "parcours");
   texte(s, [
-    { text: "94 contributions sur 113", options: { bold: true, color: C.accent1, fontSize: 30, fontFace: THEME.headFontFace, breakLine: true } },
-    { text: "faites avec Claude Code au 10 décembre, dont 38 de mes 56.", options: { fontSize: 15 } },
+    { text: "114 contributions sur 133", options: { bold: true, color: C.accent1, fontSize: 30, fontFace: THEME.headFontFace, breakLine: true } },
+    { text: "faites avec Claude Code au 10 décembre, dont 44 de mes 62.", options: { fontSize: 15 } },
   ], { x: 0.6, y: 4.6, w: 5.8, h: 1.4 });
-  texte(s, "L'agent travaille depuis mon portable : GitHub avec gh, l'infrastructure par ssh vers ctrl-iac, à travers pve. Il a une clé SSH à lui, installée par Terraform sur chaque serveur Linux.", { x: 6.9, y: 4.65, w: 5.8, h: 1.4, fontSize: 14, color: C.accent4 });
-  s.addNotes("L'agent fait le travail long : écrire le code, appliquer, vérifier. Une personne décide au début et au moment de fusionner. Entre les deux, la CI vérifie tout ce qui entre dans main, et GitHub refuse de fusionner une PR dont un job échoue.");
+  texte(s, "Depuis quand", { x: 6.9, y: 4.55, w: 5.8, h: 0.3, fontSize: 13, bold: true, color: C.accent4 });
+  [
+    ["8 oct.", "Premier commit fait avec Claude (Terraform)."],
+    ["2 nov.", "Première PR fusionnée, puis tout passe par une PR."],
+    ["10 déc.", "CLAUDE.md, hooks, CI et règle sur main."],
+  ].forEach(([date, quoi], i) => {
+    texte(s, date, { x: 6.9, y: 4.92 + i * 0.4, w: 0.95, h: 0.35, fontSize: 14, bold: true, color: C.accent1 });
+    texte(s, quoi, { x: 7.85, y: 4.92 + i * 0.4, w: 4.85, h: 0.35, fontSize: 14 });
+  });
+  s.addNotes("L'agent fait le travail long : écrire le code, appliquer, vérifier. Une personne décide au début et au moment de fusionner. Entre les deux, la CI vérifie tout ce qui entre dans main, et GitHub refuse de fusionner une PR dont un job échoue. L'agent travaille depuis mon portable : GitHub avec gh, l'infrastructure par ssh vers ctrl-iac, à travers pve, avec une clé SSH à lui, installée par Terraform sur chaque serveur Linux. Le dispositif s'est construit par étapes. La règle « Proxmox en lecture seule » existe depuis le premier jour, le 8 octobre, mais dans la mémoire locale de mon agent. Le travail par PR a commencé à mi-projet, le 2 novembre : depuis, aucun commit n'est arrivé directement sur main. Les règles partagées dans le dépôt et la CI sont arrivées le 10 décembre.");
 }
 
 // Les couches de garde-fous : tableau couche, role, exemple vecu
@@ -406,13 +407,43 @@ pres.addSection({ title: "Alexy Després" });
     { texte: "0 failure(s)" },
     { texte: "# 35 cas, relancés par la CI sur chaque PR", couleur: "8FA9AE" },
   ], 0.6, 1.8, 5.9, 3.35, "hook", 12);
-  texte(s, "La CI sur sa propre pull request (#70)", { x: 6.85, y: 1.4, w: 5.9, h: 0.35, fontSize: 13, bold: true, color: C.accent4 });
-  terminal(s, CI_LIGNES, 6.85, 1.8, 5.9, 3.35, "ci", 12);
+  texte(s, "La CI sur sa propre pull request, #70", { x: 6.85, y: 1.4, w: 5.9, h: 0.35, fontSize: 13, bold: true, color: C.accent4 });
+  const hc = 5.9 / 1.8857;
+  capture(s, "github-pr70-commits.png", 6.85, 1.8, 5.9, hc, "Les trois commits de la PR #70 sur GitHub : le premier passe 4 jobs sur 5, les deux suivants 5 sur 5, chacun signé alexy-despres and claude", "pr70", true);
+  texte(s, [
+    { text: "4 sur 5 : ", options: { bold: true, color: "CF222E" } },
+    { text: "le premier commit, une boucle shell échoue sous bash -e.", options: { breakLine: true } },
+    { text: "5 sur 5 : ", options: { bold: true, color: "1A7F37" } },
+    { text: "le correctif 8836c8f. Chaque commit est signé avec Claude." },
+  ], { x: 6.85, y: 1.8 + hc + 0.08, w: 5.9, h: 0.5, fontSize: 12, valign: "top" });
   texte(s, [
     { text: "Ce que ça m'a appris : ", options: { bold: true } },
     { text: "la CI a trouvé un bogue dans mon propre script de CI dès son premier essai. Le hook, lui, lit du texte : il a bloqué la description de la PR parce qu'elle nommait terraform destroy, et il laissait passer un push vers refs/heads/main. La limite stricte est donc dans GitHub, qui refuse tout push direct sur main." },
-  ], { x: 0.6, y: 5.45, w: 12.1, h: 1.0, fontSize: 15, color: C.accent1 });
-  s.addNotes("À gauche, le hook a bloqué une de mes commandes de test pendant que je l'écrivais : la commande contenait un push vers main. Le fichier de tests fait 35 vérifications, et la CI le relance sur chaque PR. J'ai aussi essayé de contourner le hook : un push vers HEAD:refs/heads/main passait. Je l'ai corrigé, puis j'ai activé une règle sur main dans GitHub, qui s'applique à tout le monde, avec ou sans agent. À droite, la première exécution de la CI a échoué sur une boucle shell qui marchait chez moi, mais pas sous bash -e, l'interpréteur de GitHub. Corrigée, tout passe.");
+  ], { x: 0.6, y: 5.6, w: 12.1, h: 0.95, fontSize: 15, color: C.accent1 });
+  s.addNotes("À gauche, le hook a bloqué une de mes commandes de test pendant que je l'écrivais : la commande contenait un push vers main. Le fichier de tests fait 35 vérifications, et la CI le relance sur chaque PR. J'ai aussi essayé de contourner le hook : un push vers HEAD:refs/heads/main passait. Je l'ai corrigé, puis j'ai activé une règle sur main dans GitHub, qui s'applique à tout le monde, avec ou sans agent. À droite, la vraie page de la PR #70 sur GitHub. Le premier commit n'a passé que 4 jobs sur 5 : une boucle shell qui marchait chez moi échouait sous bash -e, l'interpréteur de GitHub. Le correctif passe 5 sur 5. On voit aussi que chaque commit est signé par moi et par Claude.");
+}
+
+// La regle sur main : la page du ruleset (extraits) et ce qu'elle change
+{
+  const s = pres.addSlide({ masterName: "CONTENU", sectionTitle: "Alexy Després" });
+  s.addText("La règle sur main, dans GitHub", { placeholder: "title" });
+  const h = 5.0, w = h * 0.8514, x = 0.6 + w + 0.5, wd = 12.7 - x;
+  capture(s, "github-regle-main.png", 0.6, 1.4, w, h, "Page GitHub du ruleset main: pull requests with passing checks, active : suppression et force push bloqués, pull request obligatoire avec 0 approbation, et 5 vérifications requises (Terraform, Ansible, Secrets, Scripts website and Kubernetes, Conventional Commits)", "regle", false, "github.com, 10 décembre, extraits de la page");
+  texte(s, "Ce qu'elle impose depuis le 10 décembre", { x, y: 1.45, w: wd, h: 0.35, fontSize: 13, bold: true, color: C.accent4 });
+  const points = [
+    "Tout changement passe par une pull request : plus de push direct sur main.",
+    "Les 5 jobs de la CI doivent être au vert pour fusionner.",
+    "Personne ne peut contourner la règle, pas même un administrateur.",
+    "Aucune relecture exigée : à quatre, on fusionne encore nos propres PR.",
+    "Le soir même, une dizaine de PR de trois équipiers sont passées par cette règle.",
+  ];
+  s.addText(points.map((p, i) => ({ text: p, options: { bullet: true, breakLine: i < points.length - 1 } })), {
+    isTextBox: true, x, y: 1.85, w: wd, h: 2.2, fontFace: THEME.bodyFontFace, fontSize: 16, color: C.text1, valign: "top", paraSpaceAfter: 12, margin: 0, objectName: "regle points",
+  });
+  filet(s, x, 4.5, wd, "regle");
+  texte(s, "La push protection", { x, y: 4.65, w: wd, h: 0.35, fontSize: 13, bold: true, color: C.accent4 });
+  texte(s, "GitHub refuse un push qui contient une clé ou un jeton reconnu. Le premier balayage de tout l'historique n'a trouvé aucun secret. Un mot de passe ordinaire, lui, passerait.", { x, y: 5.0, w: wd, h: 1.1, fontSize: 16 });
+  s.addNotes("Voici la règle telle que GitHub l'affiche. C'est la vraie limite : le hook ne tourne que dans Claude Code, alors que la règle s'applique à tout le monde, avec ou sans agent. Les hooks restent utiles, parce qu'ils arrêtent l'erreur avant même qu'elle quitte le portable. On n'exige pas encore de relecture : c'est la prochaine étape, j'y reviens à la dernière diapositive.");
 }
 
 // Verifier plutot que croire
@@ -426,7 +457,7 @@ pres.addSection({ title: "Alexy Després" });
     });
   };
   colonne("L'audit du 9 décembre", [
-    "Les postes de salle tournent, mais leur code n'existe que sur ctrl-iac.",
+    "Les postes de salle tournent, mais leur code n'existait que sur ctrl-iac. Il est dans le dépôt depuis le 10 décembre.",
     "Les 9 serveurs Linux attendent un redémarrage après une mise à jour du noyau.",
     "Aucun téléphone n'est enregistré sur voip01, et le programme du site est vide.",
     "Chaque écart est dans l'annexe A du rapport. La méthode est maintenant le skill audit-infra.",
@@ -476,7 +507,7 @@ pres.addSection({ title: "Conclusion" });
   s.addText("Merci! Des questions?", { placeholder: "title" });
   s.addText([
     { text: "Code, journal réseau et 19 guides : github.com/Keystone-Core/entertainment-center-infra", options: { breakLine: true } },
-    { text: "La serrure à code et le téléphone seront au kiosque du 16 décembre.", options: { fontSize: 14 } },
+    { text: "La serrure à code et la téléphonie seront au kiosque du 16 décembre.", options: { fontSize: 14 } },
   ], { placeholder: "body" });
   s.addNotes("Questions probables : pourquoi un seul nœud k3s; où sont les mots de passe (sur ctrl-iac, jamais dans le dépôt public); que se passe-t-il si le serveur tombe (Terraform et Ansible reconstruisent les serveurs Linux, et les sauvegardes remettent les données).");
 }

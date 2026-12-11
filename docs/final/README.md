@@ -23,26 +23,24 @@ La partie équipe (diapositives 1 à 9, 10 minutes) est répartie entre les quat
 | 6 et 7 | Ce qui a bien marché, les problèmes rencontrés | Alexy |
 | 8 et 9 | La valeur acquise, les recommandations | Joshua |
 
-Les parties individuelles suivent, 5 minutes chacune : Alexy (10 à 15), Nicolas-André (16 à 21), Joshua (22), Loucas (23 à 28).
+Les parties individuelles suivent, 5 minutes chacune : Alexy (10 à 16), Nicolas-André (17 à 22), Joshua (23), Loucas (24 à 29).
 
 ## D'où viennent les chiffres
 
-- **Gestion** : le classeur de l'équipe au 7 décembre, [`docs/Planification_calculs.xlsx`](../Planification_calculs.xlsx), et la planification de septembre dans [`docs/originals/`](../originals/). Les graphiques et les tableaux du rapport sont produits par `sources/graphiques.py` et `sources/donnees.py` directement à partir de ces classeurs : aucun chiffre n'est recopié à la main. La courbe finale s'arrête à la semaine 13, la dernière saisie (décision d'équipe).
+- **Gestion** : le classeur de l'équipe, un fichier Excel partagé dans Teams et rempli chaque semaine, et la planification de septembre dans [`docs/originals/`](../originals/). [`docs/Planification_calculs.xlsx`](../Planification_calculs.xlsx) est une copie du classeur partagé, mise à jour le 10 décembre (semaines 6 à 15) : avant de reconstruire les documents, la remplacer par la dernière version. Les graphiques et les tableaux du rapport sont produits par `sources/graphiques.py` et `sources/donnees.py` directement à partir de ces classeurs : aucun chiffre n'est recopié à la main.
 - **Technique** : l'infrastructure elle-même, vérifiée en lecture seule le 9 décembre 2026 (inventaire Proxmox, copie nocturne de la configuration de `fw01`, services de chaque serveur, sites HTTPS, journaux MQTT). Quand la documentation et l'infrastructure divergent, le rapport suit l'infrastructure; l'annexe A du rapport liste chaque vérification.
-- **Captures d'écran** : prises le 9 décembre sur les services en marche (site public, Netdata), dans `sources/captures/`.
+- **Captures d'écran** : prises le 9 décembre sur les services en marche (site public, Netdata), dans `sources/captures/`. Les deux captures `github-*.png` viennent des pages publiques du dépôt, le 10 décembre : la PR #70 et la règle sur `main` (trois extraits de la même page, réunis en une image).
 
 ## Ce qui reste à faire par l'équipe
 
 1. **La réflexion individuelle de Joshua** (celles d'Alexy, de Nicolas-André et de Loucas sont faites) : une page, sur l'organisation de l'équipe et sa propre gestion, avec les points forts, les axes d'amélioration (outils vus en cours), des pistes pour de futurs travaux et l'impact de l'IAG. Elle doit être écrite par lui.
 2. **Relire la réflexion d'Alexy** et l'ajuster : c'est une réflexion personnelle, rédigée à partir des faits du projet.
-3. **Les parties individuelles de la présentation** : une diapositive de séparation par équipier est déjà en place, avec une piste de sujet dans les notes; chacun ajoute ses diapositives (5 minutes, avec des captures d'écran, sans démonstration en direct). Modifier le `.pptx` directement dans PowerPoint.
-4. **Facultatif : les heures des semaines 14 et 15.** Si l'équipe les saisit dans le classeur, `sources/construire.sh` régénère le rapport avec la courbe complète.
-5. **Mettre à jour la documentation technique** avec les écarts de l'annexe A (le rapport ne touche qu'à `docs/final/`) :
-   - les postes de salle `pc-salle-01` et `pc-salle-02` existent (kiosques Jellyfin), mais leur code (Terraform et rôle `poste_salle`) n'est que dans un commit local de `ctrl-iac`, à pousser;
-   - la serrure ESP32 a vérifié des codes depuis `CDE-IoT` le 4 décembre, et le point d'accès est en WPA2 depuis ce jour; le module `rpi-01` publie aussi;
-   - les neuf serveurs Linux attendent un redémarrage après une mise à jour du noyau;
-   - aucun téléphone n'était enregistré sur `voip01` le 9 décembre.
-6. **Avant le kiosque** : suivre la liste de [`Kiosque_2026-12-16.md`](Kiosque_2026-12-16.md), en particulier remettre des séances au programme du site, qui est vide.
+3. **La partie individuelle de Joshua** : seule sa diapositive de séparation est en place (diapositive 23), avec une piste de sujet dans les notes. Il ajoute ses diapositives après celle-ci (5 minutes, avec des captures d'écran, sans démonstration en direct), directement dans le `.pptx`.
+4. **Sur l'infrastructure**, vérifié le 10 décembre :
+   - les onze machines Linux (les neuf serveurs et les deux postes de salle) attendent un redémarrage après une mise à jour du noyau;
+   - aucun téléphone n'est enregistré sur `voip01`;
+   - le module `rpi-01` n'est plus connecté au courtier depuis le 7 décembre (le Pi répond, son service `cde-capteurs` semble arrêté).
+5. **Avant le kiosque** : suivre la liste de [`Kiosque_2026-12-16.md`](Kiosque_2026-12-16.md), en particulier remettre des séances au programme du site, qui est vide.
 
 ## Reconstruire
 
@@ -55,7 +53,7 @@ cd docs/final/sources
 
 Le script récupère Typst, Graphviz, Python (openpyxl, matplotlib) et les polices IBM Plex, puis régénère les données, les graphiques, le schéma du réseau et les PDF.
 
-La présentation a été générée par `sources/presentation.mjs` (pptxgenjs), mais une fois les diapositives des équipiers ajoutées, c'est le `.pptx` qui fait foi : ne pas la régénérer par-dessus. Le script ne contient pas les diapositives de Loucas. Pour changer une partie générée, régénérer la présentation dans un autre fichier, puis recopier seulement les diapositives modifiées dans le `.pptx`, avec leurs notes. C'est ce qui a été fait le 10 décembre pour les diapositives 11 à 16, sans toucher aux autres.
+La présentation a été générée par `sources/presentation.mjs` (pptxgenjs), mais une fois les diapositives des équipiers ajoutées, c'est le `.pptx` qui fait foi : ne pas la régénérer par-dessus. Le script ne contient pas les diapositives de Loucas. Pour changer une partie générée, régénérer la présentation dans un autre fichier, puis recopier seulement les diapositives modifiées dans le `.pptx`, avec leurs notes. C'est ce qui a été fait le 10 décembre pour la partie d'Alexy (diapositives 10 à 16). Les chiffres de la partie équipe, eux, ont été corrigés directement dans le `.pptx`, sans toucher au reste.
 
 | Source | Rôle |
 | ------ | ---- |
