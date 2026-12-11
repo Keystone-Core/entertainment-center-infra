@@ -32,6 +32,7 @@ The following table records each version of the log.
 | 1.21    | November 30, 2026  | Loucas Viens | Water sensor in the rack on the Raspberry Pi lilguy (GPIO); pve reads it over SSH every 5 s (VLAN 10 to 10.10.60.2:22, rule 1) and shuts down if water is detected for 30 s (proxmox/capteur-eau) |
 | 1.22    | November 30, 2026  | Alexy Després | Log compared with the infrastructure: equipment table (actual names, VM IDs, systems, owners), vmbr1's three ports, VLAN 60 DHCP scope, only voip01 has a host firewall, SIP over UDP only, web01 and Netdata not published by proxy01, pve reachable from the cégep network, AMP ports; voip01's fail2ban never blocks the shared addresses (10.85.2.127, 10.10.10.10, 10.10.10.20, 10.10.80.10) |
 | 1.23    | December 1, 2026   | Alexy Després | Code verifier for the ESP32 button modules (T6.2) on mqtt01 (`code_boutons` role), connected to the broker locally: no new port. Alexy's module ESP32-AD uses the MQTT account esp32-04 (extension 104) at 10.10.60.12 |
+| 1.24    | December 10, 2026  | Alexy Després | Projection PCs pc-salle-01 and pc-salle-02 (VMs 2051 and 2052, Debian 13, created by Terraform and set up as Jellyfin kiosks by N.-A. Anillo's poste_salle role) use static addresses 10.10.20.51 and .52 in VLAN 20, instead of the planned DHCP reservations .111 and .112; they reach Jellyfin directly on media01 (8096/TCP) |
 
 ## 10.1 Addressing Plan, Equipment and Assigned Users
 
@@ -104,11 +105,13 @@ The addresses in the reserved range are assigned by DHCP reservation tied to the
 | k3s01   | Kubernetes (k3s)                                   | VM 2031  | Debian 13        | 20   | 10.10.20.31 | A. Després   |
 | media01 | Jellyfin, Radarr, Sonarr, Prowlarr, qBittorrent    | VM 2040  | Debian 13        | 20   | 10.10.20.40 | N.-A. Anillo (Jellyfin), L. Viens (\*arr) |
 | dash01  | Homarr dashboard                                   | VM 2041  | Debian 13        | 20   | 10.10.20.41 | J. Leclerc   |
+| pc-salle-01 | Projection PC, room 1 (Jellyfin kiosk)        | VM 2051  | Debian 13        | 20   | 10.10.20.51 | N.-A. Anillo |
+| pc-salle-02 | Projection PC, room 2 (Jellyfin kiosk)        | VM 2052  | Debian 13        | 20   | 10.10.20.52 | N.-A. Anillo |
 | mqtt01  | Mosquitto MQTT broker, ESP32 code verifier         | VM 6010  | Debian 13        | 60   | 10.10.60.10 | N.-A. Anillo |
 | proxy01 | Caddy reverse proxy (HTTPS)                        | VM 8010  | Debian 13        | 80   | 10.10.80.10 | L. Viens     |
 | game01  | AMP game server panel                              | VM 8020  | Debian 13        | 80   | 10.10.80.20 | L. Viens     |
 
-Each staff workstation is assigned to a specific use and always receives the same address thanks to a DHCP reservation tied to its MAC address; the same applies to the public workstations and the room workstations. The staff workstations' MAC addresses are recorded in the implementation status above. The public workstations are self-service and therefore have no assigned user. Each team member has an ESP32 module whose address is set in the firmware.
+Each staff workstation is assigned to a specific use and always receives the same address thanks to a DHCP reservation tied to its MAC address; the same applies to the public workstations. The room workstations are VMs with a static address set by Terraform (equipment table above). The staff workstations' MAC addresses are recorded in the implementation status above. The public workstations are self-service and therefore have no assigned user. Each team member has an ESP32 module whose address is set in the firmware.
 
 | Name                   | Assigned user or use                                                       | VLAN | IP address           | Assignment       |
 | ---------------------- | -------------------------------------------------------------------------- | ---- | -------------------- | ---------------- |
@@ -116,7 +119,7 @@ Each staff workstation is assigned to a specific use and always receives the sam
 | PC-REC-01              | Reception and ticketing                                                    | 20   | 10.10.20.102         | DHCP reservation |
 | PC-SUP-01              | Technical support                                                          | 20   | 10.10.20.103         | DHCP reservation |
 | PC-DEV-01              | Multipurpose workstation and web development                               | 20   | 10.10.20.104         | DHCP reservation |
-| PC-SALLE-1, PC-SALLE-2 | Projection, room 1 and room 2                                              | 20   | 10.10.20.111 and .112 | DHCP reservation |
+| pc-salle-01, pc-salle-02 | Projection, room 1 and room 2 (VMs 2051 and 2052)                        | 20   | 10.10.20.51 and .52  | Static (Terraform) |
 | TEL-01 to TEL-04       | Staff IP phones (management, reception, support, multipurpose)             | 20   | 10.10.20.121 to .124 | DHCP reservation |
 | PC-PUB-01 to PC-PUB-12 | Self-service public workstations (no assigned user)                        | 40   | 10.10.40.11 to .22   | DHCP reservation |
 | ESP32-NA               | Nicolas-André Anillo's module                                              | 60   | 10.10.60.11          | Fixed address    |

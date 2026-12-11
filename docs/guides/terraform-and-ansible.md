@@ -68,7 +68,7 @@ Two scheduled jobs run on `ctrl-iac`:
 
 ### What It Manages
 
-Terraform manages ten VMs: `fw01` and the nine Linux servers of [`hosts.tf`](../../terraform/hosts.tf). The other VMs (`dc01`, `veeam-worker`, `mail01`, `tick01`, `bkp01`, the workstations) and `ctrl-iac` were made by hand or by a script, and Terraform never touches them ([Proxmox host guide](proxmox-host.md#who-manages-each-vm)).
+Terraform manages twelve VMs: `fw01`, and the nine Linux servers and two projection PCs of [`hosts.tf`](../../terraform/hosts.tf). The other VMs (`dc01`, `veeam-worker`, `mail01`, `tick01`, `bkp01`, the workstations) and `ctrl-iac` were made by hand or by a script, and Terraform never touches them ([Proxmox host guide](proxmox-host.md#who-manages-each-vm)).
 
 | Host      | VM   | Address        | VLAN | Debian | vCPU | RAM    | Disk                       |
 | --------- | ---- | -------------- | ---- | ------ | ---- | ------ | -------------------------- |
@@ -78,6 +78,8 @@ Terraform manages ten VMs: `fw01` and the nine Linux servers of [`hosts.tf`](../
 | `k3s01`   | 2031 | `10.10.20.31`  | 20   | 13     | 4    | 8 GB   | 64 GB                      |
 | `media01` | 2040 | `10.10.20.40`  | 20   | 13     | 4    | 4 GB   | 32 GB, plus 250 GB for `/srv/media` |
 | `dash01`  | 2041 | `10.10.20.41`  | 20   | 13     | 2    | 2 GB   | 8 GB                       |
+| `pc-salle-01` | 2051 | `10.10.20.51` | 20 | 13   | 2    | 4 GB   | 16 GB                      |
+| `pc-salle-02` | 2052 | `10.10.20.52` | 20 | 13   | 2    | 4 GB   | 16 GB                      |
 | `mqtt01`  | 6010 | `10.10.60.10`  | 60   | 13     | 1    | 512 MB | 4 GB                       |
 | `proxy01` | 8010 | `10.10.80.10`  | 80   | 13     | 1    | 512 MB | 4 GB                       |
 | `game01`  | 8020 | `10.10.80.20`  | 80   | 13     | 4    | 16 GB  | 100 GB                     |
@@ -128,8 +130,8 @@ Settings in [`ansible/ansible.cfg`](../../ansible/ansible.cfg): inventory `inven
 
 | File                                   | Contents                                                              |
 | -------------------------------------- | --------------------------------------------------------------------- |
-| `inventory/terraform.yml`              | Generated from Terraform's `linux_hosts` output by `generate-inventory.sh`: group `linux` (subgroup `serveurs`) with the nine Linux servers and their addresses. Don't edit it by hand |
-| `inventory/static.yml`                 | Group `windows` (`dc01`, `10.10.20.10`), group `mqtt` (`mqtt01`), group `media` (`media01`) |
+| `inventory/terraform.yml`              | Generated from Terraform's `linux_hosts` output by `generate-inventory.sh`: group `linux` (subgroup `serveurs`) with the nine Linux servers, the two projection PCs and their addresses. Don't edit it by hand |
+| `inventory/static.yml`                 | Group `windows` (`dc01`, `10.10.20.10`), group `mqtt` (`mqtt01`), group `media` (`media01`), group `salles` (`pc-salle-01`, `pc-salle-02`) |
 | `inventory/group_vars/all.yml`         | Domain `cde.lan`, time zone `America/Toronto`, NTP server = the host's gateway (`fw01`), the shared public key |
 | `inventory/group_vars/mqtt/`           | The Mosquitto accounts, with their passwords in `vault.yml`           |
 | `inventory/group_vars/media/vault.yml` | Jellyfin's administrator password (`vault_jellyfin_admin`)            |
@@ -143,7 +145,7 @@ Settings in [`ansible/ansible.cfg`](../../ansible/ansible.cfg): inventory `inven
 
 | Playbook               | Hosts                         | Role(s)            | Guide |
 | ---------------------- | ----------------------------- | ------------------ | ----- |
-| `site.yml`             | `linux`, then `mqtt`, `media` | `base`, then `mosquitto`, `jellyfin` | below, [Mosquitto](mosquitto.md) |
+| `site.yml`             | `linux`, then `mqtt`, `media`, `salles` | `base`, then `mosquitto`, `jellyfin`, `poste_salle` | below, [Mosquitto](mosquitto.md), [Jellyfin](jellyfin.md#projection-pcs) |
 | `freepbx.yml`          | `voip01`                      | `freepbx`          | [FreePBX](freepbx.md) |
 | `lamp.yml`             | `web01`                       | `lamp`             | [Website](website.md#development-server-web01) |
 | `netdata.yml`          | `mon01`, then `linux:!mon01`  | `netdata`          | [Netdata](netdata.md) |

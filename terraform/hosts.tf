@@ -10,6 +10,24 @@
 # Hosts run Debian 13 unless they set `debian = 12`.
 locals {
   vms = {
+    pc-salle-01 = {
+      vm_id       = 2051
+      description = "Poste de projection, salle 1 (Jellyfin en kiosque)"
+      ip          = "10.10.20.51"
+      planned     = "10.10.20.51 (VLAN 20)"
+      cores       = 2
+      memory      = 4096
+      disk        = 16
+    }
+    pc-salle-02 = {
+      vm_id       = 2052
+      description = "Poste de projection, salle 2 (Jellyfin en kiosque)"
+      ip          = "10.10.20.52"
+      planned     = "10.10.20.52 (VLAN 20)"
+      cores       = 2
+      memory      = 4096
+      disk        = 16
+    }
     # FreePBX 17 only supports Debian 12.
     voip01 = {
       vm_id       = 2020

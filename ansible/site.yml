@@ -13,3 +13,8 @@
   hosts: media
   roles:
     - jellyfin
+
+- name: Postes des salles de projection
+  hosts: salles
+  roles:
+    - poste_salle

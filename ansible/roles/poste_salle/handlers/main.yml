@@ -1,0 +1,9 @@
+---
+- name: Redemarrer lightdm
+  ansible.builtin.service:
+    name: lightdm
+    state: restarted
+
+- name: Redemarrer le poste
+  ansible.builtin.reboot:
+    msg: "Redemarrage sur le noyau standard"
