@@ -6,6 +6,8 @@ Tout ce que demande l'énoncé de l'étape 3 (`3_RapportFinalPresentation.pdf`, 
 | -------- | ------- | ------ |
 | Rapport final (PDF) | [`Rapport_final_Equipe004.pdf`](Rapport_final_Equipe004.pdf) | Page titre, table des matières, planification (contexte, définition, CdCF, AMDEC, plan de management, OTP, budgets, Gantt, courbe en S), schéma du réseau, solutions, conclusion, IAG |
 | Réflexion individuelle d'Alexy | [`Reflexion_individuelle_Alexy_Despres.pdf`](Reflexion_individuelle_Alexy_Despres.pdf) | Une page par membre |
+| Réflexion individuelle de Nicolas-André | [`Reflexion_individuelle_Nicolas-Andre_Anillo.pdf`](Reflexion_individuelle_Nicolas-Andre_Anillo.pdf) | Une page par membre |
+| Réflexion individuelle de Loucas | [`Reflexion_individuelle_Loucas_Viens.pdf`](Reflexion_individuelle_Loucas_Viens.pdf) | Une page par membre |
 | Présentation du 11 décembre | [`Presentation_classe_2026-12-11.pptx`](Presentation_classe_2026-12-11.pptx) | Partie équipe (10 min) et parties individuelles (5 min chacune) |
 | Affiche du kiosque | [`Affiche_kiosque_2026-12-16.pdf`](Affiche_kiosque_2026-12-16.pdf) | Présentation publique du 16 décembre |
 | Plan du kiosque | [`Kiosque_2026-12-16.md`](Kiosque_2026-12-16.md) | Installation, discours, liste de vérification |
@@ -31,7 +33,7 @@ Les parties individuelles suivent, 5 minutes chacune : Alexy (10 à 15), Nicolas
 
 ## Ce qui reste à faire par l'équipe
 
-1. **Les trois autres réflexions individuelles** (Nicolas-André, Joshua, Loucas) : une page chacun, sur l'organisation de l'équipe et sa propre gestion, avec les points forts, les axes d'amélioration (outils vus en cours), des pistes pour de futurs travaux et l'impact de l'IAG. Elles doivent être écrites par chacun.
+1. **La réflexion individuelle de Joshua** (celles d'Alexy, de Nicolas-André et de Loucas sont faites) : une page, sur l'organisation de l'équipe et sa propre gestion, avec les points forts, les axes d'amélioration (outils vus en cours), des pistes pour de futurs travaux et l'impact de l'IAG. Elle doit être écrite par lui.
 2. **Relire la réflexion d'Alexy** et l'ajuster : c'est une réflexion personnelle, rédigée à partir des faits du projet.
 3. **Les parties individuelles de la présentation** : une diapositive de séparation par équipier est déjà en place, avec une piste de sujet dans les notes; chacun ajoute ses diapositives (5 minutes, avec des captures d'écran, sans démonstration en direct). Modifier le `.pptx` directement dans PowerPoint.
 4. **Facultatif : les heures des semaines 14 et 15.** Si l'équipe les saisit dans le classeur, `sources/construire.sh` régénère le rapport avec la courbe complète.
@@ -51,7 +53,7 @@ cd docs/final/sources
 ./construire.sh
 ```
 
-Le script récupère Typst, Graphviz, Python (openpyxl, matplotlib) et les polices IBM Plex, puis régénère les données, les graphiques, le schéma du réseau et les trois PDF.
+Le script récupère Typst, Graphviz, Python (openpyxl, matplotlib) et les polices IBM Plex, puis régénère les données, les graphiques, le schéma du réseau et les PDF.
 
 La présentation a été générée par `sources/presentation.mjs` (pptxgenjs), mais une fois les diapositives des équipiers ajoutées, c'est le `.pptx` qui fait foi : ne pas la régénérer par-dessus. Le script ne contient pas les diapositives de Loucas. Pour changer une partie générée, régénérer la présentation dans un autre fichier, puis recopier seulement les diapositives modifiées dans le `.pptx`, avec leurs notes. C'est ce qui a été fait le 10 décembre pour les diapositives 11 à 16, sans toucher aux autres.
 
@@ -59,6 +61,8 @@ La présentation a été générée par `sources/presentation.mjs` (pptxgenjs), 
 | ------ | ---- |
 | `sources/rapport.typ` | Rapport final |
 | `sources/reflexion-alexy.typ` | Réflexion d'Alexy |
+| `sources/reflexion-nicolas.typ` | Réflexion de Nicolas-André |
+| `sources/reflexion-loucas.typ` | Réflexion de Loucas |
 | `sources/affiche.typ` | Affiche du kiosque |
 | `sources/commun.typ` | Couleurs, tableaux et formats communs |
 | `sources/donnees.py` | Extrait les chiffres des classeurs vers `donnees/classeur.json` |
