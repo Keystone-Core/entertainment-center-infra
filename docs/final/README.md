@@ -12,7 +12,7 @@ Tout ce que demande l'énoncé de l'étape 3 (`3_RapportFinalPresentation.pdf`, 
 
 ## Qui présente quoi le 11 décembre
 
-La partie équipe (diapositives 1 à 10, 10 minutes) est répartie entre les quatre équipiers. Chacun se présente en une phrase à la diapositive 1. Le nom du présentateur est aussi en tête des notes de chaque diapositive.
+La partie équipe (diapositives 1 à 10, 10 minutes) est répartie entre les quatre équipiers. Chacun se présente en une phrase à la diapositive 1. Le nom du présentateur s'affiche en bas à droite de chaque diapositive et en tête de ses notes, et chaque bloc a sa section dans PowerPoint (« Partie équipe : … »).
 
 | Diapositives | Sujet | Présentées par |
 | ------------ | ----- | -------------- |
