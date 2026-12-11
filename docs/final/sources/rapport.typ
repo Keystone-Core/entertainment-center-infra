@@ -479,10 +479,10 @@ L'équipe a utilisé l'IAG surtout sous la forme de Claude Code, l'assistant de 
   #tableau(colonnes: (1.4fr, auto, auto, 1.8fr), alignements: (left, right, right, left), taille: 8.4pt,
     th[Équipier], th[Contributions], th[Avec l'IAG], th[Remarque],
     [Loucas Viens], [63], [63], [Toutes ses contributions],
-    [Alexy Després], [62], [44], [71 % de ses contributions],
+    [Alexy Després], [63], [45], [71 % de ses contributions],
     [Nicolas-André Anillo], [8], [7], [Rôle Jellyfin, fait sous `root`; postes de salle et comptes MQTT, faits sur `ctrl-iac` et repris dans le dépôt le 10 décembre; réflexion et diapositives],
     [Joshua Leclerc], [0], [s.~o.], [Services Windows configurés dans leurs interfaces],
-    [*Total*], [*133*], [*114*], [86 % des contributions; 69 demandes de fusion],
+    [*Total*], [*134*], [*115*], [86 % des contributions; 70 demandes de fusion],
   )
 ]
 

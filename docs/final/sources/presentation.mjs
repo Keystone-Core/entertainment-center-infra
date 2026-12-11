@@ -332,7 +332,7 @@ pres.addSection({ title: "Alexy Després" });
     { text: "Alexy Després", options: { breakLine: true } },
     { text: "Claude Code, hooks et GitHub Actions, 5 minutes", options: { fontSize: 15 } },
   ], { placeholder: "body" });
-  s.addNotes("Mon aspect technique : faire travailler un agent IA, Claude Code, sur une infrastructure réelle, et l'encadrer. Au 10 décembre, 114 des 133 contributions au dépôt ont été faites avec lui. Je vais montrer comment on l'empêche de faire une erreur coûteuse sur le serveur.");
+  s.addNotes("Mon aspect technique : faire travailler un agent IA, Claude Code, sur une infrastructure réelle, et l'encadrer. Au 10 décembre, 115 des 134 contributions au dépôt ont été faites avec lui. Je vais montrer comment on l'empêche de faire une erreur coûteuse sur le serveur.");
 }
 
 // Le parcours d'une demande : qui agit a chaque etape (personne, agent ou CI)
@@ -359,8 +359,8 @@ pres.addSection({ title: "Alexy Després" });
   });
   filet(s, 0.6, 4.35, 12.1, "parcours");
   texte(s, [
-    { text: "114 contributions sur 133", options: { bold: true, color: C.accent1, fontSize: 30, fontFace: THEME.headFontFace, breakLine: true } },
-    { text: "faites avec Claude Code au 10 décembre, dont 44 de mes 62.", options: { fontSize: 15 } },
+    { text: "115 contributions sur 134", options: { bold: true, color: C.accent1, fontSize: 30, fontFace: THEME.headFontFace, breakLine: true } },
+    { text: "faites avec Claude Code au 10 décembre, dont 45 de mes 63.", options: { fontSize: 15 } },
   ], { x: 0.6, y: 4.6, w: 5.8, h: 1.4 });
   texte(s, "Depuis quand", { x: 6.9, y: 4.55, w: 5.8, h: 0.3, fontSize: 13, bold: true, color: C.accent4 });
   [
