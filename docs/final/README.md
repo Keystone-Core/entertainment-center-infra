@@ -40,7 +40,7 @@ cd docs/final/sources
 
 Le script récupère Typst, Graphviz, Python (openpyxl, matplotlib) et les polices IBM Plex, puis régénère les données, les graphiques, le schéma du réseau et les trois PDF.
 
-La présentation a été générée par `sources/presentation.mjs` (pptxgenjs), mais une fois les diapositives des équipiers ajoutées, c'est le `.pptx` qui fait foi : ne pas la régénérer par-dessus.
+La présentation a été générée par `sources/presentation.mjs` (pptxgenjs), mais une fois les diapositives des équipiers ajoutées, c'est le `.pptx` qui fait foi : ne pas la régénérer par-dessus. Le script ne contient pas les diapositives de Loucas. Pour changer une partie générée, régénérer la présentation dans un autre fichier, puis recopier seulement les diapositives modifiées dans le `.pptx`, avec leurs notes. C'est ce qui a été fait le 10 décembre pour les diapositives 11 à 16, sans toucher aux autres.
 
 | Source | Rôle |
 | ------ | ---- |

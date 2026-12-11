@@ -317,112 +317,139 @@ pres.addSection({ title: "Partie équipe" });
 }
 
 // ================================================================ PARTIES INDIVIDUELLES
+// Sortie reelle de « gh pr checks 70 », 10 decembre : le premier essai, puis le second apres le correctif.
+const CI_LIGNES = [
+  { texte: "$ gh pr checks 70", couleur: "E8B86A" },
+  { texte: "# 1er essai", couleur: "8FA9AE" },
+  { texte: "Scripts, website and Kubernetes  fail  10s", couleur: "F09A8A" },
+  { texte: "Ansible, Commits, Secrets, Terraform  pass" },
+  { texte: "# correctif 8836c8f, 2e essai", couleur: "8FA9AE" },
+  { texte: "Ansible                          pass  33s" },
+  { texte: "Conventional Commits             pass   6s" },
+  { texte: "Scripts, website and Kubernetes  pass   8s" },
+  { texte: "Secrets                          pass   6s" },
+  { texte: "Terraform                        pass  13s" },
+];
+
 pres.addSection({ title: "Alexy Després" });
 {
   const s = pres.addSlide({ masterName: "SECTION", sectionTitle: "Alexy Després" });
-  s.addText("L'infrastructure en code", { placeholder: "title" });
+  s.addText("Un agent IA, avec des garde-fous", { placeholder: "title" });
   s.addText([
     { text: "Alexy Després", options: { breakLine: true } },
-    { text: "Terraform, Ansible et Kubernetes, 5 minutes", options: { fontSize: 15 } },
+    { text: "Claude Code, hooks et GitHub Actions, 5 minutes", options: { fontSize: 15 } },
   ], { placeholder: "body" });
-  s.addNotes("Mon aspect technique : l'infrastructure en code. Chaque serveur Linux est décrit dans un fichier, et une commande le crée ou le recrée tel quel.");
+  s.addNotes("Mon aspect technique : faire travailler un agent IA, Claude Code, sur une infrastructure réelle, et l'encadrer. Au 10 décembre, 94 des 113 contributions au dépôt ont été faites avec lui. Je vais montrer comment on l'empêche de faire une erreur coûteuse sur le serveur.");
 }
+
+// Le parcours d'une demande : qui agit a chaque etape (personne, agent ou CI)
 {
   const s = pres.addSlide({ masterName: "CONTENU", sectionTitle: "Alexy Després" });
-  s.addText("De la VM au service", { placeholder: "title" });
+  s.addText("Le parcours d'une demande", { placeholder: "title" });
+  const acteurs = { personne: ["Une personne", HEX.accent2], agent: ["L'agent", HEX.accent1], ci: ["La CI", HEX.accent4] };
   const etapes = [
-    ["Terraform", "crée le pare-feu et 11 VM Linux dans Proxmox, à partir de fichiers versionnés.", "15 ressources dans l'état"],
-    ["Ansible", "installe et configure chaque service avec un rôle : FreePBX, Netdata, Caddy, k3s, site web…", "11 rôles"],
-    ["k3s", "fait tourner le site du centre en conteneurs : PHP, MariaDB et phpMyAdmin.", "3 conteneurs"],
+    ["personne", "La demande", "Le besoin, décrit en français."],
+    ["agent", "Le code", "Terraform, Ansible ou la doc, sur une branche."],
+    ["ci", "La pull request", "12 vérifications, obligatoires pour fusionner."],
+    ["personne", "« merge it »", "Une personne lit et décide."],
+    ["agent", "L'application", "Depuis ctrl-iac, essai à blanc d'abord."],
+    ["agent", "La vérification", "Sur la machine, puis dans le guide."],
   ];
-  etapes.forEach(([t, desc, chiffre], i) => {
-    const x = 0.6 + i * 4.2;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.55, w: 3.75, h: 3.3, rectRadius: 0.08, fill: { color: C.background2 }, line: { type: "none" }, objectName: "etape " + t });
-    texte(s, t, { x: x + 0.35, y: 1.85, w: 3.1, h: 0.6, fontSize: 28, bold: true, fontFace: THEME.headFontFace, color: C.accent1 });
-    texte(s, desc, { x: x + 0.35, y: 2.6, w: 3.1, h: 1.5, fontSize: 16 });
-    texte(s, chiffre, { x: x + 0.35, y: 4.2, w: 3.1, h: 0.4, fontSize: 15, bold: true, color: C.accent2 });
-    if (i < 2) s.addShape(pres.shapes.RIGHT_ARROW, { x: x + 3.82, y: 3.0, w: 0.3, h: 0.4, fill: { color: C.accent4 }, line: { type: "none" }, objectName: "fleche " + i });
+  const w = 1.66, pas = 2.06;
+  etapes.forEach(([qui, t, desc], i) => {
+    const x = 0.6 + i * pas, [nom, couleur] = acteurs[qui];
+    texte(s, nom, { x, y: 1.6, w, h: 0.35, fontSize: 13, bold: true, color: couleur });
+    s.addShape(pres.shapes.RECTANGLE, { x, y: 2.0, w, h: 0.07, fill: { color: couleur }, line: { type: "none" }, objectName: "acteur " + i });
+    texte(s, t, { x, y: 2.25, w, h: 0.45, fontSize: 17, bold: true, fontFace: THEME.headFontFace, color: C.accent1 });
+    texte(s, desc, { x, y: 2.75, w, h: 1.1, fontSize: 14 });
+    if (i < etapes.length - 1) texte(s, "→", { x: x + w, y: 2.25, w: pas - w, h: 0.45, fontSize: 18, color: C.accent4, align: "center" });
   });
-  texte(s, "Le 9 novembre, voip01 a été détruit et recréé deux fois, lors d'un changement d'image Debian, sans rien perdre.", { x: 0.6, y: 5.35, w: 12.1, h: 0.8, fontSize: 17, color: C.accent1 });
-  s.addNotes("Terraform parle à l'API de Proxmox et crée les VM. Ansible se connecte en SSH et installe chaque service. k3s fait tourner le site en conteneurs.");
-}
-{
-  const s = pres.addSlide({ masterName: "CONTENU", sectionTitle: "Alexy Després" });
-  s.addText("voip01, dans le code et sur le serveur", { placeholder: "title" });
-  texte(s, "terraform/hosts.tf", { x: 0.6, y: 1.4, w: 5.9, h: 0.35, fontSize: 13, bold: true, color: C.accent4 });
-  terminal(s, [
-    { texte: "# FreePBX 17 only supports Debian 12.", couleur: "8FA9AE" },
-    { texte: "voip01 = {" },
-    { texte: "  vm_id       = 2020" },
-    { texte: "  description = \"FreePBX IP telephony\"" },
-    { texte: "  ip          = \"10.10.20.20\"" },
-    { texte: "  debian      = 12" },
-    { texte: "  cores       = 2" },
-    { texte: "  memory      = 4096" },
-    { texte: "  disk        = 32" },
-    { texte: "}" },
-  ], 0.6, 1.8, 5.9, 3.3, "hosts.tf", 14);
-  texte(s, "Sur ctrl-iac, le 9 décembre", { x: 6.85, y: 1.4, w: 5.9, h: 0.35, fontSize: 13, bold: true, color: C.accent4 });
-  terminal(s, [
-    { texte: "$ terraform state list", couleur: "E8B86A" },
-    { texte: "proxmox_virtual_environment_vm.fw01" },
-    { texte: "...linux[\"k3s01\"]" },
-    { texte: "...linux[\"mon01\"]" },
-    { texte: "...linux[\"mqtt01\"]" },
-    { texte: "...linux[\"pc-salle-01\"]" },
-    { texte: "...linux[\"proxy01\"]" },
-    { texte: "...linux[\"voip01\"]" },
-    { texte: "...linux[\"web01\"]   (15 ressources)" },
-  ], 6.85, 1.8, 5.9, 3.3, "terraform state", 14);
-  texte(s, "Pour donner plus de mémoire à voip01, on change une ligne, et terraform plan montre le changement avant de l'appliquer.", { x: 0.6, y: 5.4, w: 12.1, h: 0.8, fontSize: 17, color: C.accent1 });
-  s.addNotes("À gauche, la description de voip01 dans le dépôt. À droite, la liste de ce que Terraform gère sur le serveur, telle qu'elle sortait le 9 décembre.");
-}
-{
-  const s = pres.addSlide({ masterName: "CONTENU", sectionTitle: "Alexy Després" });
-  s.addText("Le site du centre, sur Kubernetes", { placeholder: "title" });
-  const w = 7.3, h = w * 900 / 1440;
-  s.addShape(pres.shapes.RECTANGLE, { x: 0.58, y: 1.43, w: w + 0.04, h: h + 0.04, fill: { color: "E3E8EB" }, line: { type: "none" }, objectName: "cadre capture site" });
-  s.addImage({ path: path.join(ICI, "captures", "site-public.png"), x: 0.6, y: 1.45, w, h, altText: "Page d'accueil du site public du Centre de divertissement de l'Estrie", objectName: "capture site public" });
-  texte(s, "www.divertissementestrie.ca, capture du 9 décembre", { x: 0.6, y: 1.5 + h + 0.1, w, h: 0.3, fontSize: 11, color: C.accent4 });
-  terminal(s, [
-    { texte: "$ kubectl -n web get pods", couleur: "E8B86A" },
-    { texte: "NAME          STATUS   AGE" },
-    { texte: "mariadb-...   Running  28d" },
-    { texte: "php-...       Running  28d" },
-    { texte: "phpmyadmin-.. Running  30d" },
-  ], 8.2, 1.45, 4.55, 1.75, "kubectl", 13);
-  const pts = ["Publié en HTTPS par Caddy (proxy01)", "Comptes, réservations et affiches", "Sauvegarde de chaque nuit rechargée dans une base de test (T5.2)"];
-  s.addText(pts.map((p, i) => ({ text: p, options: { bullet: true, breakLine: i < pts.length - 1 } })), {
-    isTextBox: true, x: 8.2, y: 3.5, w: 4.55, h: 2.6, fontFace: THEME.bodyFontFace, fontSize: 15, color: C.text1, valign: "top", paraSpaceAfter: 10, margin: 0, objectName: "points site",
-  });
-  s.addNotes("Le site public tourne sur k3s01 en trois conteneurs, redémarrés automatiquement s'ils tombent. Le même code tourne sur web01 comme serveur de développement. Chaque nuit, mon script T5.2 sauvegarde la base et ne garde la copie que si elle se recharge dans une base de test.");
-}
-{
-  const s = pres.addSlide({ masterName: "CONTENU", sectionTitle: "Alexy Després" });
-  s.addText("La supervision avec Netdata", { placeholder: "title" });
-  const w = 7.3, h = w * 900 / 1440;
-  s.addShape(pres.shapes.RECTANGLE, { x: 0.58, y: 1.43, w: w + 0.04, h: h + 0.04, fill: { color: "E3E8EB" }, line: { type: "none" }, objectName: "cadre capture netdata" });
-  s.addImage({ path: path.join(ICI, "captures", "netdata-tableau.png"), x: 0.6, y: 1.45, w, h, altText: "Tableau de bord Netdata de mon01 : processeur, mémoire et réseau des serveurs", objectName: "capture netdata" });
-  texte(s, "Netdata sur mon01, capture du 9 décembre", { x: 0.6, y: 1.5 + h + 0.1, w, h: 0.3, fontSize: 11, color: C.accent4 });
+  filet(s, 0.6, 4.35, 12.1, "parcours");
   texte(s, [
-    { text: "Les 9 serveurs Linux se mesurent chaque seconde et envoient tout à mon01, qui garde l'historique et lève les alertes.", options: { breakLine: true } },
-    { text: " ", options: { breakLine: true, fontSize: 8 } },
-    { text: "Le 9 décembre, Netdata signalait que les 9 serveurs attendaient un redémarrage après une mise à jour du noyau.", options: { breakLine: true } },
-    { text: " ", options: { breakLine: true, fontSize: 8 } },
-    { text: "La version gratuite n'affiche que 5 serveurs à la fois dans le tableau commun, mais chaque serveur garde sa propre page sur mon01.", options: { color: C.accent4, fontSize: 14 } },
-  ], { x: 8.2, y: 1.5, w: 4.5, h: 4.9, fontSize: 16 });
-  s.addNotes("Rien ne sort vers le nuage, tout reste sur mon01. Si on me demande pourquoi l'alerte est jaune, c'est le redémarrage en attente.");
+    { text: "94 contributions sur 113", options: { bold: true, color: C.accent1, fontSize: 30, fontFace: THEME.headFontFace, breakLine: true } },
+    { text: "faites avec Claude Code au 10 décembre, dont 38 de mes 56.", options: { fontSize: 15 } },
+  ], { x: 0.6, y: 4.6, w: 5.8, h: 1.4 });
+  texte(s, "L'agent travaille depuis mon portable : GitHub avec gh, l'infrastructure par ssh vers ctrl-iac, à travers pve. Il a une clé SSH à lui, installée par Terraform sur chaque serveur Linux.", { x: 6.9, y: 4.65, w: 5.8, h: 1.4, fontSize: 14, color: C.accent4 });
+  s.addNotes("L'agent fait le travail long : écrire le code, appliquer, vérifier. Une personne décide au début et au moment de fusionner. Entre les deux, la CI vérifie tout ce qui entre dans main, et GitHub refuse de fusionner une PR dont un job échoue.");
 }
+
+// Les couches de garde-fous : tableau couche, role, exemple vecu
+{
+  const s = pres.addSlide({ masterName: "CONTENU", sectionTitle: "Alexy Després" });
+  s.addText("Six couches de garde-fous", { placeholder: "title" });
+  tableau(s, ["Couche", "Ce qu'elle fait", "Exemple vécu"], [
+    ["Règles écrites", "CLAUDE.md, lu par l'agent de chaque équipier", "Proxmox en lecture seule, secrets hors du dépôt"],
+    ["Permissions", "settings.json refuse ou demande", "Lire .env : refusé. Fusionner : une personne confirme"],
+    ["Hooks", "Un script avant chaque commande et chaque fichier", "Push sur main, terraform destroy, clé privée : bloqués"],
+    ["Mode auto", "Le classificateur de Claude Code juge les actions risquées", "Se connecter au Pi d'un coéquipier sans son accord : refusé"],
+    ["GitHub", "12 vérifications en 5 jobs, obligatoires pour fusionner dans main", "PR en échec : impossible à fusionner, même pour un admin"],
+    ["Une personne", "Le « merge it » explicite", "Aucune fusion par l'agent sans cet accord"],
+  ], { x: 0.6, y: 1.45, w: 12.1, colW: [2.4, 4.6, 5.1], rowH: 0.74 }, true);
+  s.addNotes("Chaque couche attrape ce que la précédente laisse passer. Les règles se lisent, mais un agent peut les oublier. Les permissions et les hooks s'exécutent, eux, avant chaque commande. Dans ce projet, le mode auto de Claude Code a refusé entre autres trois actions : se connecter au Raspberry Pi de Nicolas-André sans son accord, installer sshpass sur ctrl-iac et fusionner une PR sans accord explicite. La CI vérifie tout ce qui entre dans main, peu importe qui l'a écrit. Depuis le 10 décembre, GitHub l'impose : une règle sur main exige une PR avec les 5 jobs au vert, sans exception, et la push protection refuse un push qui contient une clé ou un jeton connu.");
+}
+
+// Les garde-fous en action : sorties reelles du 10 decembre
+{
+  const s = pres.addSlide({ masterName: "CONTENU", sectionTitle: "Alexy Després" });
+  s.addText("Les garde-fous en action", { placeholder: "title" });
+  texte(s, "Le hook, dans la session qui l'a écrit", { x: 0.6, y: 1.4, w: 5.9, h: 0.35, fontSize: 13, bold: true, color: C.accent4 });
+  terminal(s, [
+    { texte: "● Bash(echo '{…\"git push origin main\"…}' | …)", couleur: "E8B86A" },
+    { texte: "  ⎿ PreToolUse:Bash hook error:", couleur: "F09A8A" },
+    { texte: "    Pushing to main is not allowed: push a", couleur: "F09A8A" },
+    { texte: "    branch and open a pull request (CLAUDE.md)." , couleur: "F09A8A" },
+    { texte: "" },
+    { texte: "$ python3 .claude/hooks/test_hooks.py", couleur: "E8B86A" },
+    { texte: "ok   garde_bash.py   deny  git push origin main" },
+    { texte: "ok   garde_bash.py   ask   gh pr merge 70 --merge" },
+    { texte: "…" },
+    { texte: "0 failure(s)" },
+    { texte: "# 35 cas, relancés par la CI sur chaque PR", couleur: "8FA9AE" },
+  ], 0.6, 1.8, 5.9, 3.35, "hook", 12);
+  texte(s, "La CI sur sa propre pull request (#70)", { x: 6.85, y: 1.4, w: 5.9, h: 0.35, fontSize: 13, bold: true, color: C.accent4 });
+  terminal(s, CI_LIGNES, 6.85, 1.8, 5.9, 3.35, "ci", 12);
+  texte(s, [
+    { text: "Ce que ça m'a appris : ", options: { bold: true } },
+    { text: "la CI a trouvé un bogue dans mon propre script de CI dès son premier essai. Le hook, lui, lit du texte : il a bloqué la description de la PR parce qu'elle nommait terraform destroy, et il laissait passer un push vers refs/heads/main. La limite stricte est donc dans GitHub, qui refuse tout push direct sur main." },
+  ], { x: 0.6, y: 5.45, w: 12.1, h: 1.0, fontSize: 15, color: C.accent1 });
+  s.addNotes("À gauche, le hook a bloqué une de mes commandes de test pendant que je l'écrivais : la commande contenait un push vers main. Le fichier de tests fait 35 vérifications, et la CI le relance sur chaque PR. J'ai aussi essayé de contourner le hook : un push vers HEAD:refs/heads/main passait. Je l'ai corrigé, puis j'ai activé une règle sur main dans GitHub, qui s'applique à tout le monde, avec ou sans agent. À droite, la première exécution de la CI a échoué sur une boucle shell qui marchait chez moi, mais pas sous bash -e, l'interpréteur de GitHub. Corrigée, tout passe.");
+}
+
+// Verifier plutot que croire
+{
+  const s = pres.addSlide({ masterName: "CONTENU", sectionTitle: "Alexy Després" });
+  s.addText("Vérifier avant d'écrire", { placeholder: "title" });
+  const colonne = (titre, points, x, nom) => {
+    texte(s, titre, { x, y: 1.55, w: 5.8, h: 0.45, fontSize: 19, bold: true, fontFace: THEME.headFontFace, color: C.accent1 });
+    s.addText(points.map((p, i) => ({ text: p, options: { bullet: true, breakLine: i < points.length - 1 } })), {
+      isTextBox: true, x, y: 2.15, w: 5.8, h: 3.0, fontFace: THEME.bodyFontFace, fontSize: 15, color: C.text1, valign: "top", paraSpaceAfter: 10, margin: 0, objectName: nom,
+    });
+  };
+  colonne("L'audit du 9 décembre", [
+    "Les postes de salle tournent, mais leur code n'existe que sur ctrl-iac.",
+    "Les 9 serveurs Linux attendent un redémarrage après une mise à jour du noyau.",
+    "Aucun téléphone n'est enregistré sur voip01, et le programme du site est vide.",
+    "Chaque écart est dans l'annexe A du rapport. La méthode est maintenant le skill audit-infra.",
+  ], 0.6, "audit");
+  colonne("Une phrase du rapport, le 10 décembre", [
+    "Le rapport disait que nos PR étaient relues par un coéquipier.",
+    "L'agent a vérifié dans GitHub : 53 des 55 PR fusionnées par leur auteur, sans relecture.",
+    "Le rapport, ma réflexion et les diapositives ont été corrigés le jour même.",
+  ], 6.9, "phrase");
+  texte(s, "La règle de CLAUDE.md : l'infrastructure fait foi. Un fait non vérifié ne va pas dans un document.", { x: 0.6, y: 5.6, w: 12.1, h: 0.6, fontSize: 16, bold: true, color: C.accent1 });
+  s.addNotes("Un agent écrit des phrases plausibles. On lui a demandé de vérifier chaque fait sur la machine ou dans GitHub avant de l'écrire. Le 10 décembre, c'est l'agent lui-même qui a trouvé qu'une phrase de notre rapport était fausse.");
+}
+
 {
   const s = pres.addSlide({ masterName: "CONTENU", sectionTitle: "Alexy Després" });
   s.addText("Ce que je retiens pour un prochain projet", { placeholder: "title" });
   tableau(s, ["Ce qui s'est passé", "La prochaine fois"], [
+    ["Les règles de l'agent étaient dans ma mémoire locale : l'agent de Loucas ne les voyait pas.", "Mettre CLAUDE.md et les hooks dans le dépôt dès la première semaine."],
+    ["Pas de CI avant le 10 décembre, et presque toutes les PR fusionnées par leur auteur.", "CI et relecture par un autre équipier dès le départ."],
+    ["L'agent donne des réponses plausibles, parfois fausses.", "Vérifier sur la machine, et lui demander comment il a vérifié."],
     ["Mon lot a dépassé de 5 heures (FreePBX, site web).", "Faire réviser l'estimation dès que la tâche grossit."],
-    ["J'ai attendu le Wi-Fi du laboratoire pour tester l'ESP32.", "Tester la carte tout de suite sur un autre réseau."],
-    ["Chef de projet en S8–S9, je saisissais les heures sans regarder la courbe.", "Relire les indicateurs chaque semaine."],
-    ["Claude Code a servi pour 35 de mes 53 contributions.", "Continuer, en vérifiant chaque résultat sur la machine."],
-  ], { x: 0.6, y: 1.6, w: 12.1, colW: [6.3, 5.8], rowH: 0.95, fontSize: 16 }, false);
-  s.addNotes("Ce que je referais dès le premier jour d'un prochain projet : décrire les serveurs en code.");
+  ], { x: 0.6, y: 1.6, w: 12.1, colW: [6.3, 5.8], rowH: 1.0, fontSize: 16 }, false);
+  s.addNotes("Ce que je referais dès le premier jour : écrire les règles de l'agent et la CI avant la première ligne de code, parce qu'un agent va vite, et les erreurs aussi. Si on me demande si c'est prêt pour la production : non. Ces garde-fous évitent les erreurs, ils ne sont pas une frontière de sécurité. Il manquerait une identité à part pour l'agent, un jeton Proxmox en lecture seule, le plan Terraform dans la CI et une relecture par un autre équipier.");
 }
 
 // Parties des equipiers : a completer par chacun
