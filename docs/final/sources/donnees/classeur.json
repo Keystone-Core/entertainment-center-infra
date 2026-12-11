@@ -11,8 +11,8 @@
    "cout": 240,
    "sem_debut": 6,
    "sem_fin": 15,
-   "reel": 6.5,
-   "avancement_s13": 0.8,
+   "reel": 8.5,
+   "avancement": 1,
    "semaines_travaillees": [
     7,
     8,
@@ -20,7 +20,9 @@
     10,
     11,
     12,
-    13
+    13,
+    14,
+    15
    ]
   },
   {
@@ -34,8 +36,8 @@
    "cout": 240,
    "sem_debut": 6,
    "sem_fin": 15,
-   "reel": 7.5,
-   "avancement_s13": 0.8,
+   "reel": 9.5,
+   "avancement": 1,
    "semaines_travaillees": [
     6,
     7,
@@ -44,7 +46,9 @@
     10,
     11,
     12,
-    13
+    13,
+    14,
+    15
    ]
   },
   {
@@ -58,8 +62,8 @@
    "cout": 240,
    "sem_debut": 6,
    "sem_fin": 15,
-   "reel": 7,
-   "avancement_s13": 0.8,
+   "reel": 9,
+   "avancement": 1,
    "semaines_travaillees": [
     7,
     8,
@@ -67,7 +71,9 @@
     10,
     11,
     12,
-    13
+    13,
+    14,
+    15
    ]
   },
   {
@@ -81,8 +87,8 @@
    "cout": 200,
    "sem_debut": 6,
    "sem_fin": 15,
-   "reel": 7,
-   "avancement_s13": 0.8,
+   "reel": 9,
+   "avancement": 1,
    "semaines_travaillees": [
     7,
     8,
@@ -90,7 +96,9 @@
     10,
     11,
     12,
-    13
+    13,
+    14,
+    15
    ]
   },
   {
@@ -105,7 +113,7 @@
    "sem_debut": 6,
    "sem_fin": 6,
    "reel": 8,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     6
    ]
@@ -122,7 +130,7 @@
    "sem_debut": 6,
    "sem_fin": 7,
    "reel": 12,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     6,
     10,
@@ -141,7 +149,7 @@
    "sem_debut": 7,
    "sem_fin": 7,
    "reel": 6,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     7
    ]
@@ -158,7 +166,7 @@
    "sem_debut": 7,
    "sem_fin": 8,
    "reel": 6,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     7,
     8
@@ -175,15 +183,18 @@
    "cout": 750,
    "sem_debut": 7,
    "sem_fin": 13,
-   "reel": 25,
-   "avancement_s13": 0.9,
+   "reel": 28,
+   "avancement": 1,
    "semaines_travaillees": [
     7,
     8,
     9,
     10,
     11,
-    12
+    12,
+    13,
+    14,
+    15
    ]
   },
   {
@@ -198,7 +209,7 @@
    "sem_debut": 7,
    "sem_fin": 7,
    "reel": 2,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     7
    ]
@@ -215,7 +226,7 @@
    "sem_debut": 8,
    "sem_fin": 8,
    "reel": 3,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     8
    ]
@@ -232,7 +243,7 @@
    "sem_debut": 8,
    "sem_fin": 9,
    "reel": 14,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     8,
     9
@@ -250,7 +261,7 @@
    "sem_debut": 9,
    "sem_fin": 9,
    "reel": 5,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     8,
     9
@@ -268,7 +279,7 @@
    "sem_debut": 9,
    "sem_fin": 9,
    "reel": 2,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     10
    ]
@@ -285,7 +296,7 @@
    "sem_debut": 10,
    "sem_fin": 11,
    "reel": 9,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     10,
     11,
@@ -305,7 +316,7 @@
    "sem_debut": 10,
    "sem_fin": 11,
    "reel": 8,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     9,
     10,
@@ -324,7 +335,7 @@
    "sem_debut": 11,
    "sem_fin": 11,
    "reel": 5,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     11
    ]
@@ -341,7 +352,7 @@
    "sem_debut": 10,
    "sem_fin": 10,
    "reel": 6,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     10
    ]
@@ -358,7 +369,7 @@
    "sem_debut": 10,
    "sem_fin": 11,
    "reel": 10,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     10
    ]
@@ -375,7 +386,7 @@
    "sem_debut": 10,
    "sem_fin": 11,
    "reel": 8,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     9,
     10
@@ -393,7 +404,7 @@
    "sem_debut": 11,
    "sem_fin": 11,
    "reel": 8,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     11
    ]
@@ -410,7 +421,7 @@
    "sem_debut": 10,
    "sem_fin": 11,
    "reel": 4,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     11
    ]
@@ -427,7 +438,7 @@
    "sem_debut": 12,
    "sem_fin": 12,
    "reel": 4,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     11
    ]
@@ -444,7 +455,7 @@
    "sem_debut": 12,
    "sem_fin": 12,
    "reel": 4,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     12
    ]
@@ -461,7 +472,7 @@
    "sem_debut": 12,
    "sem_fin": 12,
    "reel": 4,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     11
    ]
@@ -478,7 +489,7 @@
    "sem_debut": 12,
    "sem_fin": 12,
    "reel": 3,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     11
    ]
@@ -495,7 +506,7 @@
    "sem_debut": 10,
    "sem_fin": 10,
    "reel": 3,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     10
    ]
@@ -511,10 +522,12 @@
    "cout": 500,
    "sem_debut": 10,
    "sem_fin": 11,
-   "reel": 10,
-   "avancement_s13": 0.5,
+   "reel": 18,
+   "avancement": 1,
    "semaines_travaillees": [
-    13
+    13,
+    14,
+    15
    ]
   },
   {
@@ -529,7 +542,7 @@
    "sem_debut": 12,
    "sem_fin": 13,
    "reel": 5,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     11,
     12
@@ -547,7 +560,7 @@
    "sem_debut": 13,
    "sem_fin": 13,
    "reel": 8,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     12
    ]
@@ -563,11 +576,12 @@
    "cout": 200,
    "sem_debut": 12,
    "sem_fin": 13,
-   "reel": 5,
-   "avancement_s13": 1,
+   "reel": 6,
+   "avancement": 1,
    "semaines_travaillees": [
     11,
-    12
+    12,
+    15
    ]
   },
   {
@@ -582,7 +596,7 @@
    "sem_debut": 12,
    "sem_fin": 13,
    "reel": 4,
-   "avancement_s13": 1,
+   "avancement": 1,
    "semaines_travaillees": [
     12
    ]
@@ -598,8 +612,8 @@
    "cout": 300,
    "sem_debut": 14,
    "sem_fin": 14,
-   "reel": 16,
-   "avancement_s13": 0,
+   "reel": 22,
+   "avancement": 1,
    "semaines_travaillees": [
     6,
     7,
@@ -608,7 +622,9 @@
     10,
     11,
     12,
-    13
+    13,
+    14,
+    15
    ]
   },
   {
@@ -623,7 +639,7 @@
    "sem_debut": 14,
    "sem_fin": 15,
    "reel": 6,
-   "avancement_s13": 0.6,
+   "avancement": 1,
    "semaines_travaillees": [
     9,
     10,
@@ -642,10 +658,11 @@
    "cout": 200,
    "sem_debut": 14,
    "sem_fin": 15,
-   "reel": 3,
-   "avancement_s13": 1,
+   "reel": 4,
+   "avancement": 1,
    "semaines_travaillees": [
-    11
+    11,
+    15
    ]
   },
   {
@@ -659,9 +676,12 @@
    "cout": 200,
    "sem_debut": 15,
    "sem_fin": 15,
-   "reel": 0,
-   "avancement_s13": 0,
-   "semaines_travaillees": []
+   "reel": 3,
+   "avancement": 1,
+   "semaines_travaillees": [
+    14,
+    15
+   ]
   }
  ],
  "lots": [
@@ -673,11 +693,11 @@
    "main_oeuvre": 920,
    "fournitures": 0,
    "total": 920,
-   "heures_reelles": 28,
+   "heures_reelles": 36,
    "fournitures_reelles": 0,
-   "cout_reel": 805,
-   "prevision": 920,
-   "ecart": 0
+   "cout_reel": 1035,
+   "prevision": 1035,
+   "ecart": -115
   },
   {
    "lot": "Lot 1",
@@ -687,9 +707,9 @@
    "main_oeuvre": 1675,
    "fournitures": 0,
    "total": 1675,
-   "heures_reelles": 59,
+   "heures_reelles": 62,
    "fournitures_reelles": 0,
-   "cout_reel": 1475,
+   "cout_reel": 1550,
    "prevision": 1675,
    "ecart": 0
   },
@@ -757,9 +777,9 @@
    "main_oeuvre": 650,
    "fournitures": 140,
    "total": 790,
-   "heures_reelles": 13,
+   "heures_reelles": 21,
    "fournitures_reelles": 0,
-   "cout_reel": 325,
+   "cout_reel": 525,
    "prevision": 790,
    "ecart": 0
   },
@@ -771,9 +791,9 @@
    "main_oeuvre": 800,
    "fournitures": 0,
    "total": 800,
-   "heures_reelles": 22,
+   "heures_reelles": 23,
    "fournitures_reelles": 0,
-   "cout_reel": 550,
+   "cout_reel": 575,
    "prevision": 800,
    "ecart": 0
   },
@@ -785,9 +805,9 @@
    "main_oeuvre": 950,
    "fournitures": 90,
    "total": 1040,
-   "heures_reelles": 25,
+   "heures_reelles": 35,
    "fournitures_reelles": 0,
-   "cout_reel": 625,
+   "cout_reel": 875,
    "prevision": 1040,
    "ecart": 0
   }
@@ -837,9 +857,9 @@
    139,
    190,
    226,
-   244,
-   "#N/A",
-   "#N/A"
+   248,
+   260,
+   274
   ],
   "heures_semaine": [
    17,
@@ -849,9 +869,9 @@
    48,
    51,
    36,
-   18,
-   0,
-   0
+   22,
+   12,
+   14
   ],
   "cbtp": [
    301.38,
@@ -873,43 +893,43 @@
    3535,
    4825,
    5740,
-   6205,
-   "#N/A",
-   "#N/A"
+   6305,
+   6620,
+   6985
   ],
   "cbte": [
-   492,
-   1086.5,
-   1848.5,
-   2258,
-   3592.5,
-   5275.75,
-   6344,
-   6711,
-   "#N/A",
-   "#N/A"
+   522,
+   1146.5,
+   1938.5,
+   2378,
+   3742.5,
+   5455.75,
+   6554,
+   6951,
+   7213,
+   7820
   ]
  },
  "indicateurs": {
   "Coût interne — budget initial": 9152,
   "Coût interne — budget à jour": 9152,
-  "Coût réel à ce jour": 6205,
-  "Reste à engager (estimation)": 2240,
-  "Prévision à terminaison (avant provision)": 8445,
+  "Coût réel à ce jour": 6985,
+  "Reste à engager (estimation)": 1575,
+  "Prévision à terminaison (avant provision)": 8560,
   "Provision pour aléas — initiale": 832,
   "Provision pour aléas — consommée": 0,
   "Provision pour aléas — restante": 832,
-  "Marge de manœuvre des lots (budget des lots − prévision)": -125,
+  "Marge de manœuvre des lots (budget des lots − prévision)": -240,
   "Dépassement non couvert par la provision": 0,
   "Prix total offert au client": 15796,
-  "Coût à terminaison retenu (prévision + provision restante)": 9277,
+  "Coût à terminaison retenu (prévision + provision restante)": 9392,
   "Marge brute initiale ($)": 6644,
-  "Marge brute prévue ($)": 6519,
+  "Marge brute prévue ($)": 6404,
   "Marge brute prévue (%)": 0.41,
-  "Heures prévues cumulées à la semaine de suivi (courbe en S)": 263.6,
-  "Heures réelles cumulées": 244,
-  "Écart en heures (réel − prévu)": -19.6,
-  "Indice d'avancement (réel ÷ prévu)": 0.93
+  "Heures prévues cumulées à la semaine de suivi (courbe en S)": 308.0,
+  "Heures réelles cumulées": 274,
+  "Écart en heures (réel − prévu)": -34.0,
+  "Indice d'avancement (réel ÷ prévu)": 0.89
  },
  "synthese_sept": {
   "Coût du personnel pour l'entreprise": 8850,

@@ -65,10 +65,10 @@ The two rooms' PCs are VMs created by Terraform. The `poste_salle` role (N.-A. A
 
 What the role does:
 
-- **Kernel:** Debian's cloud image has no graphics drivers, so Xorg can't start. The role installs the standard kernel (`linux-image-amd64`), removes the cloud kernel so GRUB doesn't boot it again, and reboots.
-- **Desktop:** Xorg, Xfce, LightDM and Firefox ESR, plus `libavcodec61` for video decoding.
-- **Session:** a local `salle` account without admin rights, logged in automatically by LightDM.
-- **Kiosk:** at login, Firefox opens `http://10.10.20.40:8096` in kiosk mode (`poste_salle_url`).
+- Debian's cloud image has no graphics drivers, so Xorg can't start. The role installs the standard kernel (`linux-image-amd64`), removes the cloud kernel so GRUB doesn't boot it again, and reboots.
+- It installs Xorg, Xfce, LightDM and Firefox ESR, plus `libavcodec61` for video decoding.
+- It creates a local `salle` account without admin rights, which LightDM logs in automatically.
+- At login, Firefox opens `http://10.10.20.40:8096` in kiosk mode (`poste_salle_url`).
 
 Checked on December 10, 2026: on both PCs LightDM is active, the standard kernel runs and Firefox shows Jellyfin in kiosk mode. `terraform plan` shows no changes, and `ansible-playbook site.yml --limit salles --check` changes nothing.
 

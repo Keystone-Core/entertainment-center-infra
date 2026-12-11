@@ -24,7 +24,7 @@
 #grid(columns: (1fr,) * 4,
   ..(
     ("1", "serveur physique pour tout le centre"),
-    ("23", "machines virtuelles qui y tournent"),
+    ("22", "machines virtuelles sur ce serveur"),
     ("5", "réseaux séparés par un pare-feu"),
     ("14", "sites web en HTTPS"),
   ).enumerate().map(((i, (n, l))) => block(width: 100%, inset: (left: if i > 0 { 0.45in } else { 0pt }, right: 0.3in, y: 0.1in), stroke: (left: if i > 0 { 2pt + trame } else { none }))[
@@ -45,13 +45,13 @@
 
     #v(0.4em)
     #block(fill: fond, radius: 0.2in, inset: 0.35in, width: 100%)[
-      #text(size: 22pt, fill: gris)[Budget : 9 152 \$ de coût interne pour 308 heures de travail. À la semaine 13, le projet était à l'heure et sous le budget.]
+      #text(size: 22pt, fill: gris)[Budget : 9 152 \$ de coût interne pour 308 heures de travail. À la fin du projet, 274 heures et 6 985 \$ avaient été dépensés, dans le budget.]
     ]
   ],
   [
     #titre-section[Comment c'est fait]
     #for (t, desc) in (
-      ("Un serveur, 23 machines", [Proxmox découpe un seul serveur en 23 machines virtuelles : un pare-feu, des serveurs Linux et Windows, et même les postes des employés.]),
+      ("Un serveur, 22 machines", [Proxmox découpe un seul serveur en 22 machines virtuelles : un pare-feu, des serveurs Linux et Windows, et même les postes des employés.]),
       ("Des réseaux séparés", [Les clients, les objets connectés et les employés sont sur des réseaux différents, et le pare-feu ne laisse passer que ce qui est permis. Un poste public n'atteint jamais les données du personnel.]),
       ("Des serveurs décrits en code", [Les serveurs Linux sont décrits dans des fichiers (Terraform, Ansible). Si l'un d'eux brise, une commande le recrée.]),
     ) {

@@ -18,7 +18,7 @@
 | ------- | ------ | --- |
 | `admin` | Read and write on everything | Administration, tests |
 | `tableau` | Reads `cde/capteurs/#` and `cde/etat/#`, writes `cde/commandes/#` | Dashboard; the code verifier of the [button modules](esp32-code-boutons.md) |
-| `rpi-01`, `esp32-02`, `esp32-03`, `esp32-04` | Each writes only `cde/capteurs/<account>/#` and `cde/etat/<account>`, and reads only `cde/commandes/<account>/#` | One account per module. The number is the owner's phone extension: `rpi-01` is N.-A. Anillo's module on the Raspberry Pi (101), `esp32-04` Alexy's code lock (104) |
+| `rpi-01`, `esp32-02`, `esp32-03`, `esp32-04` | Each writes only `cde/capteurs/<account>/#` and `cde/etat/<account>`, and reads only `cde/commandes/<account>/#` | One account per module, numbered after the owner's phone extension (`rpi-01` for N.-A. Anillo's module on the Raspberry Pi, 101; `esp32-04` for Alexy's code lock, 104) |
 | `esp32` | Writes `cde/capteurs/#`, reads `cde/commandes/#` | Shared account from before the per-module accounts; the log only shows tests with it, in November |
 
 The accounts are in `ansible/inventory/group_vars/mqtt/main.yml` and the access rules in the role's `acl.j2` template. The per-module rules are three `pattern` lines: Mosquitto replaces `%u` with the name of the connected account, so a module can't publish under another module's name.
@@ -59,9 +59,9 @@ The modules can't leave VLAN 60 (rule 15): they only reach the broker, in the sa
 
 ## The rpi-01 Module
 
-N.-A. Anillo's module runs on the Raspberry Pi `lilguy` (`10.10.60.2`), the same Pi that broadcasts `CDE-IoT`. Its code is in [`iot/rpi-01/`](../../iot/rpi-01/): `capteurs.py` publishes the MQ-2 gas sensor (`gaz`: `normal` or `detecte`), a button (`bouton`: `appuye` or `relache`), the CPU temperature and the number of Wi-Fi clients every 10 seconds, under `cde/capteurs/rpi-01/`. It also publishes `en ligne` or `hors ligne` on `cde/etat/rpi-01`.
+N.-A. Anillo's module runs on the Raspberry Pi `lilguy` (`10.10.60.2`), the same Pi that broadcasts `CDE-IoT`. Its code is in [`iot/rpi-01/`](../../iot/rpi-01/): `capteurs.py` publishes the MQ-2 gas sensor on `gaz` (`normal` or `detecte`), a button on `bouton` (`appuye` or `relache`), the CPU temperature and the number of Wi-Fi clients every 10 seconds, under `cde/capteurs/rpi-01/`. It also publishes `en ligne` or `hors ligne` on `cde/etat/rpi-01`.
 
-According to `cde-capteurs.service`, the script runs as the `cde-capteurs` service from `/opt/cde-capteurs/`, and reads the account, its password and the GPIO numbers from `/etc/cde-capteurs.env` on the Pi. Neither file holds a password in the repository. The Pi belongs to N.-A. Anillo: changes on it go through him.
+According to `cde-capteurs.service`, the script runs as the `cde-capteurs` service from `/opt/cde-capteurs/`, and reads the account, its password and the GPIO numbers from `/etc/cde-capteurs.env` on the Pi. Neither file holds a password in the repository. The Pi belongs to N.-A. Anillo, so changes on it go through him.
 
 ## Testing
 
