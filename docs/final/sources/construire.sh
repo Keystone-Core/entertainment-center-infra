@@ -31,5 +31,6 @@ FONTCONFIG_FILE="$FONTS_CONF" "$DOT" -Tpng -Gdpi=200 reseau.dot -o figures/resea
 echo "PDF…"
 "$TYPST" compile --font-path "$POLICES" --root .. rapport.typ ../Rapport_final_Equipe004.pdf
 "$TYPST" compile --font-path "$POLICES" --root .. reflexion-alexy.typ ../Reflexion_individuelle_Alexy_Despres.pdf
+"$TYPST" compile --font-path "$POLICES" --root .. reflexion-nicolas.typ ../Reflexion_individuelle_Nicolas-Andre_Anillo.pdf
 "$TYPST" compile --font-path "$POLICES" --root .. affiche.typ ../Affiche_kiosque_2026-12-16.pdf
 echo "Termine."
