@@ -12,16 +12,16 @@ Tout ce que demande l'énoncé de l'étape 3 (`3_RapportFinalPresentation.pdf`, 
 
 ## Qui présente quoi le 11 décembre
 
-La partie équipe (diapositives 1 à 10, 10 minutes) est répartie entre les quatre équipiers. Chacun se présente en une phrase à la diapositive 1. Le nom du présentateur s'affiche en bas à droite de chaque diapositive et en tête de ses notes, et chaque bloc a sa section dans PowerPoint (« Partie équipe : … »).
+La partie équipe (diapositives 1 à 9, 10 minutes) est répartie entre les quatre équipiers. Chacun se présente en une phrase à la diapositive 1. Le nom du présentateur s'affiche en bas à droite de chaque diapositive et en tête de ses notes, et chaque bloc a sa section dans PowerPoint (« Partie équipe : … »).
 
 | Diapositives | Sujet | Présentées par |
 | ------------ | ----- | -------------- |
 | 1 à 3 | Ouverture, le projet en chiffres, ce qu'on a construit | Loucas |
 | 4 et 5 | L'organisation, la chronologie de l'implantation | Nicolas-André |
-| 6 à 8 | Ce qui a bien marché, les problèmes, la coupure du 27 novembre | Joshua |
-| 9 et 10 | La valeur acquise, les recommandations | Alexy |
+| 6 et 7 | Ce qui a bien marché, les problèmes rencontrés | Alexy |
+| 8 et 9 | La valeur acquise, les recommandations | Joshua |
 
-Les parties individuelles suivent, 5 minutes chacune : Alexy (11 à 16), Nicolas-André (17 à 22), Joshua (23), Loucas (24 à 29).
+Les parties individuelles suivent, 5 minutes chacune : Alexy (10 à 15), Nicolas-André (16 à 21), Joshua (22), Loucas (23 à 28).
 
 ## D'où viennent les chiffres
 
