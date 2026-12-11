@@ -10,6 +10,19 @@ Tout ce que demande l'énoncé de l'étape 3 (`3_RapportFinalPresentation.pdf`, 
 | Affiche du kiosque | [`Affiche_kiosque_2026-12-16.pdf`](Affiche_kiosque_2026-12-16.pdf) | Présentation publique du 16 décembre |
 | Plan du kiosque | [`Kiosque_2026-12-16.md`](Kiosque_2026-12-16.md) | Installation, discours, liste de vérification |
 
+## Qui présente quoi le 11 décembre
+
+La partie équipe (diapositives 1 à 10, 10 minutes) est répartie entre les quatre équipiers. Chacun se présente en une phrase à la diapositive 1. Le nom du présentateur est aussi en tête des notes de chaque diapositive.
+
+| Diapositives | Sujet | Présentées par |
+| ------------ | ----- | -------------- |
+| 1 à 3 | Ouverture, le projet en chiffres, ce qu'on a construit | Loucas |
+| 4 et 5 | L'organisation, la chronologie de l'implantation | Nicolas-André |
+| 6 à 8 | Ce qui a bien marché, les problèmes, la coupure du 27 novembre | Joshua |
+| 9 et 10 | La valeur acquise, les recommandations | Alexy |
+
+Les parties individuelles suivent, 5 minutes chacune : Alexy (11 à 16), Nicolas-André (17 à 22), Joshua (23), Loucas (24 à 29).
+
 ## D'où viennent les chiffres
 
 - **Gestion** : le classeur de l'équipe au 7 décembre, [`docs/Planification_calculs.xlsx`](../Planification_calculs.xlsx), et la planification de septembre dans [`docs/originals/`](../originals/). Les graphiques et les tableaux du rapport sont produits par `sources/graphiques.py` et `sources/donnees.py` directement à partir de ces classeurs : aucun chiffre n'est recopié à la main. La courbe finale s'arrête à la semaine 13, la dernière saisie (décision d'équipe).
